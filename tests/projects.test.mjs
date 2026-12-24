@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { bundledCatalog, findProjectRoutes, normalizeProjectCatalog, projectURL } from '../projects.mjs';
+
+for (const [q,l,url] of [
+  ['Карта смыслов','ru','/map/'],
+  ['медитация','ru','/map/'],
+  ['сайт Явление','ru','/yavlenie/'],
+  ['explanatory articles','en','/yavlenie/en/'],
+  ['Второе чтение','ru','/second-reading/'],
+  ['итоги второго чтения','ru','/second-reading/51.html'],
+  ['second reading','en','/second-reading/en/'],
+  ['Обычное дело','ru','/Justresearch/'],
+  ['justresearch','en','/Justresearch/'],
+  ['с чего начать','ru','/yavlenie/start/'],
+  ['Monophenomenalism in plain language','en','/yavlenie/en/start/'],
+  ['первоисточники','ru','/Monophenomenalism/texts.html'],
+]){
+  test(q,()=>assert.equal(new URL(findProjectRoutes(bundledCatalog,q,l)[0].url).pathname,url));
+}
+test('site Явление is a secondary result for an ambiguous keyword',()=>{
+  assert.equal(findProjectRoutes(bundledCatalog,'явление','ru')[0].score,35);
+  assert.deepEqual(findProjectRoutes(bundledCatalog,'что такое явление','ru'),[]);
+});
+test('all projects uses root and all four catalog destinations',()=>{
+  const results=findProjectRoutes(bundledCatalog,'все проекты','ru');
+  assert.equal(results[0].url,'https://prostostone.github.io/#ru');
+  assert.equal(results.length,5);
+});
+test('a project lacking an English edition points to the Russian site',()=>{
+  assert.equal(findProjectRoutes(bundledCatalog,'justresearch','en')[0].lang,'ru');
+});
+test('safely accepts a new project from the official catalog',()=>{
+  const catalog=normalizeProjectCatalog({schema_version:1,projects:[
+    {id:'new',ru:'Новый проект',descRu:'Описание',urls:{ru:'/new-project/'}},
+    {id:'outside',ru:'Другой сайт',urls:{ru:'https://example.com/'}},
+  ]});
+  assert.equal(catalog.projects.length,1);
+  assert.equal(findProjectRoutes(catalog,'новый проект','ru')[0].url,'https://prostostone.github.io/new-project/');
+  for (const bad of [null,'','https://evil.test','//evil.test/path','javascript:alert(1)','/search/'])
+    assert.equal(projectURL(bad),null);
+});
+for (const q of ['сон','что такое истина','солипсизм','свобода воли','погода в океане завтра',''])
+  test('no project inserted into '+q,()=>assert.deepEqual(findProjectRoutes(bundledCatalog,q,'ru'),[]));
