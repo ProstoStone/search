@@ -17,3 +17,9 @@ python3 -m http.server 8000        # preview at http://localhost:8000/
 Можно собрать индекс из локальной копии опубликованного HTML: `python3 tools/build_index.py --source /path/to/html`. Достаточно Python 3, Node.js для тестов и curl для обновления с сайта. GitHub Pages публикует корень ветки `main`.
 
 В браузерах с поддержкой текстовых ссылок переходы открывают нужный фрагмент; иначе открывается соответствующая часть работы. Обычные якоря используются там, где они уже есть.
+
+## Встраивание / Embedding API
+
+Главная страница проекта и отдельная страница поиска используют одну реализацию: `mountSearch(container, options)` из `https://prostostone.github.io/search/mount.mjs?v=portal-1`. При изменениях поиска обновляйте **mount.mjs**, `engine.mjs`, `projects.mjs` и данные в этом репозитории; `app.mjs` — только точка входа для отдельной страницы. Сохраняйте импорт, сигнатуру и существующий контракт встраивания. Изменения автоматически появятся в обоих интерфейсах после публикации и обновления кэша; отдельная копия индекса или ранжирования на портале не нужна.
+
+The host provides a container containing `#search-form`, `#query`, `#query-label`, `#heading`, `#status` and `#results`. The shared mount owns all search results and URL `q` synchronization, and returns `input`, `results`, `clear()`, `refreshLanguage()`, and `restoreQuery()`. Optional `baseLanguage` (language string or function), `documentLanguage: false`, `onEscape()` and `onRestore()` allow the host to control language and overlay behavior. Keep the existing result classes (`result-section`, `result-list`, `source`, `excerpt`, `empty`) available for host styling. The host owns only presentation, not indexing or relevance.
