@@ -2,10 +2,10 @@ import { bookNames, prepare, queryLanguage, search, otherKeyboardLayout, hasLayo
 import { bundledCatalog, getCatalog, findProjectRoutes } from './projects.mjs?v=projects';
 
 const ui = {
-  ru: {heading:'Поиск по работам', query:'Поисковый запрос', questions:'Похожие вопросы', projects:'Проекты', sources:'В полных текстах',
+  ru: {heading:'Задай вопрос', query:'Твой вопрос', questions:'Похожие вопросы', projects:'Проекты', sources:'В полных текстах',
     excerpt:'Фрагмент текста', note:'Краткая справка', loading:'Загружаю тексты…', none:'Ничего не найдено. Попробуй другое слово или более короткий запрос.',
     short:'Введи ещё букву.', error:'Не удалось загрузить поиск. Попробуй ещё раз или открой полные тексты.', catalog:'Полные тексты', layout:q=>'Показаны результаты для «'+q+'»', count:n=>`Найдено: ${n}.`},
-  en: {heading:'Search the works', query:'Search query', questions:'Related questions', projects:'Projects', sources:'In the full texts',
+  en: {heading:'Ask a question', query:'Your question', questions:'Related questions', projects:'Projects', sources:'In the full texts',
     excerpt:'Source excerpt', note:'Brief note', loading:'Loading the texts…', none:'No results. Try a different word or a shorter query.',
     short:'Type another letter.', error:'Search could not load. Try again or open the full texts.', catalog:'Full texts', layout:q=>'Showing results for “'+q+'”', count:n=>`Results found: ${n}.`},
 };
