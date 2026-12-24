@@ -1,6 +1,6 @@
-import { bookNames, prepare, queryLanguage, search, otherKeyboardLayout, hasLayoutEvidence } from './engine.mjs?v=layout';
+import { bookNames, prepare, queryLanguage, search, otherKeyboardLayout, hasLayoutEvidence } from './engine.mjs?v=everyday';
 import { bundledCatalog, getCatalog, findProjectRoutes } from './projects.mjs?v=projects';
-import { questionStarters as defaultQuestionStarters } from './question-starters.mjs';
+import { questionStarters as defaultQuestionStarters } from './question-starters.mjs?v=everyday';
 
 const ui = {
   ru: {heading:'Задай вопрос', query:'Твой вопрос', questions:'Похожие вопросы', projects:'Проекты', sources:'В полных текстах',
@@ -54,7 +54,7 @@ function safeLink(path){
 }
 function getIndex(lang){
   if (!cache.has(lang)){
-    cache.set(lang,fetch(new URL('data/'+lang+'.json',import.meta.url))
+    cache.set(lang,fetch(new URL('data/'+lang+'.json?v=everyday',import.meta.url))
       .then(r=>{if(!r.ok)throw Error('Missing index');return r.json();})
       .then(prepare).catch(e=>{cache.delete(lang);throw e;}));
   }

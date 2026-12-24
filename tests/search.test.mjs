@@ -30,8 +30,8 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,74);
-    assert.equal(data.faq.filter(x=>x[3]).length,74);
+    assert.equal(data.faq.length,78);
+    assert.equal(data.faq.filter(x=>x[3]).length,78);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
     assert.equal(files.size,9);
@@ -66,3 +66,38 @@ test('all canonical questions give their own answer first',()=>{
 for(const q of ['можно ли вернуть товар','как приготовить борщ','как настроить сканер','я сегодня на работе','search for cheap flights','my phone needs a new battery','can i do this with a drill','не могу подключить карту к банку']){
   test('unrelated: '+q,()=>assert.deepEqual(search(actual[queryLanguage(q)].index,q),{faq:[],sections:[]}));
 }
+
+const everyday = [
+  ['Кто я?','Что означает «я» в модели?'],
+  ['Кто я вообще','Что означает «я» в модели?'],
+  ['А кто я?!','Что означает «я» в модели?'],
+  ['кто я на самом деле','Что означает «я» в модели?'],
+  ['я это мои мысли','Что означает «я» в модели?'],
+  ['зачем я живу','Как модель рассматривает смысл жизни?'],
+  ['что будет когда я умру','Что позиция утверждает и чего не утверждает о смерти?'],
+  ['я сам выбираю','Как модель разбирает выбор и свободу воли?'],
+  ['а вдруг я сплю','Что показывает пример со сном?'],
+  ['что такое сознание','Что такое сознание?'],
+  ['что такое любовь','Как модель описывает любовь?'],
+  ['who am I','What does the “I” mean in the model?'],
+  ['who am I really?','What does the “I” mean in the model?'],
+  ['why am I alive','How does the model approach the meaning of life?'],
+  ['what happens when I die','What does the position claim, and not claim, about death?'],
+  ['what if I am dreaming','What does the dreaming example show?'],
+  ['do I make my own choices','How does the model approach choice and free will?'],
+  ['what is consciousness','What is consciousness?'],
+];
+for(const [q,title] of everyday){
+  test('everyday question: '+q,()=>{
+    const first=search(actual[queryLanguage(q)].index,q).faq[0];
+    assert.equal(first?.title,title);
+    assert.ok(first.note);
+    if(title.includes('«я»')||title.includes('“I”')){
+      assert.ok(decodeURIComponent(first.url).includes('2.2.1'));
+    }
+  });
+}
+test('stop words alone do not get an uncurated answer',()=>{
+  assert.deepEqual(search(actual.ru.index,'кто его'),{faq:[],sections:[]});
+  assert.deepEqual(search(actual.en.index,'who are they'),{faq:[],sections:[]});
+});

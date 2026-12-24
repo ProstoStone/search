@@ -32,7 +32,11 @@
         "реальность и иллюзия",
         "истинное и иллюзорное",
         "как различить реальное и иллюзию",
-        "есть ли разница между реальным и иллюзорным"
+        "есть ли разница между реальным и иллюзорным",
+        "как понять что реально",
+        "как отличить реальность от иллюзии",
+        "а вдруг все иллюзия",
+        "все вокруг иллюзия"
       ],
       "Реальное и иллюзорное различаются относительно друг друга. То, что оба различения принадлежат явлению, не делает их взаимозаменяемыми."
     ],
@@ -47,7 +51,10 @@
         "зависит ли мир от наблюдения",
         "закрыть глаза и мир исчезнет",
         "если закрыть глаза",
-        "мир исчезнет без наблюдателя"
+        "мир исчезнет без наблюдателя",
+        "существует ли мир если на него никто не смотрит",
+        "мир существует без наблюдателя",
+        "если никто не видит мир он исчезает"
       ],
       "Модель рассматривает наблюдателя и наблюдение как различения в явлении, а не как необходимые условия того, чтобы явление было."
     ],
@@ -71,7 +78,11 @@
         "действие без деятеля",
         "кто действует",
         "кто совершает поступок",
-        "если нет деятеля кто действует"
+        "если нет деятеля кто действует",
+        "если не я то кто делает",
+        "кто тогда действует",
+        "кто действует если я не деятель",
+        "кто действует если нет я"
       ],
       "Действие и деятель различимы, но модель не вводит их как отдельные сущности. Это не отрицание того, что действия переживаются."
     ],
@@ -82,7 +93,11 @@
         "душа",
         "есть ли душа",
         "душа и тело",
-        "нематериальная душа"
+        "нематериальная душа",
+        "есть ли у меня душа",
+        "я это душа",
+        "есть ли душа у человека",
+        "существует ли душа"
       ],
       "Душа рассматривается как концепция одушевлённого: способ различать имеющее внутреннее, связанное с телом или продолжающееся. Модель не вводит её как отдельного носителя жизни."
     ],
@@ -104,7 +119,11 @@
         "добро и зло",
         "благо и зло",
         "различие добра и зла",
-        "что считать злом"
+        "что считать злом",
+        "что такое добро и зло",
+        "есть ли абсолютное добро и зло",
+        "добро и зло это объективно",
+        "в чем разница между добром и злом"
       ],
       "Благо и зло описаны как разные направления относительно предпочтительного, а не как самостоятельные свойства явления."
     ],
@@ -115,7 +134,10 @@
         "любовь",
         "что такое любовь",
         "любовь и ненависть",
-        "другой как себя"
+        "другой как себя",
+        "что значит любить",
+        "что происходит когда я люблю",
+        "почему любимый человек кажется своим"
       ],
       "Любовь описана как различение другого не в качестве противопоставленного и чужого, а через близость. Раздел рассматривает, как переживается граница между «я» и другим."
     ],
@@ -168,6 +190,48 @@
         "что значит истинность"
       ],
       "В модели достоверность проверяется через другие концепции. Это не даёт критерия истины вне всех концепций и не делает саму модель окончательной истиной."
+    ],
+    [
+      "Что такое сознание?",
+      "model-2.html#:~:text=2.1.2%20%D0%A1%D0%BE%D0%B7%D0%BD%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BD%D0%B5%20%D1%81%D0%BE%D0%B7%D0%BD%D0%B0%D1%91%D1%82%20%D1%8F%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%2C%20%D0%B0%20%D0%B5%D1%81%D1%82%D1%8C%20%D0%B5%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B7%D0%BB%D0%B8%D1%87%D0%B5%D0%BD%D0%B8%D0%B5",
+      [
+        "что значит быть сознательным",
+        "что такое сознание человека",
+        "что такое осознанность в модели"
+      ],
+      "В «Модели явления» сознание рассматривается как различение явления, а не как отдельная вещь, которая на него смотрит. Это философская постановка вопроса, не объяснение работы мозга."
+    ],
+    [
+      "Что значит быть бессмертным?",
+      "model-2.html#:~:text=3.3%20%D0%91%D0%B5%D1%81%D1%81%D0%BC%D0%B5%D1%80%D1%82%D0%B8%D0%B5%20%E2%80%94%20%D0%BD%D0%B5%20%D0%B4%D0%BB%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D0%BD%D0%B5%20%D0%B7%D0%B0%D0%B2%D0%B5%D1%80%D1%88%D0%B5%D0%BD%D0%B8%D0%B5",
+      [
+        "бессмертие",
+        "что такое бессмертие",
+        "бессмертие значит жить вечно"
+      ],
+      "В модели бессмертие рассматривается через различение конечного и бесконечного. Это способ разобрать понятие, а не утверждение, что человек способен жить вечно."
+    ],
+    [
+      "Почему что-то важно для меня?",
+      "model-3.html#:~:text=5.2%20%D0%A6%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%B5%D1%81%D1%82%D1%8C%20%D1%81%D0%BE%D0%BE%D1%82%D0%BD%D0%BE%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BF%D0%BE%D1%87%D1%82%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC",
+      [
+        "что такое ценность",
+        "что делает что то ценным",
+        "есть ли абсолютная ценность",
+        "почему мы ценим разные вещи"
+      ],
+      "Модель связывает ценность с предпочтением: что-то ценно относительно другого. Она не устанавливает, чему человек должен придавать значение."
+    ],
+    [
+      "Что такое справедливость?",
+      "model-3.html#:~:text=5.4%20%D0%A1%D0%BF%D1%80%D0%B0%D0%B2%D0%B5%D0%B4%D0%BB%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D1%8C%20%E2%80%94%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%86%D0%B8%D1%8F%20%D1%81%D0%BE%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D0%B8%D1%8F%20%D0%B4%D0%B5%D1%8F%D0%BD%D0%B8%D1%8F%20%D0%B8%20%D0%B2%D0%BE%D0%B7%D0%B4%D0%B0%D1%8F%D0%BD%D0%B8%D1%8F",
+      [
+        "что значит справедливо",
+        "почему это несправедливо",
+        "что значит каждый получает по заслугам",
+        "что такое несправедливость"
+      ],
+      "В модели справедливость различается через соответствие поступка и воздаяния или усилия и результата. Это разбор понятия, а не готовое решение о том, кто прав в конкретном споре."
     ]
   ],
   "en": [
@@ -199,7 +263,10 @@
       [
         "reality and illusion",
         "real versus illusory",
-        "how to tell reality from illusion"
+        "how to tell reality from illusion",
+        "how do I know what is real",
+        "how do I tell reality from illusion",
+        "what if everything is an illusion"
       ],
       "The real and the illusory are distinguished in relation to each other. Their both belonging to the phenomenon does not make them interchangeable."
     ],
@@ -210,7 +277,10 @@
         "observer",
         "without an observer",
         "who observes the phenomenon",
-        "does observation make the world exist"
+        "does observation make the world exist",
+        "does the world exist if no one is looking",
+        "does the world exist without observers",
+        "does the world disappear when nobody looks"
       ],
       "The model places the observer and observation among distinctions within the phenomenon, not among conditions required for the phenomenon to be."
     ],
@@ -233,7 +303,10 @@
         "action without an agent",
         "who acts",
         "who performs an action",
-        "who acts if there is no agent"
+        "who acts if there is no agent",
+        "if not me then who acts",
+        "who is doing the acting",
+        "who acts if there is no self"
       ],
       "Action and agent can be distinguished, but the model does not make them separate entities. This does not deny that actions are experienced."
     ],
@@ -244,7 +317,11 @@
         "soul",
         "is there a soul",
         "soul and body",
-        "immaterial soul"
+        "immaterial soul",
+        "do I have a soul",
+        "am I a soul",
+        "do humans have souls",
+        "does the soul exist"
       ],
       "The soul is treated as a concept of the ensouled: a way of distinguishing inwardness, relation to a body, or continuation. The model does not posit it as a separate bearer of life."
     ],
@@ -265,7 +342,11 @@
       [
         "good and evil",
         "how do good and evil differ",
-        "what counts as evil"
+        "what counts as evil",
+        "what are good and evil",
+        "are good and evil absolute",
+        "are good and evil objective",
+        "what is the difference between good and evil"
       ],
       "Good and evil are described as different directions relative to what is preferred, rather than as independent properties of the phenomenon."
     ],
@@ -276,7 +357,10 @@
         "love",
         "what is love",
         "love and hate",
-        "distinguishing another as oneself"
+        "distinguishing another as oneself",
+        "what does it mean to love",
+        "what happens when I love someone",
+        "why does the person I love feel close to me"
       ],
       "Love is described as distinguishing the other through closeness rather than as opposed or alien. The section considers how the boundary between the self and the other is experienced."
     ],
@@ -326,6 +410,48 @@
         "how is truth tested"
       ],
       "In the model, reliability is checked through other concepts. This supplies no criterion of truth outside all concepts and does not make the model ultimate truth."
+    ],
+    [
+      "What is consciousness?",
+      "model_en-2.html#:~:text=2.1.2%20Consciousness%20does%20not%20become%20aware%20of%20the%20phenomenon%3B%20it%20is%20its%20distinction",
+      [
+        "what does it mean to be conscious",
+        "what is human consciousness",
+        "what is awareness in the model"
+      ],
+      "The Model of the Phenomenon treats consciousness as a distinction of the phenomenon, not as a separate thing looking at it. This is a philosophical framing, not an account of how the brain works."
+    ],
+    [
+      "What does it mean to be immortal?",
+      "model_en-2.html#:~:text=3.3%20Immortality%20is%20neither%20duration%20nor%20completion",
+      [
+        "immortality",
+        "what is immortality",
+        "does immortality mean living forever"
+      ],
+      "The model considers immortality through the distinction between the finite and the infinite. It examines the concept without claiming that a person can live forever."
+    ],
+    [
+      "Why does something matter to me?",
+      "model_en-3.html#:~:text=5.2%20Value%20is%20a%20relation%20to%20preference",
+      [
+        "what is value",
+        "what makes something valuable",
+        "is there absolute value",
+        "why do we value different things"
+      ],
+      "The model relates value to preference: something is valuable relative to something else. It does not prescribe what anyone should value."
+    ],
+    [
+      "What is justice?",
+      "model_en-3.html#:~:text=5.4%20Justice%20is%20a%20concept%20of%20correspondence%20between%20an%20act%20and%20retribution",
+      [
+        "what makes something fair",
+        "what is fairness",
+        "what is injustice",
+        "what does getting what you deserve mean"
+      ],
+      "The model describes justice through a correspondence between an act and what follows in return, or between effort and outcome. It examines the concept without deciding who is right in a particular dispute."
     ]
   ]
 }

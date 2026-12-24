@@ -34,3 +34,23 @@ test('empty and substantive queries are left to ordinary search',()=>{
     assert.deepEqual(questionStarters(text,lang),[],text);
   }
 });
+
+test('casual openers offer real questions without hijacking longer queries',()=>{
+  for(const [lang,prefixes] of Object.entries({
+    ru:['чё кого','ЧО, КОГО?!','привет','привет, как дела?','как дела','как жить'],
+    en:['Hi!','What’s up?','hello, how are you?','how should I live'],
+  })){
+    for(const prefix of prefixes){
+      const choices=questionStarters(prefix,lang);
+      assert.equal(choices.length,3,prefix);
+      for(const choice of choices){
+        assert.ok(search(indexes[lang],choice).faq[0]?.note||findProjectRoutes(bundledCatalog,choice,lang).length,choice);
+      }
+    }
+  }
+  assert.equal(questionStarters('кто','ru')[0],'Кто я?');
+  assert.equal(questionStarters('who','en')[0],'Who am I?');
+  for(const [q,lang] of [['как жить со свободой воли','ru'],['привет мир','ru'],['how should I live without certainty','en']]){
+    assert.deepEqual(questionStarters(q,lang),[]);
+  }
+});

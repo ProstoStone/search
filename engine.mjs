@@ -164,7 +164,13 @@ function faqRank(index,q,terms){
 export function search(index, raw) {
   let q=lex(raw).join(' ');
   let terms=queryTokens(raw);
-  if (!terms.length || terms[0].length<2 && terms[0]!=='я' && terms[0]!=='i') return {faq:[],sections:[]};
+  // Questions like "Who am I?" can consist entirely of stop words.
+  // Match a curated full phrase only; don't turn these words into corpus terms.
+  if (!terms.length) {
+    const entry=q && (index.faq.find(entry=>entry.heading.phrase===q)
+      ?? index.faq.find(entry=>entry.aliases.some(([alias])=>alias.phrase===q)));
+    return {faq:entry ? [{title:entry.title,url:entry.url,note:entry.note}] : [],sections:[]};
+  }
   let faq=faqRank(index,q,terms);
   if(!faq.length) {
     const corrected=synonymFallback(index,terms);

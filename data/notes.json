@@ -218,7 +218,10 @@
       "чувственное переживание",
       "мысли тоже переживание",
       "относятся ли эмоции к переживанию",
-      "разница между чувствами и чувственным переживанием"
+      "разница между чувствами и чувственным переживанием",
+      "мысли это тоже переживание",
+      "мысли считаются переживанием",
+      "мысли и чувства входят в переживание"
     ],
     "note": "«Чувственное» здесь не ограничивается работой органов чувств. Определение включает ощущения, эмоции, мысли и состояния."
   },
@@ -227,7 +230,10 @@
       "sensory experiencing",
       "does experiencing include thoughts",
       "are emotions included in experiencing",
-      "is experiencing just the five senses"
+      "is experiencing just the five senses",
+      "are thoughts part of experience",
+      "do thoughts count as experiencing",
+      "are feelings and thoughts part of experiencing"
     ],
     "note": "“Sensory” here is not restricted to the senses. The definition includes sensations, emotions, thoughts and states."
   },
@@ -563,7 +569,10 @@
       "моё существование единственное реальное",
       "моё существование единственное",
       "я существую один",
-      "моё существование единственно"
+      "моё существование единственно",
+      "а вдруг я один существую",
+      "а если существую только я",
+      "только я существую"
     ],
     "note": "Индивидуальное «я» не принимается за основание мира. «Я» и «мир», своё и чужое исследуются как различения внутри явления."
   },
@@ -575,7 +584,10 @@
       "nothing exists but my mind",
       "other people exist only in my mind",
       "only my consciousness is real",
-      "only my experience exists"
+      "only my experience exists",
+      "what if only I exist",
+      "am I the only one who exists",
+      "do I alone exist"
     ],
     "note": "The individual “I” is not taken as the ground of the world. Self and world, one’s own and another’s, are examined as distinctions within the phenomenon."
   },
@@ -669,7 +681,12 @@
       "существует ли внешний мир",
       "существует ли мир независимо от меня",
       "мир не настоящий",
-      "реален ли мир"
+      "реален ли мир",
+      "мир вокруг меня реален",
+      "реален ли мир вокруг меня",
+      "реально ли все что меня окружает",
+      "существует ли мир вне меня",
+      "есть ли мир за пределами моего восприятия"
     ],
     "note": "Обычное существование внешнего мира не отрицается. Не вводится отдельно установленный внешний мир как исходное основание явления."
   },
@@ -681,7 +698,11 @@
       "is the outside world real",
       "does the external world exist",
       "is the world real",
-      "does the world exist independently of me"
+      "does the world exist independently of me",
+      "is the world around me real",
+      "is there a world outside my mind",
+      "does the world exist outside me",
+      "is there a world beyond what I perceive"
     ],
     "note": "The ordinary existence of the external world is not denied. What is not introduced is a separately established external world as the starting ground of the phenomenon."
   },
@@ -692,18 +713,51 @@
       "я кто",
       "исчезает ли я",
       "я это иллюзия",
-      "есть ли отдельное я"
+      "есть ли отдельное я",
+      "кто я",
+      "кто я вообще",
+      "кто вообще я",
+      "кто я такой",
+      "кто я такая",
+      "кто я на самом деле",
+      "кто же я",
+      "кто такой я",
+      "что я такое",
+      "а кто я",
+      "что такое я",
+      "что такое мое я",
+      "что собой представляет мое я",
+      "я это мои мысли",
+      "я это мои воспоминания",
+      "я это мое тело",
+      "существует ли мое я",
+      "есть ли у меня я",
+      "а я вообще существую"
     ],
-    "note": "В модели «я» — различение, через которое различается своё и чужое, внутреннее и внешнее, а не отдельный деятель, производящий эти различения."
+    "note": "В «Модели явления» «я» не нужно отрицать: оно есть как различение своего и чужого, внутреннего и внешнего. Вопрос «кто я?» обычно предполагает отдельного носителя опыта. Модель не вводит такого носителя."
   },
   "What does the “I” mean in the model?": {
     "aliases": [
       "what is the self",
       "i as an entity",
       "is the self an illusion",
-      "what is the subject in the model"
+      "what is the subject in the model",
+      "who am I",
+      "who even am I",
+      "who actually am I",
+      "who am I really",
+      "who am I actually",
+      "what am I",
+      "what am I really",
+      "what is my true self",
+      "what is my self",
+      "do I really exist",
+      "am I my thoughts",
+      "am I my memories",
+      "am I my body",
+      "is there a real me"
     ],
-    "note": "In the model, the “I” is a distinction through which the inner and outer, one’s own and another’s, are distinguished. It is not a separate agent producing those distinctions."
+    "note": "In the Model of the Phenomenon, the “I” is not denied: it is the distinction between one's own and another's, inner and outer. “Who am I?” usually assumes a separate bearer of experience. The model does not introduce one."
   },
   "Считается ли субъект владельцем опыта?": {
     "aliases": [
@@ -738,7 +792,12 @@
       "мой сосед тоже переживает",
       "доказано ли сознание окружающих",
       "что можно доказать о других сознаниях",
-      "переживания окружающих"
+      "переживания окружающих",
+      "другие люди чувствуют как я",
+      "чувствуют ли другие люди",
+      "есть ли у других людей сознание",
+      "как узнать есть ли сознание у других",
+      "у других есть такой же внутренний мир"
     ],
     "note": "Модель рассматривает «моё» и «чужое» сознание как различения внутри явления. Это не отрицание других людей и не отдельное доказательство наличия или отсутствия их сознания."
   },
@@ -747,7 +806,12 @@
       "other minds",
       "do other people have experiences",
       "other consciousnesses",
-      "how can we know about other minds"
+      "how can we know about other minds",
+      "do other people feel like I do",
+      "do other people have minds",
+      "are other people conscious",
+      "how can I know other people are conscious",
+      "do others have an inner life"
     ],
     "note": "The model treats one’s own and another’s consciousness as distinctions within the phenomenon. This is neither a denial of other people nor an independent proof for or against their consciousness."
   },
@@ -793,7 +857,13 @@
       "у меня есть выбор",
       "есть ли свобода выбора",
       "свободно ли я выбираю",
-      "выбираю ли я сам"
+      "выбираю ли я сам",
+      "я сам выбираю",
+      "я сам решаю",
+      "есть ли у меня выбор",
+      "принимаю ли я решения сам",
+      "могу ли я выбирать",
+      "мы правда сами выбираем"
     ],
     "note": "Модель не отменяет переживание выбора. Свобода различается относительно зависимости, а воля связывается с границей субъекта, не с отдельным независимым деятелем."
   },
@@ -803,7 +873,13 @@
       "am i free to choose",
       "can i choose for myself",
       "do i have a choice",
-      "freedom of choice"
+      "freedom of choice",
+      "am I really choosing",
+      "do I make my own choices",
+      "do I have a choice",
+      "are my choices really mine",
+      "can I choose freely",
+      "do we really choose"
     ],
     "note": "The model does not deny the experience of choosing. Freedom is distinguished in relation to dependence, and will is understood through the boundary of the subject rather than an independent agent."
   },
@@ -832,7 +908,13 @@
       "что после смерти",
       "после смерти ничего нет",
       "продолжается ли переживание после смерти",
-      "жизнь после смерти"
+      "жизнь после смерти",
+      "что будет когда я умру",
+      "что происходит когда мы умираем",
+      "исчезну ли я когда умру",
+      "что будет после моей смерти",
+      "есть ли жизнь после смерти",
+      "перестану ли я что либо чувствовать после смерти"
     ],
     "note": "Конец жизни организма и вопрос о конце явления как целого — не одно и то же. Позиция не доказывает ни посмертного продолжения, ни метафизического прекращения индивидуального переживания."
   },
@@ -842,7 +924,12 @@
       "what happens after death",
       "is there life after death",
       "does experiencing continue after death",
-      "consciousness after death"
+      "consciousness after death",
+      "what happens when I die",
+      "what happens when we die",
+      "will I disappear when I die",
+      "what happens after I die",
+      "do I stop experiencing when I die"
     ],
     "note": "The end of an organism’s life and the question of an end to the phenomenon as a whole are different. The position proves neither postmortem continuation nor metaphysical cessation of individual experiencing."
   },
@@ -852,7 +939,19 @@
       "зачем жить",
       "что придает жизни смысл",
       "цель жизни",
-      "жизнь как направление"
+      "жизнь как направление",
+      "зачем я живу",
+      "для чего я живу",
+      "в чем смысл моей жизни",
+      "зачем вообще жить",
+      "есть ли смысл жизни",
+      "в чем смысл жить",
+      "в чем смысл жизни",
+      "для чего мы живем",
+      "зачем мы живем",
+      "есть ли у жизни смысл",
+      "есть ли у жизни цель",
+      "зачем мы здесь"
     ],
     "note": "Модель рассматривает смысл как переживание, различённое в направлении к результату. Она не устанавливает единого результата, к которому все должны стремиться."
   },
@@ -861,7 +960,16 @@
       "meaning of life",
       "what makes life meaningful",
       "purpose of life",
-      "why live"
+      "why live",
+      "why am I alive",
+      "what am I living for",
+      "what is the meaning of my life",
+      "what is the meaning of life",
+      "what is the point of life",
+      "what is the purpose of life",
+      "does life have a purpose",
+      "why are we here",
+      "does life have meaning"
     ],
     "note": "The model treats meaning as experiencing distinguished as directed toward an outcome. It does not impose a single outcome for everyone to pursue."
   },
@@ -871,7 +979,12 @@
       "почему есть страдание",
       "почему мы страдаем",
       "страдание и удовольствие",
-      "почему мне плохо когда всё не как нужно"
+      "почему мне плохо когда всё не как нужно",
+      "почему мне бывает плохо",
+      "откуда берется страдание",
+      "почему люди страдают",
+      "почему мне тяжело принять реальность",
+      "почему тяжело когда все идет не так как хочется"
     ],
     "note": "В этом разделе страдание рассматривается как несогласованность между тем, что есть, и тем, что должно быть в опыте. Это способ разбора в рамках модели, а не обещание устранить страдание."
   },
@@ -880,7 +993,11 @@
       "suffering",
       "why do we suffer",
       "suffering and pleasure",
-      "what should be versus what is"
+      "what should be versus what is",
+      "why do people suffer",
+      "where does suffering come from",
+      "why is it hard to accept reality",
+      "why does it hurt when life isn't how I want it to be"
     ],
     "note": "The section considers suffering as inconsistency between what is and what should be within experience. This is an analysis within the model, not a promise to end suffering."
   },
@@ -945,7 +1062,12 @@
       "модель во сне",
       "может ли сон быть опытом",
       "сон или реальность",
-      "что доказывает пример со сновидением"
+      "что доказывает пример со сновидением",
+      "а вдруг я сплю",
+      "а если я сейчас сплю",
+      "как понять не сон ли это",
+      "а что если вся жизнь сон",
+      "как понять что я не сплю"
     ],
     "note": "Пример проверяет, как модель применима к сну: образы различаются в переживании, а концепции структурируют их в сюжет. Это не метод определения, спит человек или бодрствует."
   },
@@ -958,7 +1080,12 @@
       "could this be a dream",
       "how does the model apply to dreams",
       "dream or reality",
-      "what does the dream example prove"
+      "what does the dream example prove",
+      "what if I am dreaming",
+      "what if I'm dreaming right now",
+      "am I dreaming right now",
+      "how do I know I'm not dreaming",
+      "what if life is a dream"
     ],
     "note": "The example tests how the model applies to dreams: images are distinguished in experiencing and concepts structure them into a story. It is not a test of whether a person is asleep or awake."
   },
