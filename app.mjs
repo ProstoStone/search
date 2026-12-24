@@ -16,4 +16,9 @@ async function supplemental(raw,normalized,lang,slugs){
 }
 const extended={readerQuery,supplemental};
 
-mountSearch(document.querySelector('.shell'),{extended,questionStarters:readerStarters});
+// One entry for the embedded and standalone UI. Keep all search options here.
+export function mountConfiguredSearch(container, options={}){
+  return mountSearch(container,{...options,extended,questionStarters:readerStarters});
+}
+const standalone=document.querySelector('main.shell');
+if(standalone)mountConfiguredSearch(standalone);
