@@ -30,6 +30,21 @@ export function queryLanguage(s, fallback = 'ru') {
   if (/^\s*k\d{0,2}(?:[\s–—-]+k?\d{1,2})?\s*$/i.test(s)) return fallback;
   return /\p{Script=Latin}/u.test(s) ? 'en' : fallback;
 }
+const keyRows = ["qwertyuiop[]asdfghjkl;'zxcvbnm,." , "йцукенгшщзхъфывапролджэячсмитьбю"];
+export function otherKeyboardLayout(text) {
+  const latin=/[a-z]/i.test(text), cyrillic=/[а-яё]/i.test(text);
+  // A bilingual query is intentional; identifiers, punctuation alone and short
+  // prefixes are too ambiguous to reinterpret.
+  if (latin===cyrillic || (text.match(/[a-zа-яё]/gi)??[]).length<4 || /[0-9]/.test(text)) return null;
+  const from=keyRows[cyrillic?1:0], to=keyRows[cyrillic?0:1];
+  const query=[...text].map(ch=>{
+    const i=from.indexOf(ch.toLowerCase());
+    if(i<0) return ch;
+    const mapped=to[i];
+    return ch!==ch.toLowerCase()?mapped.toUpperCase():mapped;
+  }).join('');
+  return {query,lang:cyrillic?'en':'ru'};
+}
 function stem(s) {
   if (/^различ(?:ен|и|а)/u.test(s)) return s.match(/^различ(?:ен|и|а)/u)[0];
   if (s.length < 5) return s;
@@ -72,6 +87,10 @@ function phrases(q, x) {
   return 0;
 }
 export function prepare(data) {
+  const vocabulary=new Set([
+    ...data.faq.flatMap(([title,,aliases])=>[title,...aliases].flatMap(queryTokens)),
+    ...data.sections.flatMap(([,title])=>queryTokens(title))
+  ]);
   return {
     sections: data.sections.map(([book,title,url,blocks])=>({
       book,title,url, heading:indexText(title), blocks:blocks.map(text=>({text,idx:indexText(text)}))
@@ -79,7 +98,8 @@ export function prepare(data) {
     faq: data.faq.map(([title,url,aliases,note])=>({
       title,url,note, heading:indexText(title), aliases:aliases.map(a=>[indexText(a),queryTokens(a)])
     })),
-    lexicon:[...new Set(data.faq.flatMap(([title,,aliases])=>[title,...aliases].flatMap(queryTokens)))].filter(w=>w.length>=5)
+    lexicon:[...new Set(data.faq.flatMap(([title,,aliases])=>[title,...aliases].flatMap(queryTokens)))].filter(w=>w.length>=5),
+    layoutVocabulary:vocabulary
   };
 }
 function excerpt(value, terms) {
@@ -185,4 +205,11 @@ export function search(index, raw) {
     faq:faq.slice(0,4).map(({entry:{title,url,note}})=>({title,url,note})),
     sections:sections.slice(0,8).map(({entry:{title,url,book},excerpt})=>({title,url,book,excerpt}))
   };
+}
+
+export function hasLayoutEvidence(index, text) {
+  const terms=queryTokens(text);
+  if (!terms.some(term=>term.length>=4 && index.layoutVocabulary.has(term))) return false;
+  return terms.every(term=>index.layoutVocabulary.has(term) || index.sections.some(entry=>
+    entry.blocks.some(block=>block.idx.exact.has(term))));
 }

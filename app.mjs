@@ -1,12 +1,12 @@
-import { bookNames, prepare, queryLanguage, search } from './engine.mjs';
+import { bookNames, prepare, queryLanguage, search, otherKeyboardLayout, hasLayoutEvidence } from './engine.mjs?v=layout';
 
 const ui = {
   ru: {heading:'Поиск по работам', query:'Поисковый запрос', questions:'Похожие вопросы', sources:'В полных текстах',
     excerpt:'Фрагмент текста', note:'Краткая справка', loading:'Загружаю тексты…', none:'Ничего не найдено. Попробуй другое слово или более короткий запрос.',
-    short:'Введи ещё букву.', error:'Не удалось загрузить поиск. Попробуй ещё раз или открой полные тексты.', catalog:'Полные тексты', count:n=>`Найдено: ${n}.`},
+    short:'Введи ещё букву.', error:'Не удалось загрузить поиск. Попробуй ещё раз или открой полные тексты.', catalog:'Полные тексты', layout:q=>'Показаны результаты для «'+q+'»', count:n=>`Найдено: ${n}.`},
   en: {heading:'Search the works', query:'Search query', questions:'Related questions', sources:'In the full texts',
     excerpt:'Source excerpt', note:'Brief note', loading:'Loading the texts…', none:'No results. Try a different word or a shorter query.',
-    short:'Type another letter.', error:'Search could not load. Try again or open the full texts.', catalog:'Full texts', count:n=>`Results found: ${n}.`},
+    short:'Type another letter.', error:'Search could not load. Try again or open the full texts.', catalog:'Full texts', layout:q=>'Showing results for “'+q+'”', count:n=>`Results found: ${n}.`},
 };
 const input=document.querySelector('#query');
 const form=document.querySelector('#search-form');
@@ -81,22 +81,40 @@ function list(title,entries,lang,source){
 }
 async function run(id,raw,lang){
   if(id!==processId)return;
-  const p=ui[lang];
+  let p=ui[lang], corrected=null;
+  const loading=setTimeout(()=>{if(id===processId){empty(p.loading,p);status.textContent=p.loading;}},220);
   try{
-    const loading=setTimeout(()=>{if(id===processId){empty(p.loading,p);status.textContent=p.loading;}},220);
-    let index;
-    try{index=await getIndex(lang);}finally{clearTimeout(loading);}
+    const index=await getIndex(lang);
     if(id!==processId)return;
-    const {faq,sections}=search(index,raw);
+    let {faq,sections}=search(index,raw);
+    if(!faq.length&&!sections.length){
+      const alternate=otherKeyboardLayout(raw);
+      if(alternate && alternate.lang!==lang){
+        // Failure to fetch the second dictionary is not an error in the original search.
+        const other=await getIndex(alternate.lang).catch(()=>null);
+        if(id!==processId)return;
+        if(other&&hasLayoutEvidence(other,alternate.query)){
+          const next=search(other,alternate.query);
+          if(next.faq.length||next.sections.length){
+            ({faq,sections}=next);
+            corrected=alternate.query;
+            lang=alternate.lang;
+            p=ui[lang];
+            useLanguage(lang);
+          }
+        }
+      }
+    }
     if(!faq.length&&!sections.length){empty(p.none,p);status.textContent=p.none;return;}
     const fragment=document.createDocumentFragment();
+    if(corrected)fragment.append(node('p',p.layout(corrected),'empty'));
     if(faq.length)fragment.append(list(p.questions,faq,lang,false));
     if(sections.length)fragment.append(list(p.sources,sections,lang,true));
     results.replaceChildren(fragment);
-    status.textContent=p.count(faq.length+sections.length);
+    status.textContent=(corrected?p.layout(corrected)+'. ':'')+p.count(faq.length+sections.length);
   }catch{
     if(id===processId){empty(p.error,p,true);status.textContent=p.error;}
-  }
+  }finally{clearTimeout(loading);}
 }
 function refresh(immediate=false,showShort=false){
   const id=++processId;
