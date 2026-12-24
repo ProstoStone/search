@@ -2,13 +2,19 @@
   "Что такое монофеноменализм?": {
     "aliases": [
       "определение монофеноменализма",
-      "монофеноменализм определение"
+      "монофеноменализм определение",
+      "объясни монофеноменализм простыми словами",
+      "главная идея монофеноменализма",
+      "суть монофеноменализма"
     ],
     "note": "Это исходная философская позиция: всё, что есть, рассматривается как одно явление, без заранее установленного независимого основания за его пределами."
   },
   "What is monophenomenalism?": {
     "aliases": [
-      "definition of monophenomenalism"
+      "definition of monophenomenalism",
+      "monophenomenalism in simple terms",
+      "main idea of monophenomenalism",
+      "what does monophenomenalism mean"
     ],
     "note": "It is a philosophical starting position: everything that is is treated as one phenomenon without taking an independently established ground beyond it as a starting point."
   },
@@ -17,7 +23,17 @@
       "единое явление",
       "одно явление это один предмет",
       "почему явление одно",
-      "одно означает число"
+      "одно означает число",
+      "всё одно значит различий нет",
+      "один объект или много",
+      "всё есть одно явление",
+      "единое и многое",
+      "одно или многое",
+      "почему одним а не многими",
+      "как одновременно одно и многое",
+      "единство не отменяет различий",
+      "как единство допускает различия",
+      "единство и множество различий"
     ],
     "note": "«Одно» не означает единственный предмет и не отменяет различий. Единство здесь принимается как исходная позиция, а не доказывается предыдущими посылками."
   },
@@ -25,181 +41,201 @@
     "aliases": [
       "why is the phenomenon one",
       "is one a number",
-      "one phenomenon"
+      "one phenomenon",
+      "does oneness eliminate differences",
+      "does one mean a single object",
+      "everything is one phenomenon",
+      "one thing all that exists",
+      "only one thing exists",
+      "oneness and many differences"
     ],
     "note": "“One” does not mean a single object or erase distinctions. Unity is adopted as a starting position, not proved by the preceding premises."
   },
-  "Что следует из аргумента, а что принимается как исходная позиция?": {
+  "С чего начинается аргумент?": {
     "aliases": [
-      "доказано ли единство явления",
-      "что доказал аргумент",
-      "строгое доказательство единства"
+      "первая посылка",
+      "почему переживание нельзя отрицать",
+      "с чего начинается монофеноменализм",
+      "есть ли переживание вообще"
     ],
-    "note": "Аргумент ограничивает доступную проверку и обоснование рамками переживания. Сам по себе он не доказывает, что явление метафизически едино."
+    "note": "Исходный пункт: есть переживание. Даже сомнение или отрицание уже даны в переживании. Эта посылка сама по себе не устанавливает, что всё существующее тождественно переживанию."
   },
-  "What follows from the argument, and what is adopted as a starting position?": {
+  "Where does the argument begin?": {
     "aliases": [
-      "does the argument prove unity",
-      "does the argument prove that all is experiencing"
+      "first premise",
+      "why can't experiencing be denied",
+      "where does monophenomenalism start",
+      "is there any experiencing at all"
     ],
-    "note": "The argument limits available testing and justification to experiencing. It does not by itself prove that the phenomenon is metaphysically one."
-  },
-  "В чём различие между позицией и моделью?": {
-    "aliases": [
-      "разница между монофеноменализмом и моделью явления",
-      "модель и позиция"
-    ],
-    "note": "Монофеноменализм задаёт исходную позицию. «Модель явления» даёт дополнительные тезисы и инструмент для исследования следствий."
-  },
-  "How does the position differ from the model?": {
-    "aliases": [
-      "difference between model and monophenomenalism",
-      "position versus model"
-    ],
-    "note": "Monophenomenalism states the starting position. The Model of the Phenomenon adds theses and provides a tool for examining implications."
-  },
-  "Почему это не солипсизм?": {
-    "aliases": [
-      "солипсизм",
-      "существую только я",
-      "кроме меня никого нет",
-      "всё существует только в моей голове",
-      "это солипсизм"
-    ],
-    "note": "Индивидуальное «я» не принимается за основание мира. «Я» и «мир», своё и чужое исследуются как различения внутри явления."
-  },
-  "Why is this not solipsism?": {
-    "aliases": [
-      "solipsism",
-      "only i exist",
-      "everything is in my head",
-      "nothing exists but my mind"
-    ],
-    "note": "The individual “I” is not taken as the ground of the world. Self and world, one’s own and another’s, are examined as distinctions within the phenomenon."
-  },
-  "Почему это не сводится к идеализму?": {
-    "aliases": [
-      "идеализм",
-      "мир создается сознанием",
-      "ум создает мир",
-      "создает ли сознание мир"
-    ],
-    "note": "Позиция не объявляет ум или дух основанием явления и не утверждает, что индивидуальное сознание создаёт мир."
-  },
-  "Why is this not reducible to idealism?": {
-    "aliases": [
-      "idealism",
-      "does the mind create the world",
-      "the world is made by consciousness"
-    ],
-    "note": "The position does not make mind or spirit the ground of the phenomenon, or claim that individual consciousness creates the world."
-  },
-  "Значит ли отказ от времени как основания, что явление вневременно?": {
-    "aliases": [
-      "вневременность",
-      "явление вне времени",
-      "явление вневременно",
-      "время не существует"
-    ],
-    "note": "Не вводить время как основание явления не значит приписывать явлению вневременность. Правило карты относится и к положительным, и к отрицательным свойствам."
-  },
-  "Does refusing to make time a ground mean the phenomenon is timeless?": {
-    "aliases": [
-      "timelessness",
-      "the phenomenon is timeless",
-      "the phenomenon is outside time",
-      "time does not exist"
-    ],
-    "note": "Not making time a ground of the phenomenon does not mean attributing timelessness to it. The map applies this rule to both positive and negative properties."
-  },
-  "Отрицает ли позиция внешний мир?": {
-    "aliases": [
-      "мир иллюзия",
-      "внешнего мира нет",
-      "отрицание внешнего мира"
-    ],
-    "note": "Обычное существование внешнего мира не отрицается. Не вводится отдельно установленный внешний мир как исходное основание явления."
-  },
-  "Does the position deny the external world?": {
-    "aliases": [
-      "is the outside world an illusion",
-      "the external world does not exist",
-      "world denial"
-    ],
-    "note": "The ordinary existence of the external world is not denied. What is not introduced is a separately established external world as the starting ground of the phenomenon."
-  },
-  "Что означает «я» в модели?": {
-    "aliases": [
-      "субъект я",
-      "наблюдатель",
-      "я как сущность",
-      "я кто"
-    ],
-    "note": "В модели «я» — различение, через которое различается своё и чужое, внутреннее и внешнее, а не отдельный деятель, производящий эти различения."
-  },
-  "What does the “I” mean in the model?": {
-    "aliases": [
-      "what is the self",
-      "observer",
-      "i as an entity"
-    ],
-    "note": "In the model, the “I” is a distinction through which the inner and outer, one’s own and another’s, are distinguished. It is not a separate agent producing those distinctions."
-  },
-  "Что показывает пример со сном?": {
-    "aliases": [
-      "сон",
-      "сон и явь",
-      "сны",
-      "сновидение",
-      "во сне",
-      "как отличить сон от яви"
-    ],
-    "note": "Пример проверяет, как модель применима к сну: образы различаются в переживании, а концепции структурируют их в сюжет. Это не метод определения, спит человек или бодрствует."
-  },
-  "What does the dreaming example show?": {
-    "aliases": [
-      "dream",
-      "dreaming",
-      "dream versus reality",
-      "distinguish dream from waking"
-    ],
-    "note": "The example tests how the model applies to dreams: images are distinguished in experiencing and concepts structure them into a story. It is not a test of whether a person is asleep or awake."
-  },
-  "Нужно ли проходить все проверки K01–K58?": {
-    "aliases": [
-      "k01 k58",
-      "все пункты карты",
-      "все диагностики",
-      "обязательны ли проверки",
-      "как выбирать проверки"
-    ],
-    "note": "Нет. K01–K58 служат справочником: для конкретного разбора выбирают подходящие проверки, а неприменимый пункт сам по себе не считается ошибкой."
-  },
-  "Do you need to run all checks K01–K58?": {
-    "aliases": [
-      "k01 k58",
-      "all map entries",
-      "mandatory diagnostic checks",
-      "how to choose checks"
-    ],
-    "note": "No. K01–K58 are a reference: choose checks relevant to the case. An inapplicable check is not itself an error."
+    "note": "The starting point is that there is experiencing. Even doubt or denial is given in experiencing. This premise alone does not establish that everything that exists is identical with experiencing."
   },
   "Можно ли проверить переживание извне?": {
     "aliases": [
       "выход за пределы переживания",
-      "проверка вне опыта"
+      "проверка вне опыта",
+      "можно ли встать вне переживания",
+      "как проверить опыт снаружи",
+      "проверка независимо от опыта",
+      "можно ли выйти из переживания"
     ],
     "note": "Доступные нам наблюдение, сомнение и проверка сами даны в переживании. Аргумент говорит об этом пределе проверки, а не доказывает, что за пределами ничего нет."
   },
   "Can experiencing be verified from outside?": {
     "aliases": [
       "outside experiencing",
-      "independent verification outside experience"
+      "independent verification outside experience",
+      "can we step outside experience",
+      "can we verify experience from the outside",
+      "can we test from beyond experiencing"
     ],
     "note": "Available observation, doubt and verification are themselves given in experiencing. The argument concerns that limit; it does not prove that nothing exists beyond it."
   },
+  "Что следует из аргумента, а что принимается как исходная позиция?": {
+    "aliases": [
+      "доказано ли единство явления",
+      "что доказал аргумент",
+      "строгое доказательство единства",
+      "граница доказательной силы",
+      "из переживания следует единство",
+      "почему аргумент не доказывает онтологию",
+      "онтологическое единство нельзя вывести из аргумента"
+    ],
+    "note": "Аргумент ограничивает доступную проверку и обоснование рамками переживания. Сам по себе он не доказывает, что явление метафизически едино."
+  },
+  "What follows from the argument, and what is adopted as a starting position?": {
+    "aliases": [
+      "does the argument prove unity",
+      "does the argument prove that all is experiencing",
+      "limits of the argument",
+      "why the argument does not prove metaphysical unity",
+      "does unity follow from the premises"
+    ],
+    "note": "The argument limits available testing and justification to experiencing. It does not by itself prove that the phenomenon is metaphysically one."
+  },
+  "Что монофеноменализм не утверждает?": {
+    "aliases": [
+      "границы позиции",
+      "чего не говорит монофеноменализм",
+      "что теория не доказывает",
+      "обязательные выводы монофеноменализма"
+    ],
+    "note": "Позиция не отрицает предметы, людей или внешний мир в обычном смысле, не делает индивидуальное или универсальное сознание субстанцией и не превращает выводы модели в обязательные следствия."
+  },
+  "What does monophenomenalism not claim?": {
+    "aliases": [
+      "limits of the position",
+      "what monophenomenalism does not say",
+      "what the position does not prove"
+    ],
+    "note": "The position does not deny ordinary objects, people or the external world, make an individual or universal consciousness a substance, or make the model’s conclusions mandatory implications."
+  },
+  "В чём различие между позицией и моделью?": {
+    "aliases": [
+      "разница между монофеноменализмом и моделью явления",
+      "модель и позиция",
+      "нужна ли модель для монофеноменализма",
+      "это два названия одного",
+      "модель и монофеноменализм одно и то же"
+    ],
+    "note": "Монофеноменализм задаёт исходную позицию. «Модель явления» даёт дополнительные тезисы и инструмент для исследования следствий."
+  },
+  "How does the position differ from the model?": {
+    "aliases": [
+      "difference between model and monophenomenalism",
+      "position versus model",
+      "does monophenomenalism depend on the model",
+      "are the model and the position the same",
+      "do you have to accept the model"
+    ],
+    "note": "Monophenomenalism states the starting position. The Model of the Phenomenon adds theses and provides a tool for examining implications."
+  },
+  "От чего зависит статус конкретного следствия?": {
+    "aliases": [
+      "четыре статуса следствий",
+      "совместимость и следование",
+      "что является следствием позиции",
+      "совместимо но не следует",
+      "вывод следует только из модели",
+      "вывод следует лишь в рамках модели",
+      "вывод только модели",
+      "следует лишь из дополнительных тезисов"
+    ],
+    "note": "Различают четыре случая: вывод прямо следует из позиции; следует с дополнительными тезисами модели; лишь совместим и требует отдельного обоснования; противоречит позиции или требует уточнения."
+  },
+  "What determines the status of an implication?": {
+    "aliases": [
+      "four statuses of implications",
+      "compatible but not entailed",
+      "what follows from the model",
+      "compatibility versus entailment"
+    ],
+    "note": "There are four cases: directly entailed by the position; entailed with the model’s additional theses; compatible but needing independent justification; or in conflict with the position or requiring clarification."
+  },
+  "Что означает «всё» и каковы границы этого утверждения?": {
+    "aliases": [
+      "всё о чем именно",
+      "на что распространяется слово всё",
+      "универсальность явления",
+      "что охватывает исходное всё"
+    ],
+    "note": "Карта отличает происхождение тезисов, универсальный охват принятой позиции и работу с конкретным опытом. Универсальный охват не доказывается тем, что рассуждение доступно в переживании."
+  },
+  "What does “everything” mean, and what is the scope of the claim?": {
+    "aliases": [
+      "what does everything include",
+      "scope of everything",
+      "is everything limited to this physical world",
+      "does everything have universal scope"
+    ],
+    "note": "The map distinguishes the origin of the theses, the universal scope of the adopted position, and the examination of a particular experience. That scope is not proved by the fact that reasoning is available within experiencing."
+  },
+  "Где читать пять тезисов «Модели явления»?": {
+    "aliases": [
+      "пять тезисов",
+      "5 тезисов",
+      "основные тезисы модели явления",
+      "ядро модели",
+      "краткая схема модели",
+      "перечень тезисов",
+      "список пяти тезисов",
+      "где изложены основные тезисы"
+    ],
+    "note": "Пять тезисов стоят подряд в начале основной части «Модели явления». За ними идут определения. Здесь полезно читать исходные формулировки целиком."
+  },
+  "Where are the five theses of the Model of the Phenomenon?": {
+    "aliases": [
+      "five theses",
+      "5 theses",
+      "core claims of the model",
+      "main theses of the model",
+      "the model in five theses"
+    ],
+    "note": "The five theses appear together at the start of the main text of the Model of the Phenomenon, followed by its definitions. This is the place to read the formulations in full."
+  },
+  "Что входит в чувственное переживание?": {
+    "aliases": [
+      "переживание только ощущения",
+      "чувственное переживание",
+      "мысли тоже переживание",
+      "относятся ли эмоции к переживанию",
+      "разница между чувствами и чувственным переживанием"
+    ],
+    "note": "«Чувственное» здесь не ограничивается работой органов чувств. Определение включает ощущения, эмоции, мысли и состояния."
+  },
+  "What counts as sensory experiencing?": {
+    "aliases": [
+      "sensory experiencing",
+      "does experiencing include thoughts",
+      "are emotions included in experiencing",
+      "is experiencing just the five senses"
+    ],
+    "note": "“Sensory” here is not restricted to the senses. The definition includes sensations, emotions, thoughts and states."
+  },
   "Чем концепция отличается от словесного ярлыка?": {
     "aliases": [
+      "что значит концепция в модели",
+      "концепция это просто слово",
+      "концепция и понятие",
       "концепция",
       "что такое концепция",
       "понятие концепции",
@@ -210,11 +246,1005 @@
   },
   "How does a concept differ from a verbal label?": {
     "aliases": [
+      "are concepts just words",
+      "what does concept mean in the model",
+      "concept versus word",
       "concept",
       "what is a concept",
       "definition of concept",
       "concept system of distinctions"
     ],
     "note": "In the Model of the Phenomenon, a concept is a system of distinctions, not the word itself. The Working Map clarifies the difference in § II.3.6."
+  },
+  "Почему различение не требует отдельного различающего?": {
+    "aliases": [
+      "кто различает",
+      "кто производит различения",
+      "различающий субъект",
+      "нужен ли деятель чтобы различать",
+      "кто видит зеленое",
+      "различение причинный акт",
+      "различение как акт",
+      "различение совершается действием"
+    ],
+    "note": "Карта предлагает не превращать различение в акт отдельного исполнителя. Зелёное дано как различённое зелёным, а не окрашено особой действующей концепцией."
+  },
+  "Why does distinction not require a separate distinguisher?": {
+    "aliases": [
+      "who makes distinctions",
+      "who distinguishes",
+      "does distinction require a subject",
+      "who sees the green"
+    ],
+    "note": "The map cautions against making a distinction an act performed by a separate agent. Green is given as distinguished as green, not colored by a concept acting on it."
+  },
+  "Влечёт ли различение исходное разделение?": {
+    "aliases": [
+      "различение или разделение",
+      "различия означают независимость",
+      "влечёт ли различие две сущности",
+      "две части значит две субстанции"
+    ],
+    "note": "Различить «я» и «мир» можно, не объявляя их двумя независимыми началами. Отказ от такой независимости не стирает самих различий."
+  },
+  "Does making a distinction entail an original separation?": {
+    "aliases": [
+      "does difference imply independence",
+      "distinction versus separation",
+      "does a distinction imply two substances"
+    ],
+    "note": "Self and world can be distinguished without being declared independent grounds. Not positing such independence does not erase the distinctions."
+  },
+  "Означает ли «структурируют» процесс во времени?": {
+    "aliases": [
+      "концепции делают опыт",
+      "концепции создают опыт",
+      "что было до концепций",
+      "процесс структурирования",
+      "опыт как результат процесса",
+      "делают опыт из сырья",
+      "идея делает опыт",
+      "опыт из сырья",
+      "делаем опыт из материала"
+    ],
+    "note": "«Структурируют» не означает, что концепции во времени обрабатывают неоформленный материал. Четвёртый и пятый тезисы описывают тот же опыт, а не стадии его производства."
+  },
+  "Does “structure” imply a process in time?": {
+    "aliases": [
+      "do concepts create experience",
+      "what comes before concepts",
+      "is structuring a process",
+      "do concepts produce experience"
+    ],
+    "note": "“Structure” does not mean that concepts process raw material over time. Theses four and five describe the same experience rather than stages in its production."
+  },
+  "Явление, переживание, различение, концепция и опыт: пять отдельных вещей?": {
+    "aliases": [
+      "пять сущностей в модели",
+      "явление и переживание это разные объекты",
+      "переживание различение концепция опыт различия терминов",
+      "термины как части явления"
+    ],
+    "note": "Термины различаются в изложении, но не обозначают пять отдельных частей явления или цепочку, в которой одна превращается в другую."
+  },
+  "Are phenomenon, experiencing, distinction, concept and experience five separate things?": {
+    "aliases": [
+      "five separate entities",
+      "are phenomenon and experiencing separate objects",
+      "do the five terms name separate parts"
+    ],
+    "note": "The terms are distinguished for exposition, but do not designate five separate parts of the phenomenon or links in a chain of transformations."
+  },
+  "Как время и пространство структурируют опыт движения?": {
+    "aliases": [
+      "время пространство движение",
+      "что такое время и пространство",
+      "почему мы переживаем движение",
+      "движение как изменение"
+    ],
+    "note": "В модели движение переживается как изменение. Время структурирует изменение, пространство — границы. Ни одно не объявляется самостоятельным основанием движения."
+  },
+  "How do time and space structure the experience of movement?": {
+    "aliases": [
+      "time space and movement",
+      "what are time and space in the model",
+      "how is motion experienced"
+    ],
+    "note": "In the model, movement is experienced as change. Time structures change and space structures boundaries; neither is made an independent ground of movement."
+  },
+  "Значит ли отказ от времени как основания, что явление вневременно?": {
+    "aliases": [
+      "вневременность",
+      "явление вне времени",
+      "явление вневременно",
+      "время не существует",
+      "отрицает ли модель время",
+      "в явлении нет времени",
+      "явление безвременно",
+      "время существует или нет"
+    ],
+    "note": "Не вводить время как основание явления не значит приписывать явлению вневременность. Правило карты относится и к положительным, и к отрицательным свойствам."
+  },
+  "Does refusing to make time a ground mean the phenomenon is timeless?": {
+    "aliases": [
+      "timelessness",
+      "the phenomenon is timeless",
+      "the phenomenon is outside time",
+      "time does not exist",
+      "does the model deny time",
+      "is time unreal",
+      "time has been denied",
+      "no time in the phenomenon"
+    ],
+    "note": "Not making time a ground of the phenomenon does not mean attributing timelessness to it. The map applies this rule to both positive and negative properties."
+  },
+  "Чем обусловленность отличается от детерминизма?": {
+    "aliases": [
+      "детерминизм",
+      "всё предопределено",
+      "предопределено ли происходящее",
+      "обусловленность и предопределение",
+      "заранее всё определено",
+      "всё заранее определено",
+      "заранее определённое событие"
+    ],
+    "note": "Обусловленность здесь описывает, как концепции структурируют опыт. Она не означает, что одно самостоятельно существующее событие заранее определило другое."
+  },
+  "How does conditioning differ from determinism?": {
+    "aliases": [
+      "determinism",
+      "is everything predetermined",
+      "conditioning versus determinism",
+      "is the phenomenon predetermined"
+    ],
+    "note": "Conditioning here describes how concepts structure experience. It does not mean that one independently existing event determined another in advance."
+  },
+  "Почему модель называется концепцией, а не истиной?": {
+    "aliases": [
+      "истинна ли модель",
+      "модель это истина",
+      "почему концепция а не истина",
+      "абсолютная истина модели"
+    ],
+    "note": "Модель описывает, как явление различается в опыте. Она сама тоже концепция в явлении, а не объяснение его якобы истинного состояния или окончательное основание."
+  },
+  "Why is the model called a concept rather than truth itself?": {
+    "aliases": [
+      "is the model true",
+      "model versus truth",
+      "does the model claim absolute truth"
+    ],
+    "note": "The model describes how the phenomenon is distinguished in experience. The model is itself a concept within the phenomenon, not an account of its supposedly true condition or an ultimate ground."
+  },
+  "Есть ли родство с монизмом?": {
+    "aliases": [
+      "монизм",
+      "монофеноменализм это монизм",
+      "единая субстанция",
+      "разница с обычным монизмом"
+    ],
+    "note": "В широком смысле монофеноменализм можно считать разновидностью монизма. Специфика в том, что «одно» не вводит единую субстанцию или отдельную фундаментальную природу."
+  },
+  "Is there a relation to monism?": {
+    "aliases": [
+      "monism",
+      "is monophenomenalism monism",
+      "a single substance",
+      "difference from monism"
+    ],
+    "note": "In a broad sense, monophenomenalism can be treated as a form of monism. Its distinctive point is that “one” does not introduce a single substance or separate fundamental nature."
+  },
+  "Чем позиция отличается от феноменализма?": {
+    "aliases": [
+      "феноменализм",
+      "предметы это набор ощущений",
+      "милль и монофеноменализм",
+      "вещь сводится к ощущениям"
+    ],
+    "note": "Монофеноменализм не сводит предмет к набору ощущений или к «более основному» переживанию. Предмет и ощущение различимы внутри одного явления."
+  },
+  "How does the position differ from phenomenalism?": {
+    "aliases": [
+      "phenomenalism",
+      "are objects bundles of sensations",
+      "mill and monophenomenalism",
+      "are things reducible to sensations"
+    ],
+    "note": "Monophenomenalism does not reduce an object to a bundle of sensations or to a more fundamental experiencing. Object and sensation are distinguishable within one phenomenon."
+  },
+  "Что отличает её от нейтрального монизма?": {
+    "aliases": [
+      "нейтральный монизм",
+      "нейтральное основание сознания и материи",
+      "сознание и материя из одного нейтрального начала"
+    ],
+    "note": "Монофеноменализм не выводит ментальное и физическое из общей нейтральной природы. Даже если отдельные варианты нейтрального монизма близки в трактовке опыта, это не делает позиции тождественными."
+  },
+  "What sets it apart from neutral monism?": {
+    "aliases": [
+      "neutral monism",
+      "a neutral ground for mind and matter",
+      "does neutral stuff underlie mind and matter"
+    ],
+    "note": "Monophenomenalism does not derive the mental and the physical from a common neutral nature. Proximity in how some forms of neutral monism treat experience does not make the positions identical."
+  },
+  "В чём различие с адвайта-ведантой?": {
+    "aliases": [
+      "адвайта",
+      "веданта",
+      "брахман и монофеноменализм",
+      "монофеноменализм это адвайта",
+      "атман брахман"
+    ],
+    "note": "В сопоставлении с адвайтой Шанкары монофеноменализм не вводит Брахман или универсальное сознание как основу и не предписывает освобождение как цель."
+  },
+  "How does it differ from Advaita Vedānta?": {
+    "aliases": [
+      "advaita",
+      "vedanta",
+      "brahman and monophenomenalism",
+      "is this advaita",
+      "atman and brahman"
+    ],
+    "note": "In the comparison with Śaṅkara’s Advaita, monophenomenalism posits neither Brahman nor universal consciousness as a ground and does not prescribe liberation as a goal."
+  },
+  "Почему это не сводится к идеализму?": {
+    "aliases": [
+      "идеализм",
+      "мир создается сознанием",
+      "ум создает мир",
+      "создает ли сознание мир",
+      "что первично ум или материя",
+      "идеализм ли это",
+      "весь мир создаётся умом",
+      "ум первичен материя вторична"
+    ],
+    "note": "Позиция не объявляет ум или дух основанием явления и не утверждает, что индивидуальное сознание создаёт мир."
+  },
+  "Why is this not reducible to idealism?": {
+    "aliases": [
+      "idealism",
+      "does the mind create the world",
+      "the world is made by consciousness",
+      "mind first matter second",
+      "is it a form of idealism",
+      "does individual consciousness make the world"
+    ],
+    "note": "The position does not make mind or spirit the ground of the phenomenon, or claim that individual consciousness creates the world."
+  },
+  "Как позиция соотносится с феноменологией?": {
+    "aliases": [
+      "феноменология",
+      "гуссерль",
+      "интенциональность",
+      "разница с феноменологией",
+      "феномелогия"
+    ],
+    "note": "Феноменология исследует данность предмета и направленность переживания. Монофеноменализм предлагает рассматривать предметную направленность внутри единого явления; это не обвинение всей феноменологии в дуализме."
+  },
+  "How does the position relate to phenomenology?": {
+    "aliases": [
+      "phenomenology",
+      "husserl",
+      "intentionality",
+      "difference from phenomenology"
+    ],
+    "note": "Phenomenology examines how an object is given and how experiencing is directed toward it. Monophenomenalism proposes examining directedness within one phenomenon; this does not charge all phenomenology with dualism."
+  },
+  "В чём отличие от радикального конструктивизма?": {
+    "aliases": [
+      "радикальный конструктивизм",
+      "глазерсфельд",
+      "познание создаёт реальность",
+      "строит ли познающий субъект мир"
+    ],
+    "note": "Радикальный конструктивизм обсуждает, как строится знание и работают познавательные схемы. Монофеноменализм не утверждает, что субъект создаёт мир познанием; исходный вопрос здесь о единстве явления."
+  },
+  "How does it differ from radical constructivism?": {
+    "aliases": [
+      "radical constructivism",
+      "von glasersfeld",
+      "does knowing create reality",
+      "does the knower construct the world"
+    ],
+    "note": "Radical constructivism considers how knowledge is constructed and how schemes of knowing work. Monophenomenalism does not claim that a subject creates the world by knowing; its starting point is the unity of the phenomenon."
+  },
+  "Почему это не солипсизм?": {
+    "aliases": [
+      "солипсизм",
+      "существую только я",
+      "кроме меня никого нет",
+      "всё существует только в моей голове",
+      "это солипсизм",
+      "все люди существуют только в моем сознании",
+      "только мое сознание реально",
+      "мир только у меня в голове",
+      "существует один лишь я",
+      "моё существование единственное реальное",
+      "моё существование единственное",
+      "я существую один",
+      "моё существование единственно"
+    ],
+    "note": "Индивидуальное «я» не принимается за основание мира. «Я» и «мир», своё и чужое исследуются как различения внутри явления."
+  },
+  "Why is this not solipsism?": {
+    "aliases": [
+      "solipsism",
+      "only i exist",
+      "everything is in my head",
+      "nothing exists but my mind",
+      "other people exist only in my mind",
+      "only my consciousness is real",
+      "only my experience exists"
+    ],
+    "note": "The individual “I” is not taken as the ground of the world. Self and world, one’s own and another’s, are examined as distinctions within the phenomenon."
+  },
+  "Как критиковать позицию без экспериментальной фальсификации?": {
+    "aliases": [
+      "фальсифицируемость",
+      "можно ли опровергнуть",
+      "невозможно опровергнуть значит бессмысленно",
+      "можно ли проверить экспериментом",
+      "научный эксперимент",
+      "проверка научным экспериментом",
+      "экспериментальная проверка",
+      "подтверждение экспериментом"
+    ],
+    "note": "У позиции нет собственных экспериментальных предсказаний. Критика всё же может проверять определения, противоречия и выводы; эмпирические следствия, если их предлагают, требуют отдельной проверки."
+  },
+  "How can the position be criticized without experimental falsification?": {
+    "aliases": [
+      "falsifiability",
+      "can it be falsified",
+      "how could it be disproved",
+      "can it be tested experimentally"
+    ],
+    "note": "The position does not make experimental predictions of its own. Criticism can still examine definitions, contradictions and inferences; any proposed empirical implications require separate testing."
+  },
+  "Не сводится ли аргумент к тавтологии?": {
+    "aliases": [
+      "тавтология",
+      "всё есть явление это просто определение",
+      "круг в рассуждении",
+      "переименование всего"
+    ],
+    "note": "Формула может выглядеть определением, если «явление» уже названо всем существующим. Содержательный шаг позиции — принять единство, не вводя второго основания. Одно определение этого не доказывает."
+  },
+  "Is the argument a tautology?": {
+    "aliases": [
+      "tautology",
+      "is this just a definition",
+      "circular argument",
+      "just renaming everything"
+    ],
+    "note": "The formula can look like a definition if “phenomenon” already means everything that exists. The substantive step is adopting unity without positing a second ground; a definition alone does not prove it."
+  },
+  "Не вводит ли позиция сама необоснованное онтологическое утверждение?": {
+    "aliases": [
+      "онтологическое допущение",
+      "скрытая онтология",
+      "позиция сама вводит метафизику",
+      "онтологическое или методологическое"
+    ],
+    "note": "Принятие единого явления имеет онтологический смысл. Его надо отличать от методологического отказа заранее вводить независимое основание. Это не нейтральное наблюдение и не дедуктивно установленный факт."
+  },
+  "Does the position itself make an unjustified ontological claim?": {
+    "aliases": [
+      "ontological assumption",
+      "hidden ontology",
+      "is the position itself metaphysical",
+      "ontological versus methodological"
+    ],
+    "note": "Adopting one phenomenon has ontological significance. It is distinct from the methodological decision not to posit an independent ground in advance. It is neither a neutral observation nor a deductively established fact."
+  },
+  "Что монофеноменализм даёт науке и чего не обещает?": {
+    "aliases": [
+      "научная теория",
+      "отношение к науке",
+      "новый закон физики",
+      "заменяет ли научный метод",
+      "какие предсказания делает",
+      "что именно предсказывает модель",
+      "делает ли модель предсказания",
+      "предсказания в рамках модели",
+      "следуют ли научные результаты из модели"
+    ],
+    "note": "Позиция не заменяет научный метод, не вводит физических законов и не даёт собственных предсказаний. Она позволяет философски исследовать такие понятия, как причинность, объективность и наблюдение."
+  },
+  "What does monophenomenalism contribute to science, and what does it not promise?": {
+    "aliases": [
+      "scientific theory",
+      "relation to science",
+      "new law of physics",
+      "does it replace science",
+      "what predictions does it make"
+    ],
+    "note": "The position does not replace scientific method, supply physical laws or make predictions of its own. It can support philosophical inquiry into concepts such as causality, objectivity and observation."
+  },
+  "Отрицает ли позиция внешний мир?": {
+    "aliases": [
+      "мир иллюзия",
+      "внешнего мира нет",
+      "отрицание внешнего мира",
+      "существует ли внешний мир",
+      "существует ли мир независимо от меня",
+      "мир не настоящий",
+      "реален ли мир"
+    ],
+    "note": "Обычное существование внешнего мира не отрицается. Не вводится отдельно установленный внешний мир как исходное основание явления."
+  },
+  "Does the position deny the external world?": {
+    "aliases": [
+      "is the outside world an illusion",
+      "the external world does not exist",
+      "world denial",
+      "is the outside world real",
+      "does the external world exist",
+      "is the world real",
+      "does the world exist independently of me"
+    ],
+    "note": "The ordinary existence of the external world is not denied. What is not introduced is a separately established external world as the starting ground of the phenomenon."
+  },
+  "Что означает «я» в модели?": {
+    "aliases": [
+      "субъект я",
+      "я как сущность",
+      "я кто",
+      "исчезает ли я",
+      "я это иллюзия",
+      "есть ли отдельное я"
+    ],
+    "note": "В модели «я» — различение, через которое различается своё и чужое, внутреннее и внешнее, а не отдельный деятель, производящий эти различения."
+  },
+  "What does the “I” mean in the model?": {
+    "aliases": [
+      "what is the self",
+      "i as an entity",
+      "is the self an illusion",
+      "what is the subject in the model"
+    ],
+    "note": "In the model, the “I” is a distinction through which the inner and outer, one’s own and another’s, are distinguished. It is not a separate agent producing those distinctions."
+  },
+  "Считается ли субъект владельцем опыта?": {
+    "aliases": [
+      "кто переживает",
+      "кому принадлежит опыт",
+      "чей это опыт",
+      "опыт от первого лица",
+      "есть ли владелец опыта"
+    ],
+    "note": "Модель не вводит отдельного владельца опыта. Различения «моё» и «чужое», первого и третьего лица остаются, но не становятся доказательством самостоятельного субъекта."
+  },
+  "Is the subject treated as the owner of experience?": {
+    "aliases": [
+      "who experiences",
+      "who owns experience",
+      "whose experience is it",
+      "first person experience",
+      "is there an owner of experience"
+    ],
+    "note": "The model does not posit a separate owner of experience. Distinctions such as mine and another’s, or first and third person, remain without establishing an independent subject."
+  },
+  "Как рассматриваются другие сознания?": {
+    "aliases": [
+      "существуют ли другие сознания",
+      "что чувствуют другие люди",
+      "у других есть переживания",
+      "проблема других сознаний",
+      "другое сознание",
+      "есть ли у другого человека свой ум",
+      "есть ли у соседа собственное сознание",
+      "у других тоже есть свой ум",
+      "мой сосед тоже переживает",
+      "доказано ли сознание окружающих",
+      "что можно доказать о других сознаниях",
+      "переживания окружающих"
+    ],
+    "note": "Модель рассматривает «моё» и «чужое» сознание как различения внутри явления. Это не отрицание других людей и не отдельное доказательство наличия или отсутствия их сознания."
+  },
+  "How are other minds considered?": {
+    "aliases": [
+      "other minds",
+      "do other people have experiences",
+      "other consciousnesses",
+      "how can we know about other minds"
+    ],
+    "note": "The model treats one’s own and another’s consciousness as distinctions within the phenomenon. This is neither a denial of other people nor an independent proof for or against their consciousness."
+  },
+  "Как модель ставит трудную проблему сознания?": {
+    "aliases": [
+      "трудная проблема сознания",
+      "как материя производит сознание",
+      "почему у мозга есть переживание",
+      "как мозг создаёт переживание"
+    ],
+    "note": "В модели вопрос теряет исходную опору, если не вводить отдельного субъекта как основание. Это изменение постановки, а не научное объяснение механизма возникновения сознания."
+  },
+  "How does the model approach the hard problem of consciousness?": {
+    "aliases": [
+      "hard problem of consciousness",
+      "how does matter produce consciousness",
+      "how does the brain create experience"
+    ],
+    "note": "In the model, the question loses its original basis when a separate subject is not posited as a ground. That changes the framing; it is not a scientific account of how consciousness arises."
+  },
+  "Что модель называет квалиа?": {
+    "aliases": [
+      "квалиа",
+      "каково это видеть красное",
+      "что такое qualia",
+      "качество красного в опыте",
+      "субъективное качество ощущения"
+    ],
+    "note": "Квалиа — переживание как различённое: красное в примере не свойство, добавленное к «сырому» переживанию, а само переживание как красное."
+  },
+  "What does the model call qualia?": {
+    "aliases": [
+      "qualia",
+      "what is it like to see red",
+      "the quality of red",
+      "what are qualia"
+    ],
+    "note": "Qualia are experiencing as distinguished: in the example, red is not a property added to raw experience, but experiencing as red."
+  },
+  "Как модель разбирает выбор и свободу воли?": {
+    "aliases": [
+      "свобода воли",
+      "у меня есть выбор",
+      "есть ли свобода выбора",
+      "свободно ли я выбираю",
+      "выбираю ли я сам"
+    ],
+    "note": "Модель не отменяет переживание выбора. Свобода различается относительно зависимости, а воля связывается с границей субъекта, не с отдельным независимым деятелем."
+  },
+  "How does the model approach choice and free will?": {
+    "aliases": [
+      "free will",
+      "am i free to choose",
+      "can i choose for myself",
+      "do i have a choice",
+      "freedom of choice"
+    ],
+    "note": "The model does not deny the experience of choosing. Freedom is distinguished in relation to dependence, and will is understood through the boundary of the subject rather than an independent agent."
+  },
+  "Как рассматривается ответственность?": {
+    "aliases": [
+      "ответственность",
+      "кто отвечает за поступки",
+      "ответственность без деятеля",
+      "отменяется ли ответственность",
+      "имеет ли смысл отвечать за действия"
+    ],
+    "note": "Практический смысл ответственности не отменяется. Модель рассматривает её как различение в опыте, которое связывает субъект, выбор и цель."
+  },
+  "How is responsibility considered?": {
+    "aliases": [
+      "responsibility",
+      "who is responsible for actions",
+      "does the model abolish responsibility",
+      "responsibility without an agent"
+    ],
+    "note": "The practical meaning of responsibility is not abolished. The model examines it as a distinction in experience involving the subject, choice and purpose."
+  },
+  "Что позиция утверждает и чего не утверждает о смерти?": {
+    "aliases": [
+      "смерть",
+      "что после смерти",
+      "после смерти ничего нет",
+      "продолжается ли переживание после смерти",
+      "жизнь после смерти"
+    ],
+    "note": "Конец жизни организма и вопрос о конце явления как целого — не одно и то же. Позиция не доказывает ни посмертного продолжения, ни метафизического прекращения индивидуального переживания."
+  },
+  "What does the position claim, and not claim, about death?": {
+    "aliases": [
+      "death",
+      "what happens after death",
+      "is there life after death",
+      "does experiencing continue after death",
+      "consciousness after death"
+    ],
+    "note": "The end of an organism’s life and the question of an end to the phenomenon as a whole are different. The position proves neither postmortem continuation nor metaphysical cessation of individual experiencing."
+  },
+  "Как модель рассматривает смысл жизни?": {
+    "aliases": [
+      "смысл жизни",
+      "зачем жить",
+      "что придает жизни смысл",
+      "цель жизни",
+      "жизнь как направление"
+    ],
+    "note": "Модель рассматривает смысл как переживание, различённое в направлении к результату. Она не устанавливает единого результата, к которому все должны стремиться."
+  },
+  "How does the model approach the meaning of life?": {
+    "aliases": [
+      "meaning of life",
+      "what makes life meaningful",
+      "purpose of life",
+      "why live"
+    ],
+    "note": "The model treats meaning as experiencing distinguished as directed toward an outcome. It does not impose a single outcome for everyone to pursue."
+  },
+  "Что модель говорит о страдании?": {
+    "aliases": [
+      "страдание",
+      "почему есть страдание",
+      "почему мы страдаем",
+      "страдание и удовольствие",
+      "почему мне плохо когда всё не как нужно"
+    ],
+    "note": "В этом разделе страдание рассматривается как несогласованность между тем, что есть, и тем, что должно быть в опыте. Это способ разбора в рамках модели, а не обещание устранить страдание."
+  },
+  "What does the model say about suffering?": {
+    "aliases": [
+      "suffering",
+      "why do we suffer",
+      "suffering and pleasure",
+      "what should be versus what is"
+    ],
+    "note": "The section considers suffering as inconsistency between what is and what should be within experience. This is an analysis within the model, not a promise to end suffering."
+  },
+  "Как рассматривается вопрос о переживании у ИИ?": {
+    "aliases": [
+      "есть ли у ии сознание",
+      "может ли ии переживать",
+      "ии что то чувствует",
+      "у нейросети есть внутренний мир",
+      "сознание искусственного интеллекта",
+      "субъектность ии",
+      "чатгпт чувствует",
+      "нейросеть чувствует",
+      "нейронная сеть чувствует боль",
+      "чувствовать ли нейросети",
+      "нейросеть переживает"
+    ],
+    "note": "Раздел рассматривает ИИ как различение в переживании. Вопрос о «собственном» переживании ИИ предполагает отдельного субъекта; модель разбирает эту предпосылку, а не выносит эмпирический вердикт о машинах."
+  },
+  "How is the question of AI experiencing approached?": {
+    "aliases": [
+      "can ai feel",
+      "is ai conscious",
+      "does ai have consciousness",
+      "does ai experience anything",
+      "machine consciousness",
+      "does chatgpt feel",
+      "neural networks feel pain",
+      "can a neural network feel",
+      "does artificial intelligence feel pain"
+    ],
+    "note": "The section treats AI as distinguished within experiencing. The question of AI’s “own” experiencing presupposes a separate subject; the model examines that premise rather than issuing an empirical verdict about machines."
+  },
+  "Что именно проверяет модель?": {
+    "aliases": [
+      "проверка логики следствий",
+      "как проверить вывод",
+      "что проверяет модель",
+      "проверяет ли модель истинность",
+      "проверка следствий"
+    ],
+    "note": "Модель помогает проверить, из каких тезисов получается вывод, сохраняются ли значения терминов и не введена ли новая посылка. Это проверка рассуждения, а не доказательство истинности позиции."
+  },
+  "What exactly does the model test?": {
+    "aliases": [
+      "testing implications",
+      "what exactly is tested",
+      "does the model test truth",
+      "checking an inference"
+    ],
+    "note": "The model helps check which theses support an inference, whether terms keep their meanings and whether a new premise has been introduced. It tests the reasoning, not the truth of the position."
+  },
+  "Что показывает пример со сном?": {
+    "aliases": [
+      "сон",
+      "сон и явь",
+      "сны",
+      "сновидение",
+      "во сне",
+      "как отличить сон от яви",
+      "снится ли мне это",
+      "модель во сне",
+      "может ли сон быть опытом",
+      "сон или реальность",
+      "что доказывает пример со сновидением"
+    ],
+    "note": "Пример проверяет, как модель применима к сну: образы различаются в переживании, а концепции структурируют их в сюжет. Это не метод определения, спит человек или бодрствует."
+  },
+  "What does the dreaming example show?": {
+    "aliases": [
+      "dream",
+      "dreaming",
+      "dream versus reality",
+      "distinguish dream from waking",
+      "could this be a dream",
+      "how does the model apply to dreams",
+      "dream or reality",
+      "what does the dream example prove"
+    ],
+    "note": "The example tests how the model applies to dreams: images are distinguished in experiencing and concepts structure them into a story. It is not a test of whether a person is asleep or awake."
+  },
+  "Как в модели рассматривается сомнение?": {
+    "aliases": [
+      "сомнение во всем",
+      "сомневаться в переживании",
+      "сомнение в самой модели",
+      "если усомниться вообще во всем",
+      "сомневаюсь значит переживаю"
+    ],
+    "note": "Даже сомнение в модели можно рассмотреть как переживание, различённое и структурированное через концепции. Это пример применимости, а не доказательство неуязвимости модели."
+  },
+  "How does the model approach doubt?": {
+    "aliases": [
+      "doubt everything",
+      "doubting the model itself",
+      "can i doubt experiencing",
+      "what if i doubt everything"
+    ],
+    "note": "Even doubt about the model can be examined as experiencing distinguished and structured through concepts. This illustrates its applicability, not immunity to criticism."
+  },
+  "Зачем приводится пример других вселенных?": {
+    "aliases": [
+      "другие вселенные",
+      "мультивселенная",
+      "параллельные миры",
+      "если законы другой вселенной иные"
+    ],
+    "note": "Даже предположение о мире с иными законами доступно как различение в переживании. Пример не доказывает, что другие вселенные существуют или не существуют."
+  },
+  "Why does the text consider other universes?": {
+    "aliases": [
+      "other universes",
+      "multiverse",
+      "parallel worlds",
+      "what if another universe has different laws"
+    ],
+    "note": "Even a supposition about a world with different laws is available as a distinction in experiencing. The example proves neither the existence nor the absence of other universes."
+  },
+  "Что иллюстрирует пример с фильмом?": {
+    "aliases": [
+      "пример фильм",
+      "зритель внутри фильма",
+      "всё в фильме это фильм",
+      "иллюстрация с кино"
+    ],
+    "note": "Даже рассказ фильма о зрителе или проекторе остаётся частью фильма. Пример иллюстрирует, как рассказ о «внешнем» различается внутри, а не доказывает, что мир — фильм."
+  },
+  "What does the film example illustrate?": {
+    "aliases": [
+      "film analogy",
+      "movie example",
+      "viewer inside the film",
+      "everything in the film is film"
+    ],
+    "note": "Even the film’s story about a viewer or projector remains part of the film. The analogy illustrates how an account of the outside is distinguished within; it does not prove that the world is a film."
+  },
+  "Уничтожает ли различение мазков изображение?": {
+    "aliases": [
+      "пример картины",
+      "мазки краски",
+      "изображение и мазки",
+      "уничтожает ли рассмотрение мазков картину"
+    ],
+    "note": "Лицо или пейзаж остаются различимыми, когда внимание обращается к мазкам. Пример показывает сохранение различий при смене рассмотрения, а не первичность краски."
+  },
+  "Does distinguishing the brushstrokes erase the image?": {
+    "aliases": [
+      "painting example",
+      "brushstrokes and image",
+      "does seeing paint erase the image",
+      "oil painting",
+      "picture made from paint",
+      "seeing the paint and not the image",
+      "picture disappears if only paint is seen",
+      "paint and image"
+    ],
+    "note": "A face or landscape remains distinguishable when attention shifts to the brushstrokes. The example illustrates how differences remain under a changed framing, not the primacy of paint."
+  },
+  "Как различаются истина, согласованность и верификация?": {
+    "aliases": [
+      "согласованность равна истине",
+      "истина и проверка",
+      "верификация и истинность",
+      "согласованность доказывает реальность",
+      "критерии истинности"
+    ],
+    "note": "Согласованность описания, его проверка и признание истинным не одно и то же. Карта рассматривает их как различения в опыте; согласованность не устанавливает отдельную сущность за переживанием."
+  },
+  "How are truth, consistency and verification distinguished?": {
+    "aliases": [
+      "is coherence the same as truth",
+      "truth versus verification",
+      "does consistency establish reality",
+      "standards of truth and verification"
+    ],
+    "note": "Coherence, verification and treating a description as true are not the same. The map treats them as distinctions within experience; coherence does not establish a separate entity behind experiencing."
+  },
+  "Что читать в оригинале, а для чего нужна «Рабочая карта»?": {
+    "aliases": [
+      "с какой работы начать",
+      "что читать сначала",
+      "порядок чтения работ",
+      "зачем рабочая карта",
+      "отличие рабочей карты от оригиналов"
+    ],
+    "note": "За исходной позицией можно идти в «Монофеноменализм», за пятью тезисами и примерами — в «Модель явления». «Рабочая карта» помогает их читать и сопоставлять, но не заменяет оригиналы."
+  },
+  "What should be read in the originals, and what is the Working Map for?": {
+    "aliases": [
+      "where should i start reading",
+      "reading order",
+      "what is the working map for",
+      "which work should i read first"
+    ],
+    "note": "Read Monophenomenalism for the starting position and the Model of the Phenomenon for the five theses and examples. The Working Map helps navigate the two originals but does not replace them."
+  },
+  "Как разобрать конкретный пример, не навязывая ему вывод?": {
+    "aliases": [
+      "как применять модель",
+      "разбор конкретного случая",
+      "как разобрать пример",
+      "практический разбор опыта"
+    ],
+    "note": "Сохрани исходную формулировку, выдели уже присутствующие различения и проверь, не добавилось ли самостоятельное основание. Это возможный порядок работы, а не закон и не предписанный вывод."
+  },
+  "How can a particular case be examined without imposing a conclusion?": {
+    "aliases": [
+      "how to apply the model",
+      "step by step analysis",
+      "how to examine a case",
+      "worked example of applying the model"
+    ],
+    "note": "Keep the initial wording, identify distinctions already present and check whether an independent ground has been added. This is one possible procedure, not a law or a required conclusion."
+  },
+  "У модели есть обязательная цель или результат?": {
+    "aliases": [
+      "зачем модель нужна как практика",
+      "должна ли модель менять опыт",
+      "нужно ли избавиться от я",
+      "надо ли уничтожить эго",
+      "цель модели",
+      "путь к освобождению",
+      "я нужно устранить",
+      "я не нужно устранять",
+      "убрать эго",
+      "нужно ли избавиться от эго",
+      "предписано ли менять себя",
+      "надо ли убирать себя",
+      "требуется ли освобождение"
+    ],
+    "note": "Пять тезисов не предписывают практику, улучшение опыта или его обязательное изменение. Рассмотрение может показать опыт иначе, но это не требование что-то устранить или получить."
+  },
+  "Does the model have a compulsory goal or outcome?": {
+    "aliases": [
+      "must the model change experience",
+      "is there a goal of the model",
+      "must i eliminate my ego",
+      "does the model prescribe liberation",
+      "do i need to get rid of the self",
+      "eliminate the ego",
+      "do i need to eliminate the i",
+      "dissolve my ego",
+      "should the ego be dissolved",
+      "must the ego disappear"
+    ],
+    "note": "The five theses do not prescribe a practice, improved experience or a compulsory change. Examination may show experience differently, but it does not require removing or acquiring anything."
+  },
+  "Как отличить снятие предпосылки от отказа обсуждать вопрос?": {
+    "aliases": [
+      "вопрос снят или проигнорирован",
+      "игнорирование вопроса",
+      "как показать снятие предпосылки",
+      "снятие вопроса вместо ответа"
+    ],
+    "note": "Нужно сохранить сам вопрос, показать, какая предпосылка действительно введена и что после её снятия остаётся. Если предпосылку только приписали собеседнику, вопрос не разобран."
+  },
+  "How can setting a premise aside be distinguished from refusing to discuss a question?": {
+    "aliases": [
+      "is the question dismissed rather than answered",
+      "setting aside a premise versus avoidance",
+      "dropping a premise rather than answering"
+    ],
+    "note": "Keep the original question, show which premise was actually introduced and what remains when it is set aside. Attributing an absent premise to the other person does not address the question."
+  },
+  "Как отличить цитату, авторское пояснение, реконструкцию и критику?": {
+    "aliases": [
+      "что сказал автор а что добавлено",
+      "как отличить цитату от пересказа",
+      "статус авторского пояснения",
+      "реконструкция и критика"
+    ],
+    "note": "Отмечай отдельно дословный текст, авторские пояснения, собственную реконструкцию и критику. Происхождение формулировки само по себе не устанавливает силу аргумента."
+  },
+  "How can quotations, authorial notes, reconstructions and criticism be distinguished?": {
+    "aliases": [
+      "author claim versus reconstruction",
+      "how to distinguish quotation from paraphrase",
+      "authorial note versus criticism",
+      "provenance and evidential status"
+    ],
+    "note": "Distinguish verbatim text, the author’s clarifications, your own reconstruction and criticism. Where wording comes from does not by itself establish the strength of the argument."
+  },
+  "Нужно ли проходить все проверки K01–K58?": {
+    "aliases": [
+      "k01 k58",
+      "все пункты карты",
+      "все диагностики",
+      "обязательны ли проверки",
+      "как выбирать проверки",
+      "пройти все 58 проверок",
+      "каждый пункт к обязателен",
+      "можно ли пропустить диагностику",
+      "нужно ли все пункты k01 k58",
+      "пропустить часть проверок",
+      "пропуск проверки ошибка",
+      "пропущенный пункт карты",
+      "все проверки карты"
+    ],
+    "note": "Нет. K01–K58 служат справочником: для конкретного разбора выбирают подходящие проверки, а неприменимый пункт сам по себе не считается ошибкой."
+  },
+  "Do you need to run all checks K01–K58?": {
+    "aliases": [
+      "k01 k58",
+      "all map entries",
+      "mandatory diagnostic checks",
+      "how to choose checks",
+      "all 58 checks",
+      "can i skip irrelevant checks",
+      "each k check required"
+    ],
+    "note": "No. K01–K58 are a reference: choose checks relevant to the case. An inapplicable check is not itself an error."
+  },
+  "Где искать открытые вопросы Q1–Q8?": {
+    "aliases": [
+      "q1 q8",
+      "восемь исследовательских вопросов",
+      "открытые вопросы карты",
+      "есть ли окончательные ответы на q1 q8"
+    ],
+    "note": "Раздел IV.7 собирает восемь направлений исследования и их границы. Не каждый пункт содержит окончательный ответ или добавляет новое обязательство к пяти тезисам."
+  },
+  "Where are the open questions Q1–Q8?": {
+    "aliases": [
+      "q1 q8",
+      "eight research questions",
+      "open questions in the map",
+      "are q1 q8 final answers"
+    ],
+    "note": "Section IV.7 collects eight lines of inquiry and their limits. Not every item gives a final answer or adds a new commitment to the five theses."
+  },
+  "Как критиковать аргумент, не подменяя его исходные посылки?": {
+    "aliases": [
+      "как возражать монофеноменализму",
+      "как критиковать монофеноменализм",
+      "честная критика позиции",
+      "критика исходных посылок"
+    ],
+    "note": "Проверь, что позиция действительно принимает, где добавлена новая посылка и не подменена ли совместимость следованием. Собственное основание оппонента нужно назвать, а не молча приписывать тексту."
+  },
+  "How can the argument be criticized without replacing its starting premises?": {
+    "aliases": [
+      "how to criticize monophenomenalism",
+      "how to object to the position",
+      "fair criticism of the premises",
+      "how to critique its starting point"
+    ],
+    "note": "Check what the position actually adopts, where a new premise enters and whether compatibility is being mistaken for entailment. An opponent’s own ground should be stated, not silently attributed to the text."
+  },
+  "Как указывать фактически прочитанную редакцию работы?": {
+    "aliases": [
+      "какую версию цитировать",
+      "как указать редакцию",
+      "как ссылаться на тексты",
+      "русская и английская редакция что указывать"
+    ],
+    "note": "Указывай ту версию и язык, которые реально сверял. Если был доступ только к карте, скажи об этом: чтение карты не равно проверке по оригиналу."
+  },
+  "How should you identify the edition you actually consulted?": {
+    "aliases": [
+      "how to cite the edition",
+      "which version should i cite",
+      "how to cite the original works",
+      "how do i state the version"
+    ],
+    "note": "Name the version and language actually consulted. If you only had access to the map, state that: reading the map is not equivalent to checking the original."
   }
 }

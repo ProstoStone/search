@@ -30,8 +30,8 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,60);
-    assert.equal(data.faq.filter(x=>x[3]).length,13);
+    assert.equal(data.faq.length,74);
+    assert.equal(data.faq.filter(x=>x[3]).length,74);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
     assert.equal(files.size,9);
@@ -47,3 +47,22 @@ test('out-of-corpus and empty text',()=>{
     assert.deepEqual(search(actual.en.index,q),{faq:[],sections:[]});
   }
 });
+
+const regression = JSON.parse(readFileSync(new URL('./query-cases.json',import.meta.url)));
+for (const [q,kind,pattern] of regression) test("phrasing: "+q,()=>{
+  const results=search(actual[queryLanguage(q)].index,q)[kind];
+  const wanted=new RegExp(pattern,'i');
+  assert.ok(results.slice(0,3).some(entry=>wanted.test(entry.title)), results.map(x=>x.title).join(" / "));
+});
+test('all canonical questions give their own answer first',()=>{
+  for(const [lang,{data,index}] of Object.entries(actual)){
+    for(const [title,url] of data.faq){
+      const first=search(index,title).faq[0];
+      assert.equal(first?.url,url,title+' / '+lang);
+      assert.ok(first.note);
+    }
+  }
+});
+for(const q of ['можно ли вернуть товар','как приготовить борщ','как настроить сканер','я сегодня на работе','search for cheap flights','my phone needs a new battery','can i do this with a drill','не могу подключить карту к банку']){
+  test('unrelated: '+q,()=>assert.deepEqual(search(actual[queryLanguage(q)].index,q),{faq:[],sections:[]}));
+}

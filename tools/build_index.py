@@ -8,7 +8,7 @@ import subprocess
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 ORIGIN = "https://prostostone.github.io/Monophenomenalism/"
 BOOKS = ("model", "monophenomenalism", "working_map")
@@ -139,6 +139,8 @@ def main():
     assert all(len(items) >= 60 for items in catalog.results.values()), "Published topic index was not found"
     notes = json.loads((base / "data" / "notes.json").read_text(encoding="utf-8"))
     seen_notes = set()
+    extras = json.loads((base / "data" / "extra.json").read_text(encoding="utf-8"))
+    assert set(extras) == {"ru", "en"} and len(extras["ru"]) == len(extras["en"]), "Supplemental questions must be bilingual"
     for lang in ("ru", "en"):
         sections = []
         for book in BOOKS:
@@ -163,6 +165,18 @@ def main():
             if question in notes:
                 seen_notes.add(question)
             faq.append([question, href, record.get("aliases", []), record.get("note", "")])
+        for title, href, aliases, note in extras[lang]:
+            ref = urlsplit(href)
+            assert ref.path in html and ref.path in {page_stem(book, lang, n) for book in BOOKS for n in (1, 2, 3)}
+            assert not ref.netloc and not ref.scheme and ref.fragment and aliases and note, title
+            source = html[ref.path]
+            if ref.fragment.startswith(":~:text="):
+                needle = unquote(ref.fragment[8:])
+                assert needle in clean(re.sub("<[^>]+>", " ", source)), (href, needle)
+            else:
+                assert source.count('id="' + unquote(ref.fragment) + '"') == 1, href
+            faq.append([title, href, aliases, note])
+        assert all(row[2] and row[3] for row in faq), "Every editorial question needs aliases and a note"
         data = {"sections": sections, "faq": faq}
         assert len({r[1] for r in faq}) == len(faq), "Duplicate FAQ destinations"
         (out / f"{lang}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
