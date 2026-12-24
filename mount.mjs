@@ -169,6 +169,27 @@ async function run(id,raw,lang){
     }
   });
 }
+function showQuestionStarters(choices,lang){
+  const title=lang==='ru'?'Можно спросить':'You can ask';
+  const section=node('section',null,'result-section');
+  const list=node('ul',null,'result-list');
+  list.setAttribute('role','list');
+  for(const question of choices){
+    const row=node('li',null,'starter-item'), button=node('button',question,'starter-question');
+    button.type='button';
+    button.setAttribute('data-question-starter','');
+    button.addEventListener('click',()=>{
+      input.value=question;
+      input.focus({preventScroll:true});
+      refresh(true);
+    });
+    row.append(button);
+    list.append(row);
+  }
+  section.append(node('h2',title),list);
+  results.replaceChildren(section);
+  status.textContent=lang==='ru'?'Вариантов вопроса: '+choices.length+'.':'Suggested questions: '+choices.length+'.';
+}
 function refresh(immediate=false,showShort=false,writeURL=true){
   const id=++processId;
   clearTimeout(timer);
@@ -180,6 +201,11 @@ function refresh(immediate=false,showShort=false,writeURL=true){
   if(!raw){
     status.textContent='';
     results.replaceChildren();
+    return;
+  }
+  const starters=options.questionStarters?.(raw,lang);
+  if(starters?.length){
+    showQuestionStarters(starters,lang);
     return;
   }
   if ([...raw].length===1 && !/^[яi]$/i.test(raw)){
@@ -199,13 +225,13 @@ input.addEventListener('keydown',event=>{
   if(event.key==='Escape'&&options.onEscape){event.preventDefault();options.onEscape();return;}
   if(event.key==='Escape'&&input.value){event.preventDefault();input.value='';refresh();}
   if(event.key==='ArrowDown'&&!results.hidden){
-    const first=results.querySelector('a');
+    const first=results.querySelector('a, [data-question-starter]');
     if(first){event.preventDefault();first.focus();}
   }
 });
 results.addEventListener('keydown',event=>{
   if(!['ArrowDown','ArrowUp','Escape'].includes(event.key))return;
-  const links=[...results.querySelectorAll('a')], i=links.indexOf(document.activeElement);
+  const links=[...results.querySelectorAll('a, [data-question-starter]')], i=links.indexOf(document.activeElement);
   if(i<0)return;
   event.preventDefault();
   if(event.key==='Escape'&&options.onEscape)options.onEscape();

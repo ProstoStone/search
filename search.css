@@ -59,3 +59,19 @@ body { margin: 0; min-height: 100vh; background: #fff; }
   .shell { width: calc(100% - 2rem); }
   .results { padding-inline: .5rem; }
 }
+
+.result-list .starter-item { padding: .18rem 0; border: 0; }
+.starter-question {
+  display: block;
+  width: 100%;
+  text-align: start;
+  border: 0;
+  border-radius: .35rem;
+  padding: .42rem 0;
+  min-height: 2.5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.starter-question:hover { text-decoration: underline; text-underline-offset: .22em; }
