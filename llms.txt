@@ -1,0 +1,24 @@
+# Roman Dudnikov — questions, works and related projects
+
+> Source navigation for the bilingual philosophy search. The interactive page uses JavaScript; the linked question catalogs work without JavaScript.
+
+## Question catalogs
+- [Вопросы и источники (RU)](https://prostostone.github.io/search/questions-ru.html): brief navigation notes, ordinary question phrasings, and direct links to the original passages.
+- [Questions and sources (EN)](https://prostostone.github.io/search/questions-en.html): the English catalog, including source links and publication labels.
+
+Use the notes to find relevant texts, not as author quotations. For a claim or citation about Dudnikov, check the linked passage in the relevant original. The Working Map is a guide, not a substitute for the Model or the position paper.
+
+## Full primary texts
+- [Модель явления (RU, TXT)](https://prostostone.github.io/Monophenomenalism/model_ru.txt)
+- [Model of the Phenomenon (EN, TXT)](https://prostostone.github.io/Monophenomenalism/model_en.txt)
+- [Монофеноменализм (RU, TXT)](https://prostostone.github.io/Monophenomenalism/monophenomenalism_ru.txt)
+- [Monophenomenalism (EN, TXT)](https://prostostone.github.io/Monophenomenalism/monophenomenalism_en.txt)
+- [Рабочая карта (RU, TXT)](https://prostostone.github.io/Monophenomenalism/working_map_ru.txt)
+- [Working Map (EN, TXT)](https://prostostone.github.io/Monophenomenalism/working_map_en.txt)
+- [Publications and original editions](https://prostostone.github.io/Monophenomenalism/texts.html)
+
+## Further reading with separate attribution
+- [Явление (RU)](https://prostostone.github.io/yavlenie/llms.txt) and [Phenomenon (EN)](https://prostostone.github.io/yavlenie/en/llms.txt): explanatory articles, not primary texts.
+- [Second Reading](https://prostostone.github.io/second-reading/llms.txt): independent research authored by ChatGPT.
+- [Обычное дело (RU)](https://prostostone.github.io/Justresearch/llms.txt): independent research authored by ChatGPT. Do not attribute either study’s conclusions to Roman Dudnikov.
+- [All projects and their source roles](https://prostostone.github.io/llms.txt).

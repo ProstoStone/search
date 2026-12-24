@@ -41,3 +41,9 @@ node --test tests/*.test.mjs
 ```
 
 Расширения доступны во всех интерфейсах, подключённых через `mountConfiguredSearch`; дизайн встраиваний остаётся независимым.
+
+### Текстовый каталог / Readable question catalog
+
+[Вопросы и источники](https://prostostone.github.io/search/questions-ru.html) · [Questions and sources](https://prostostone.github.io/search/questions-en.html) · [Machine source guide](https://prostostone.github.io/search/llms.txt).
+
+Эти страницы читаются без JavaScript. Краткая справка помогает найти источник, но не заменяет сам текст. Статьи и независимые исследования размечены отдельно. После обновления любого индекса запустите `node tools/build_readable_catalog.mjs`, чтобы автоматически пересобрать обе страницы и карту сайта.

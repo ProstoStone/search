@@ -1,0 +1,68 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {bookNames} from '../engine.mjs';
+import {supplementURL} from '../supplement.mjs';
+
+const origin='https://prostostone.github.io';
+const search=origin+'/search/';
+const primary=origin+'/Monophenomenalism/';
+const root=new URL('../',import.meta.url);
+const read=name=>JSON.parse(readFileSync(new URL(name,root),'utf8'));
+const write=(name,body)=>writeFileSync(new URL(name,root),body);
+const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+const link=(url,title)=>'<a href="'+esc(url)+'">'+esc(title)+'</a>';
+const langPages={ru:'questions-ru.html',en:'questions-en.html'};
+const groups={
+  ru:{title:'Вопросы и источники: работы Романа Дудникова',browse:'Открыть поиск',other:'English',
+    about:'Текстовый каталог поиска по философским работам Романа Дудникова. Краткие справки подготовлены для навигации: это не цитаты автора и не замена полным текстам.',
+    compare:'«Модель явления» и «Монофеноменализм» — две разные работы. «Рабочая карта» помогает их читать и разбирать; она не заменяет эти работы.',
+    original:'Полные тексты оригинальных работ (TXT)',guide:'Каталог всех изданий', faq:'Вопросы к опубликованным работам',phrasing:'Также спрашивают', ref:'Источник', note:'Краткая справка',
+    article:'Дополнительные статьи · Явление', second:'Независимое исследование ИИ · Второе чтение', ordinary:'Независимое исследование ИИ · Обычное дело',
+    articleNote:'Это пояснения к работам, а не первоисточники.',researchNote:'Толкования и выводы принадлежат ИИ-автору исследования, а не Роману Дудникову.',
+    ordinaryLang:'Публикации на русском языке.', all:'Каталог проектов и машиночитаемые указатели'},
+  en:{title:'Questions and sources: Roman Dudnikov’s works',browse:'Open the interactive search',other:'Русский',
+    about:'A text catalog for searching Roman Dudnikov’s philosophical works. The brief editorial notes are for navigation: they are not quotations from the author or substitutes for the full texts.',
+    compare:'Model of the Phenomenon and Monophenomenalism are distinct works. The Working Map is a guide to reading and examining them; it does not replace them.',
+    original:'Complete texts of the published works (TXT)',guide:'Catalog of all editions',faq:'Questions about the published works',phrasing:'Other phrasings', ref:'Source', note:'Brief note',
+    article:'Additional articles · Phenomenon', second:'Independent AI research · Second Reading', ordinary:'Independent AI research · Ordinary Life',
+    articleNote:'These are explanatory articles, not primary sources.',researchNote:'Attribute interpretations and findings to the AI author of the study, not Roman Dudnikov.',
+    ordinaryLang:'The published entries are in Russian.',all:'Project catalog and machine-readable indexes'},
+};
+const sources={model:'model',monophenomenalism:'monophenomenalism',working_map:'working_map'};
+const siteStyle='body{margin:0 auto;padding:2rem 1.15rem 4rem;max-width:48rem;color:#171717;background:white;font:16px/1.6 system-ui,sans-serif}h1,h2,h3{line-height:1.28}h2{margin-top:2.5rem}article{padding:.35rem 0 .85rem;border-top:1px solid #e3e3e3}a{color:inherit;text-underline-offset:.2em}p{margin:.65em 0}nav{display:flex;flex-wrap:wrap;gap:1em}';
+for(const lang of ['ru','en']){
+  const t=groups[lang], other=lang==='ru'?'en':'ru', page=langPages[lang];
+  const faq=read('data/'+lang+'.json').faq;
+  const docs=read('data/supplement-'+lang+'.json').docs;
+  const ruStudy=lang==='en'?read('data/supplement-ru.json').docs.filter(row=>row[0]==='Justresearch'):[];
+  const list=parts=>'<ul>'+parts.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+  const full=list(Object.entries(sources).map(([book,stem])=>link(primary+stem+'_'+lang+'.txt',bookNames[lang][book])));
+  const answers=faq.map(([title,path,variants,note],i)=>{
+    const book=/^(model|monophenomenalism|working_map)(?:_en)?-[123]\.html#/u.exec(path)?.[1];
+    if(!book||!title||!note)throw Error('Missing primary source or note: '+title);
+    const examples=variants.filter(x=>x.trim().length>4).slice(0,6);
+    // The part path is canonical; a text fragment lets compatible browsers jump to the passage.
+    return '<article id="q'+String(i+1).padStart(2,'0')+'"><h3>'+esc(title)+'</h3>'+
+      '<p><strong>'+esc(t.note)+':</strong> '+esc(note)+'</p>'+
+      '<p><strong>'+esc(t.ref)+':</strong> '+link(primary+path,bookNames[lang][book])+'</p>'+
+      (examples.length?'<p>'+esc(t.phrasing)+': '+esc(examples.join(' · '))+'</p>':'')+'</article>\n';
+  }).join('');
+  const reading=(kind,title,note,rows)=>'<section><h2>'+esc(title)+'</h2><p>'+esc(note)+'</p>'+list(rows.filter(x=>x[0]===kind).map(([,label,path])=>{
+    const url=supplementURL(path);
+    if(!url)throw Error(path);
+    return link(url,label);
+  }))+'</section>';
+  const label=esc(t.title);
+  write(page,'<!doctype html>\n<html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
+    '<title>'+label+'</title><meta name="description" content="'+esc(t.about)+'"><link rel="canonical" href="'+search+page+'">'+
+    Object.entries(langPages).map(([l,p])=>'<link rel="alternate" hreflang="'+l+'" href="'+search+p+'">').join('')+
+    '<link rel="alternate" type="text/plain" href="'+search+'llms.txt"><style>'+siteStyle+'</style></head><body><main>'+
+    '<nav>'+link(search,t.browse)+'<a href="'+search+langPages[other]+'" hreflang="'+other+'" lang="'+other+'">'+esc(t.other)+'</a></nav>'+
+    '<h1>'+label+'</h1><p>'+esc(t.about)+'</p><p>'+esc(t.compare)+'</p>'+
+    '<section><h2>'+esc(t.original)+'</h2>'+full+'<p>'+link(primary+'texts.html',t.guide)+'</p></section>'+
+    '<section><h2>'+esc(t.faq)+'</h2>\n'+answers+'</section>'+
+    reading('article',t.article,t.articleNote,docs)+reading('second-reading',t.second,t.researchNote,docs)+
+    reading('Justresearch',t.ordinary,t.researchNote+' '+t.ordinaryLang,lang==='en'?ruStudy:docs)+
+    '<p>'+link(origin+'/llms.txt',t.all)+'</p></main></body></html>\n');
+}
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+  ['',...Object.values(langPages)].map(file=>'  <url><loc>'+search+file+'</loc></url>').join('\n')+'\n</urlset>\n');
