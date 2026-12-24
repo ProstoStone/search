@@ -1,5 +1,6 @@
 import { bookNames, prepare, queryLanguage, search, otherKeyboardLayout, hasLayoutEvidence } from './engine.mjs?v=layout';
 import { bundledCatalog, getCatalog, findProjectRoutes } from './projects.mjs?v=projects';
+import { questionStarters as defaultQuestionStarters } from './question-starters.mjs';
 
 const ui = {
   ru: {heading:'Задай вопрос', query:'Твой вопрос', questions:'Похожие вопросы', projects:'Проекты', sources:'В полных текстах',
@@ -203,7 +204,7 @@ function refresh(immediate=false,showShort=false,writeURL=true){
     results.replaceChildren();
     return;
   }
-  const starters=options.questionStarters?.(raw,lang);
+  const starters=(options.questionStarters??defaultQuestionStarters)(raw,lang);
   if(starters?.length){
     showQuestionStarters(starters,lang);
     return;
