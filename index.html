@@ -7,8 +7,8 @@
   <meta name="description" content="Двуязычный поиск по полным текстам трёх работ Романа Дудникова. Bilingual search across Roman Dudnikov’s three works.">
   <link rel="canonical" href="https://prostostone.github.io/search/">
   <title>Поиск по работам / Search the works</title>
-  <link rel="stylesheet" href="search.css">
-  <script type="module" src="app.mjs"></script>
+  <link rel="stylesheet" href="search.css?v=steady">
+  <script type="module" src="app.mjs?v=steady"></script>
 </head>
 <body>
   <main class="shell">
@@ -17,7 +17,6 @@
       <label class="sr-only" for="query" id="query-label">Поисковый запрос</label>
       <input id="query" type="search" placeholder="Поиск по работам" autocomplete="off"
         spellcheck="false" maxlength="240" enterkeyhint="search" aria-controls="results">
-      <button id="submit" class="submit" type="submit" aria-label="Найти" hidden>&gt;</button>
     </form>
     <p id="status" class="sr-only" role="status" aria-atomic="true"></p>
     <div id="results" class="results" hidden></div>

@@ -1,15 +1,14 @@
 import { bookNames, prepare, queryLanguage, search } from './engine.mjs';
 
 const ui = {
-  ru: {heading:'Поиск по работам', query:'Поисковый запрос', submit:'Найти', questions:'Похожие вопросы', sources:'В полных текстах',
+  ru: {heading:'Поиск по работам', query:'Поисковый запрос', questions:'Похожие вопросы', sources:'В полных текстах',
     excerpt:'Фрагмент текста', note:'Краткая справка', loading:'Загружаю тексты…', none:'Ничего не найдено. Попробуй другое слово или более короткий запрос.',
     short:'Введи ещё букву.', error:'Не удалось загрузить поиск. Попробуй ещё раз или открой полные тексты.', catalog:'Полные тексты', count:n=>`Найдено: ${n}.`},
-  en: {heading:'Search the works', query:'Search query', submit:'Search', questions:'Related questions', sources:'In the full texts',
+  en: {heading:'Search the works', query:'Search query', questions:'Related questions', sources:'In the full texts',
     excerpt:'Source excerpt', note:'Brief note', loading:'Loading the texts…', none:'No results. Try a different word or a shorter query.',
     short:'Type another letter.', error:'Search could not load. Try again or open the full texts.', catalog:'Full texts', count:n=>`Results found: ${n}.`},
 };
 const input=document.querySelector('#query');
-const button=document.querySelector('#submit');
 const form=document.querySelector('#search-form');
 const results=document.querySelector('#results');
 const status=document.querySelector('#status');
@@ -26,7 +25,6 @@ function useLanguage(lang){
   input.placeholder=p.heading;
   heading.textContent=p.heading;
   label.textContent=p.query;
-  button.setAttribute('aria-label',p.submit);
   results.lang=lang;
 }
 function node(tag,text,className){
@@ -106,7 +104,6 @@ function refresh(immediate=false,showShort=false){
   const raw=input.value.trim();
   const lang=queryLanguage(raw,baseLanguage), p=ui[lang];
   useLanguage(lang);
-  button.hidden=!raw;
   results.hidden=!raw;
   if(!raw){
     status.textContent='';
