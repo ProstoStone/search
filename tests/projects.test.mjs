@@ -11,7 +11,8 @@ for (const [q,l,url] of [
   ['итоги второго чтения','ru','/second-reading/51.html'],
   ['second reading','en','/second-reading/en/'],
   ['Обычное дело','ru','/Justresearch/'],
-  ['justresearch','en','/Justresearch/'],
+  ['justresearch','en','/Justresearch/en/'],
+  ['Everyday Things','en','/Justresearch/en/'],
   ['с чего начать','ru','/yavlenie/start/'],
   ['Monophenomenalism in plain language','en','/yavlenie/en/start/'],
   ['первоисточники','ru','/Monophenomenalism/texts.html'],
@@ -27,8 +28,9 @@ test('all projects uses root and all four catalog destinations',()=>{
   assert.equal(results[0].url,'https://prostostone.github.io/#ru');
   assert.equal(results.length,5);
 });
-test('a project lacking an English edition points to the Russian site',()=>{
-  assert.equal(findProjectRoutes(bundledCatalog,'justresearch','en')[0].lang,'ru');
+test('the published English edition works even with an older portfolio catalog',()=>{
+  const catalog={projects:[{id:'ordinary-life',ru:'Обычное дело',urls:{ru:'/Justresearch/'}}]};
+  assert.equal(findProjectRoutes(catalog,'Everyday Things','en')[0].url,'https://prostostone.github.io/Justresearch/en/');
 });
 test('safely accepts a new project from the official catalog',()=>{
   const catalog=normalizeProjectCatalog({schema_version:1,projects:[

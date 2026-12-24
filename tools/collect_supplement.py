@@ -18,6 +18,7 @@ class Read(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.stack = []
+        self.hidden = []
         self.canonical = self.desc = self.lang = ""
         self.noindex = False
         self.title = []
@@ -35,6 +36,7 @@ class Read(HTMLParser):
             self.noindex = True
         if tag not in VOID:
             self.stack.append(tag)
+            self.hidden.append("hidden" in attrs or attrs.get("aria-hidden") == "true")
         if tag in BLOCKS:
             self.handle_data(" ")
     def handle_endtag(self, tag):
@@ -44,16 +46,17 @@ class Read(HTMLParser):
             self.handle_data(" ")
         i = len(self.stack)-1-self.stack[::-1].index(tag)
         del self.stack[i:]
+        del self.hidden[i:]
     def handle_data(self, text):
         s = self.stack
-        if OMIT.intersection(s):
+        if OMIT.intersection(s) or any(self.hidden):
             return
         if "title" in s:
             self.title.append(text)
         if "main" in s:
             self.main.append(text)
-            if "article" in s:
-                self.article.append(text)
+        if "article" in s:
+            self.article.append(text)
 
 def article_rows(root):
     for path in sorted((root / "content").rglob("*.md")):

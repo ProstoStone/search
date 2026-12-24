@@ -1,0 +1,7 @@
+# Search: adding a work or project
+
+- Index only published originals and public materials. Do not edit the source texts or the portal's search embed from this repository.
+- In an existing project, include each canonical Russian and English reading page in its `sitemap.xml`. For a new project, register its sitemap in the portfolio's sitemap index when publishing it, or add its relative sitemap path (e.g. `/new-project/sitemap.xml`) to `data/source-sitemaps.json` here. Do not add a different host.
+- A reading page needs `<html lang="ru">` or `<html lang="en">`, a title, an absolute self-canonical URL, and readable text inside `<article>` or `<main>`. Exclude private and duplicate pages. The public project catalog provides project navigation, and its `works[].urls` label newly registered originals as “Original work”. Otherwise new projects appear as project publications, not as AI research.
+- Run `bash tools/refresh-search.sh` after publication. Review index changes and publish through `main`; verify the live result using a distinctive phrase. The two plain-HTML question catalogs rebuild from the same data. Newly discovered pages are indexed by their text; do not generate or attribute editorial answers automatically.
+- If a publication should also have named editorial questions or passage-level search in the dedicated primary index, add and verify those links separately. Do not change the author's text to add search prompts.

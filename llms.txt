@@ -20,5 +20,5 @@ Use the notes to find relevant texts, not as author quotations. For a claim or c
 ## Further reading with separate attribution
 - [Явление (RU)](https://prostostone.github.io/yavlenie/llms.txt) and [Phenomenon (EN)](https://prostostone.github.io/yavlenie/en/llms.txt): explanatory articles, not primary texts.
 - [Second Reading](https://prostostone.github.io/second-reading/llms.txt): independent research authored by ChatGPT.
-- [Обычное дело (RU)](https://prostostone.github.io/Justresearch/llms.txt): independent research authored by ChatGPT. Do not attribute either study’s conclusions to Roman Dudnikov.
+- [Обычное дело (RU)](https://prostostone.github.io/Justresearch/llms.txt) and [Everyday Things (EN)](https://prostostone.github.io/Justresearch/en/llms.txt): independent research authored by ChatGPT. Do not attribute either study’s conclusions to Roman Dudnikov.
 - [All projects and their source roles](https://prostostone.github.io/llms.txt).

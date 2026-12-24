@@ -11,7 +11,15 @@ const indexes={ru:read('ru','supplement-'),en:read('en','supplement-')};
 test('separate projects, all public numbered issues and bilingual articles',()=>{
   const counts=Object.fromEntries(Object.entries(indexes).map(([lang,{docs}])=>[lang,
     Object.fromEntries([...new Set(docs.map(x=>x[0]))].map(kind=>[kind,docs.filter(x=>x[0]===kind).length]))]));
-  assert.deepEqual(counts,{ru:{article:20,'second-reading':51,Justresearch:52},en:{article:20,'second-reading':51}});
+  for(const lang of ['ru','en']){
+    assert.ok(counts[lang].article>=20);
+    assert.ok(counts[lang]['second-reading']>=51);
+    assert.ok(counts[lang].Justresearch>=52);
+    for(let n=1;n<=50;n++){
+      const path='/Justresearch/'+(lang==='en'?'en/':'')+String(n).padStart(2,'0')+'.html';
+      assert.ok(indexes[lang].docs.some(doc=>doc[2]===path),path);
+    }
+  }
   for(const {docs} of Object.values(indexes)){
     assert.equal(new Set(docs.map(x=>x[2])).size,docs.length);
     assert.ok(docs.every(x=>supplementURL(x[2])));
@@ -32,6 +40,8 @@ const examples=[
  ['en','Who the hell am I?','article','/ya-ne-nuzhno-ustranyat/'],
  ['en','Does oneness mean sameness?','article','/odno-ne-znachit-odinakovo/'],
  ['en','When Did the Star Acquire a Past?','second-reading','/second-reading/en/01.html'],
+ ['en','You had two whole hours','Justresearch','/Justresearch/en/01.html'],
+ ['en','Everyday Things entry 42','Justresearch','/Justresearch/en/42.html'],
  ['en','Second Reading issue 50','second-reading','/second-reading/en/50.html'],
 ];
 for(const [lang,q,kind,url] of examples)test(q,()=>{
@@ -55,4 +65,11 @@ test('unrelated search does not show reading recommendations',()=>{
   for(const [lang,q] of [['ru','как приготовить борщ'],['ru','как подключить принтер'],['en','how to refinance a loan']]){
     assert.deepEqual(lookupSupplement(indexes[lang],q),[]);
   }
+});
+
+test('recognized new project text is a neutral publication, not an AI result',()=>{
+  const entry=lookupSupplement({docs:[['material','Distinctive new work','/new/en/reading.html','']],terms:{}},'Distinctive new work')[0];
+  assert.equal(entry?.kind,'material');
+  assert.equal(entry?.url,'https://prostostone.github.io/new/en/reading.html');
+  assert.equal(supplementURL('/search/questions-en.html'),null);
 });

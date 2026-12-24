@@ -1,5 +1,5 @@
 import { bookNames, prepare, queryLanguage, search, otherKeyboardLayout, hasLayoutEvidence } from './engine.mjs?v=everyday';
-import { bundledCatalog, getCatalog, findProjectRoutes } from './projects.mjs?v=projects';
+import { bundledCatalog, getCatalog, findProjectRoutes } from './projects.mjs?v=published-sources';
 import { questionStarters as defaultQuestionStarters } from './question-starters.mjs?v=everyday';
 
 const ui = {
@@ -110,9 +110,10 @@ function renderProjects(routes,lang) {
   section.append(node('h2',ui[lang].projects),ul);
   return section;
 }
-function renderSupplement(entries,lang,article){
+function renderSupplement(entries,lang,group){
+  const article=group==='article';
   const ru=lang==='ru';
-  const heading=article?(ru?'Дополнительные статьи':'Additional articles'):(ru?'Исследования ИИ':'AI research');
+  const heading=group==='material'?(ru?'Другие материалы':'Other publications'):article?(ru?'Дополнительные статьи':'Additional articles'):(ru?'Исследования ИИ':'AI research');
   const section=node('section',null,'result-section');
   const ul=node('ul',null,'result-list');
   ul.setAttribute('role','list');
@@ -121,9 +122,9 @@ function renderSupplement(entries,lang,article){
     a.href=entry.url;
     a.hreflang=lang;
     row.append(a);
-    const origin=article?(ru?'Дополнительная статья · Явление':'Additional article · Phenomenon'):
+    const origin=group==='material'?(entry.kind==='work'?(ru?'Авторская работа':'Original work'):(ru?'Материал проекта':'Project publication')):article?(ru?'Дополнительная статья · Явление':'Additional article · Phenomenon'):
       entry.kind==='second-reading'?(ru?'Из исследования ИИ · Второе чтение':'From AI research · Second Reading'):
-        (ru?'Из исследования ИИ · Обычное дело':'From AI research · Ordinary Life');
+        (ru?'Из исследования ИИ · Обычное дело':'From AI research · Everyday Things');
     row.append(node('p',origin,'source'));
     if(entry.note)row.append(node('p',entry.note,'excerpt'));
     ul.append(row);
@@ -148,10 +149,12 @@ async function run(id,raw,lang){
     if(direct&&routes.length)fragment.append(renderProjects(routes,lang));
     if(faq.length)fragment.append(list(p.questions,faq,lang,false));
     const articles=supplement.filter(entry=>entry.kind==='article');
-    const studies=supplement.filter(entry=>entry.kind!=='article');
-    if(articles.length)fragment.append(renderSupplement(articles,lang,true));
-    if(studies.length)fragment.append(renderSupplement(studies,lang,false));
+    const studies=supplement.filter(entry=>['second-reading','Justresearch'].includes(entry.kind));
+    const other=supplement.filter(entry=>['work','material'].includes(entry.kind));
+    if(articles.length)fragment.append(renderSupplement(articles,lang,'article'));
+    if(studies.length)fragment.append(renderSupplement(studies,lang,'research'));
     if(sections.length)fragment.append(list(p.sources,sections,lang,true));
+    if(other.length)fragment.append(renderSupplement(other,lang,'material'));
     if(!direct&&routes.length)fragment.append(renderProjects(routes,lang));
     results.replaceChildren(fragment);
     status.textContent=(corrected?p.layout(corrected)+'. ':'')+p.count(count);

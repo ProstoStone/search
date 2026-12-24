@@ -1,4 +1,4 @@
-import { bundledCatalog } from './data/project-catalog.mjs?v=projects';
+import { bundledCatalog } from './data/project-catalog.mjs?v=published-sources';
 export { bundledCatalog };
 
 const origin='https://prostostone.github.io';
@@ -26,7 +26,7 @@ const phrases={
   'semantic-map':{ru:['карта смыслов','смысловая карта','интерактивная карта','карта понятий','игра с фигурами','головоломка с фигурами','медитация','медитация с музыкой'],en:['semantic map','sense map','concept map','interactive map','rotation puzzle','meditation']},
   phenomenon:{ru:['явление','yavlenie','сайт явление','статьи явление','статьи простыми словами','словарь явления','пояснительные статьи'],en:['phenomenon','yavlenie','phenomenon website','plain language articles','phenomenon glossary','explanatory articles']},
   'second-reading':{ru:['второе чтение','second reading','второе прочтение','философский журнал chatgpt','независимое чтение chatgpt'],en:['second reading','philosophy research journal','independent reading by chatgpt']},
-  'ordinary-life':{ru:['обычное дело','justresearch','just research','исследование повседневности','повседневная жизнь','истории из повседневной жизни'],en:['obychnoe delo','justresearch','just research','everyday life','everyday life research','ordinary life project']},
+  'ordinary-life':{ru:['обычное дело','justresearch','just research','исследование повседневности','повседневная жизнь','истории из повседневной жизни'],en:['everyday things','life in the details','obychnoe delo','justresearch','just research','everyday life','everyday life research','ordinary life project']},
   'all-projects':{ru:['все проекты','проекты','другие проекты','какие проекты','сайты романа дудникова','экосистема монофеноменализма','список сайтов','каталог проектов','все сайты'],en:['all projects','projects','project catalog','all sites','roman dudnikov projects','monophenomenalism ecosystem']},
   'plain-language':{ru:['монофеноменализм простыми словами','с чего начать','первое знакомство','объяснение простыми словами','простое объяснение монофеноменализма'],en:['monophenomenalism in plain language','monophenomenalism in simple words','start reading','plain language introduction']},
   'second-summary':{ru:['итоги второго чтения','результаты второго чтения','финал второго чтения','чем закончилось второе чтение'],en:['second reading summary','second reading conclusion','conclusions of second reading','second reading results']},
@@ -56,7 +56,13 @@ const inferScore=(raw,a)=>{
 export function findProjectRoutes(catalog,raw,lang){
   const q=clean(raw);
   if(q.length<3)return [];
-  const all=[navHome,...extras,...(catalog?.projects??bundledCatalog.projects)];
+  const projects=(catalog?.projects??bundledCatalog.projects).map(record=>{
+    if(record.id!=='ordinary-life'||record.urls?.en)return record;
+    const edition=bundledCatalog.projects.find(item=>item.id===record.id);
+    // The local fallback knows about the published translation before the portfolio catalog does.
+    return {...record,en:edition.en,descEn:edition.descEn,urls:{...record.urls,en:edition.urls.en}};
+  });
+  const all=[navHome,...extras,...projects];
   const ranked=[];
   for(const record of all){
     const title=record[lang]??record.ru;

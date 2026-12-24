@@ -1,12 +1,12 @@
-import {mountSearch} from './mount.mjs?v=materials';
+import {mountSearch} from './mount.mjs?v=published-sources';
 import {readerQuery,readerStarters} from './reader-query.mjs?v=materials';
 
 const pending=new Map();
 async function supplemental(raw,normalized,lang,slugs){
   if(!pending.has(lang)){
     pending.set(lang,Promise.all([
-      import('./supplement.mjs?v=materials'),
-      fetch(new URL('data/supplement-'+lang+'.json?v=library',import.meta.url),{signal:AbortSignal.timeout(4500)})
+      import('./supplement.mjs?v=published-sources'),
+      fetch(new URL('data/supplement-'+lang+'.json?v=published-sources',import.meta.url),{signal:AbortSignal.timeout(4500)})
         .then(response=>{if(!response.ok)throw Error('Supplement index unavailable');return response.json();}),
     ]).catch(error=>{pending.delete(lang);throw error;}));
   }

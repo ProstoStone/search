@@ -10,9 +10,9 @@ export function contentKeys(raw) {
     return s.length>=3?s:x;
   });
 }
-const allowed = /^\/(?:yavlenie\/(?:en\/)?[a-z0-9-]+\/|second-reading\/(?:en\/)?\d+\.html|Justresearch\/(?:\d+|about|findings)\.html)$/u;
+const allowed = /^\/(?:[A-Za-z0-9][A-Za-z0-9_-]*\/)+(?:[A-Za-z0-9][A-Za-z0-9_-]*\.html)?$/u;
 export function supplementURL(path) {
-  return typeof path==='string'&&allowed.test(path) ? 'https://prostostone.github.io'+path : null;
+  return typeof path==='string'&&!/^\/search\//i.test(path)&&allowed.test(path) ? 'https://prostostone.github.io'+path : null;
 }
 export function lookupSupplement(index, raw, targetSlugs=[]) {
   const keys=[...new Set(contentKeys(raw))].slice(0,16);
@@ -28,9 +28,9 @@ export function lookupSupplement(index, raw, targetSlugs=[]) {
   }
   const normalized=normalizePlain(raw);
   const issue=normalized.match(/^(?:второе чтение(?: выпуск)?|second reading(?: issue)?|выпуск|issue) (\d{1,2})$/u);
-  const entry=normalized.match(/^(?:обычное дело(?: запись)?|запись|ordinary life(?: entry)?) (\d{1,2})$/u);
+  const entry=normalized.match(/^(?:обычное дело(?: запись)?|запись|(?:everyday things|ordinary life)(?: entry)?|entry) (\d{1,2})$/u);
   const exactNumber=issue?'/second-reading/'+(index.docs.some(doc=>doc[2].startsWith('/second-reading/en/'))?'en/':'')+issue[1].padStart(2,'0')+'.html':
-    entry?'/Justresearch/'+entry[1].padStart(2,'0')+'.html':null;
+    entry?'/Justresearch/'+(index.docs.some(doc=>doc[2].startsWith('/Justresearch/en/'))?'en/':'')+entry[1].padStart(2,'0')+'.html':null;
   const wanted=targetSlugs.map(x=>'/'+x+'/');
   const ranked=[];
   for(const [id,[kind,title,path,note]] of index.docs.entries()){
@@ -46,6 +46,7 @@ export function lookupSupplement(index, raw, targetSlugs=[]) {
   ranked.sort((a,b)=>b.score-a.score);
   return [
     ...ranked.filter(x=>x.kind==='article').slice(0,3),
-    ...ranked.filter(x=>x.kind!=='article').slice(0,4),
+    ...ranked.filter(x=>['second-reading','Justresearch'].includes(x.kind)).slice(0,4),
+    ...ranked.filter(x=>['work','material'].includes(x.kind)).slice(0,3),
   ];
 }

@@ -18,14 +18,14 @@ const groups={
     original:'Полные тексты оригинальных работ (TXT)',guide:'Каталог всех изданий', faq:'Вопросы к опубликованным работам',phrasing:'Также спрашивают', ref:'Источник', note:'Краткая справка',
     article:'Дополнительные статьи · Явление', second:'Независимое исследование ИИ · Второе чтение', ordinary:'Независимое исследование ИИ · Обычное дело',
     articleNote:'Это пояснения к работам, а не первоисточники.',researchNote:'Толкования и выводы принадлежат ИИ-автору исследования, а не Роману Дудникову.',
-    ordinaryLang:'Публикации на русском языке.', all:'Каталог проектов и машиночитаемые указатели'},
+    additional:'Другие опубликованные материалы',additionalNote:'Включены опубликованные страницы проектов. Атрибуцию проверяйте в самих источниках.', all:'Каталог проектов и машиночитаемые указатели'},
   en:{title:'Questions and sources: Roman Dudnikov’s works',browse:'Open the interactive search',other:'Русский',
     about:'A text catalog for searching Roman Dudnikov’s philosophical works. The brief editorial notes are for navigation: they are not quotations from the author or substitutes for the full texts.',
     compare:'Model of the Phenomenon and Monophenomenalism are distinct works. The Working Map is a guide to reading and examining them; it does not replace them.',
     original:'Complete texts of the published works (TXT)',guide:'Catalog of all editions',faq:'Questions about the published works',phrasing:'Other phrasings', ref:'Source', note:'Brief note',
-    article:'Additional articles · Phenomenon', second:'Independent AI research · Second Reading', ordinary:'Independent AI research · Ordinary Life',
+    article:'Additional articles · Phenomenon', second:'Independent AI research · Second Reading', ordinary:'Independent AI research · Everyday Things',
     articleNote:'These are explanatory articles, not primary sources.',researchNote:'Attribute interpretations and findings to the AI author of the study, not Roman Dudnikov.',
-    ordinaryLang:'The published entries are in Russian.',all:'Project catalog and machine-readable indexes'},
+    additional:'Other published materials',additionalNote:'Published project pages. Check attribution at the source.',all:'Project catalog and machine-readable indexes'},
 };
 const sources={model:'model',monophenomenalism:'monophenomenalism',working_map:'working_map'};
 const siteStyle='body{margin:0 auto;padding:2rem 1.15rem 4rem;max-width:48rem;color:#171717;background:white;font:16px/1.6 system-ui,sans-serif}h1,h2,h3{line-height:1.28}h2{margin-top:2.5rem}article{padding:.35rem 0 .85rem;border-top:1px solid #e3e3e3}a{color:inherit;text-underline-offset:.2em}p{margin:.65em 0}nav{display:flex;flex-wrap:wrap;gap:1em}';
@@ -33,7 +33,6 @@ for(const lang of ['ru','en']){
   const t=groups[lang], other=lang==='ru'?'en':'ru', page=langPages[lang];
   const faq=read('data/'+lang+'.json').faq;
   const docs=read('data/supplement-'+lang+'.json').docs;
-  const ruStudy=lang==='en'?read('data/supplement-ru.json').docs.filter(row=>row[0]==='Justresearch'):[];
   const list=parts=>'<ul>'+parts.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
   const full=list(Object.entries(sources).map(([book,stem])=>link(primary+stem+'_'+lang+'.txt',bookNames[lang][book])));
   const answers=faq.map(([title,path,variants,note],i)=>{
@@ -61,7 +60,8 @@ for(const lang of ['ru','en']){
     '<section><h2>'+esc(t.original)+'</h2>'+full+'<p>'+link(primary+'texts.html',t.guide)+'</p></section>'+
     '<section><h2>'+esc(t.faq)+'</h2>\n'+answers+'</section>'+
     reading('article',t.article,t.articleNote,docs)+reading('second-reading',t.second,t.researchNote,docs)+
-    reading('Justresearch',t.ordinary,t.researchNote+' '+t.ordinaryLang,lang==='en'?ruStudy:docs)+
+    reading('Justresearch',t.ordinary,t.researchNote,docs)+
+    (docs.some(row=>['work','material'].includes(row[0]))?reading('material',t.additional,t.additionalNote,docs.map(row=>row[0]==='work'?['material',...row.slice(1)]:row)):'')+
     '<p>'+link(origin+'/llms.txt',t.all)+'</p></main></body></html>\n');
 }
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
