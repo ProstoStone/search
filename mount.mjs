@@ -35,9 +35,10 @@ function useLanguage(lang){
   if(options.documentLanguage!==false)document.documentElement.lang=lang;
   container.lang=lang;
   const p=ui[lang];
-  input.placeholder=p.heading;
-  heading.textContent=p.heading;
-  label.textContent=p.query;
+  const copy=options.promptCopy?.[lang]??p;
+  input.placeholder=copy.heading;
+  heading.textContent=copy.heading;
+  label.textContent=copy.query;
   results.lang=lang;
 }
 function node(tag,text,className){

@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Двуязычный поиск по полным текстам трёх работ Романа Дудникова. Bilingual search across Roman Dudnikov’s three works.">
+  <meta name="description" content="Задай вопрос о работах Романа Дудникова своими словами. Ask a question about Roman Dudnikov’s works in your own words.">
   <link rel="canonical" href="https://prostostone.github.io/search/">
   <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=search">
-  <title>Поиск по работам / Search the works</title>
+  <title>Задай вопрос / Ask a question</title>
   <link rel="stylesheet" href="search.css?v=steady">
-  <script type="module" src="app.mjs?v=portal-1"></script>
+  <script type="module" src="app.mjs?v=ask"></script>
 </head>
 <body>
   <main class="shell">
-    <h1 class="sr-only" id="heading">Поиск по работам</h1>
+    <h1 class="sr-only" id="heading">Задай вопрос</h1>
     <form class="search" role="search" id="search-form">
-      <label class="sr-only" for="query" id="query-label">Поисковый запрос</label>
-      <input id="query" type="search" placeholder="Поиск по работам" autocomplete="off"
+      <label class="sr-only" for="query" id="query-label">Твой вопрос</label>
+      <input id="query" type="search" placeholder="Задай вопрос" autocomplete="off"
         spellcheck="false" maxlength="240" enterkeyhint="search" aria-controls="results">
     </form>
     <p id="status" class="sr-only" role="status" aria-atomic="true"></p>
