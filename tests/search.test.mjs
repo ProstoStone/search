@@ -1,0 +1,49 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { prepare, queryLanguage, search } from '../engine.mjs';
+
+const actual = Object.fromEntries(['ru','en'].map(lang=>{
+  const data = JSON.parse(readFileSync(new URL('../data/'+lang+'.json',import.meta.url)));
+  return [lang,{data,index:prepare(data)}];
+}));
+const trials = [
+  ['кроме меня никого нет','faq',/солипсизм/i],
+  ['идеал','faq',/идеализм/i],
+  ['сон','faq',/сон|сном/i],
+  ['что такое концепция','faq',/концепция/i],
+  ['время не существует','faq',/вневременно/i],
+  ['смысл жизни','sections',/смысл жизни/i],
+  ['квалиа','sections',/квалиа/i],
+  ['мозг','sections',/мозг/i],
+  ['k58','faq',/K01–K58/i],
+  ['нейтральный монизм','sections',/нейтральный монизм/i],
+  ['nothing exists but my mind','faq',/solipsism/i],
+  ['dreaming','sections',/dream/i],
+  ['free will','sections',/free will/i],
+  ['what is a concept','faq',/concept.*label/i],
+  ['does the mind create the world','faq',/idealism/i],
+];
+for (const [q,kind,title] of trials) test(q,()=>{
+  const results=search(actual[queryLanguage(q)].index,q)[kind];
+  assert.match(results[0]?.title??'',title);
+});
+test('index coverage and safe source targets',()=>{
+  for(const [lang,{data}] of Object.entries(actual)){
+    assert.equal(data.faq.length,60);
+    assert.equal(data.faq.filter(x=>x[3]).length,13);
+    assert.ok(data.sections.length>=240);
+    const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
+    assert.equal(files.size,9);
+    for(const url of [...data.sections.map(x=>x[2]), ...data.faq.map(x=>x[1])]){
+      assert.match(url,lang==='ru'
+        ? /^(?:model|monophenomenalism|working_map)-[123]\.html#/
+        : /^(?:model|monophenomenalism|working_map)_en-[123]\.html#/);
+    }
+  }
+});
+test('out-of-corpus and empty text',()=>{
+  for(const q of ['', 'a?','zxqvbl 456']) {
+    assert.deepEqual(search(actual.en.index,q),{faq:[],sections:[]});
+  }
+});
