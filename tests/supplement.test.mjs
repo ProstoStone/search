@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {lookupSupplement,supplementURL} from '../supplement.mjs';
 import {readerQuery,readerStarters} from '../reader-query.mjs';
-import {supportIntent,supportLink,supportCopy} from '../support.mjs';
 import {prepare,search} from '../engine.mjs';
 
 const read=(lang,prefix='')=>JSON.parse(readFileSync(new URL('../data/'+prefix+lang+'.json',import.meta.url)));
@@ -56,19 +55,4 @@ test('unrelated search does not show reading recommendations',()=>{
   for(const [lang,q] of [['ru','как приготовить борщ'],['ru','как подключить принтер'],['en','how to refinance a loan']]){
     assert.deepEqual(lookupSupplement(indexes[lang],q),[]);
   }
-});
-
-for(const [lang,kind,queries] of [
- ['ru','urgent',['я не хочу больше жить','я не хочу, блин, жить','хочу покончить с собой','мысли о самоубийстве','я не вижу смысла жить','жить больше не хочу','меня сейчас бьют']],
- ['ru','support',['помогите пожалуйста','мне нужна помощь','мне пиздец','у меня депрессия','никому не нужна','не с кем поговорить']],
- ['ru',null,['как жить','помоги понять свободу','в чем смысл жизни','а если высшего смысла нет','что после смерти','я не хочу жить в Москве','страх смерти']],
- ['en','urgent',["I don't want to live anymore","I am going to hurt myself","I am suicidal"]],
- ['en','support',['Help me','I feel lonely','I have depression','I need someone to talk to']],
- ['en',null,['what is death','help me understand concepts','what is the point of life',"I don't want to live in the city"]],
-]){
-  for(const query of queries)test('support: '+query,()=>assert.equal(supportIntent(query,lang),kind));
-}
-test('support links to a publicly available directory, not project text',()=>{
-  assert.equal(supportLink,'https://findahelpline.com/');
-  for(const p of Object.values(supportCopy))assert.ok(p.urgent[1]&&p.support[1]&&p.link);
 });

@@ -131,20 +131,6 @@ function renderSupplement(entries,lang,article){
   section.append(node('h2',heading),ul);
   return section;
 }
-function renderSupport(copy){
-  const section=node('section',null,'result-section');
-  const title=node('h2',copy.title);
-  const ul=node('ul',null,'result-list'), li=node('li');
-  ul.setAttribute('role','list');
-  const link=node('a',copy.label);
-  link.href=copy.url;
-  link.rel='noreferrer';
-  li.append(node('p',copy.body,'excerpt'),link);
-  ul.append(li);
-  section.append(title,ul);
-  results.replaceChildren(section);
-  status.textContent=copy.title+'. '+copy.body;
-}
 async function run(id,raw,lang){
   if(id!==processId)return;
   let p=ui[lang], corrected=null, routeQuery=raw;
@@ -242,9 +228,7 @@ function refresh(immediate=false,showShort=false,writeURL=true){
   clearTimeout(timer);
   const raw=input.value.trim();
   const lang=queryLanguage(raw,getBaseLanguage()), p=ui[lang];
-  const support=extended?.support(raw,lang);
-  // A personal request for support must not be copied into a shareable URL.
-  if(writeURL||support)saveQuery(support?'':raw);
+  if(writeURL)saveQuery(raw);
   useLanguage(lang);
   results.hidden=!raw;
   if(!raw){
@@ -252,7 +236,6 @@ function refresh(immediate=false,showShort=false,writeURL=true){
     results.replaceChildren();
     return;
   }
-  if(support){renderSupport(support);return;}
   const starters=(options.questionStarters??defaultQuestionStarters)(raw,lang);
   if(starters?.length){
     showQuestionStarters(starters,lang);

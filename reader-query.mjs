@@ -1,4 +1,4 @@
-import {normalizePlain} from './support.mjs';
+import {normalizePlain} from './normalize.mjs';
 import {questionStarters} from './question-starters.mjs?v=library';
 
 const everyday = {
