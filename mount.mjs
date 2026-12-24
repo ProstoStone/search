@@ -21,6 +21,7 @@ export function mountSearch(container,options={}){
   const home='https://prostostone.github.io/Monophenomenalism/';
   const cache=new Map();
   let processId=0,timer,composing=false,activeCatalog=bundledCatalog;
+  const extended=options.extended;
   function saveQuery(raw){
     const url=new URL(location.href);
     if(raw)url.searchParams.set('q',raw);
@@ -109,20 +110,61 @@ function renderProjects(routes,lang) {
   section.append(node('h2',ui[lang].projects),ul);
   return section;
 }
+function renderSupplement(entries,lang,article){
+  const ru=lang==='ru';
+  const heading=article?(ru?'Дополнительные статьи':'Additional articles'):(ru?'Исследования ИИ':'AI research');
+  const section=node('section',null,'result-section');
+  const ul=node('ul',null,'result-list');
+  ul.setAttribute('role','list');
+  for(const entry of entries){
+    const row=node('li'), a=node('a',entry.title);
+    a.href=entry.url;
+    a.hreflang=lang;
+    row.append(a);
+    const origin=article?(ru?'Дополнительная статья · Явление':'Additional article · Phenomenon'):
+      entry.kind==='second-reading'?(ru?'Из исследования ИИ · Второе чтение':'From AI research · Second Reading'):
+        (ru?'Из исследования ИИ · Обычное дело':'From AI research · Ordinary Life');
+    row.append(node('p',origin,'source'));
+    if(entry.note)row.append(node('p',entry.note,'excerpt'));
+    ul.append(row);
+  }
+  section.append(node('h2',heading),ul);
+  return section;
+}
+function renderSupport(copy){
+  const section=node('section',null,'result-section');
+  const title=node('h2',copy.title);
+  const ul=node('ul',null,'result-list'), li=node('li');
+  ul.setAttribute('role','list');
+  const link=node('a',copy.label);
+  link.href=copy.url;
+  link.rel='noreferrer';
+  li.append(node('p',copy.body,'excerpt'),link);
+  ul.append(li);
+  section.append(title,ul);
+  results.replaceChildren(section);
+  status.textContent=copy.title+'. '+copy.body;
+}
 async function run(id,raw,lang){
   if(id!==processId)return;
   let p=ui[lang], corrected=null, routeQuery=raw;
   let routes=findProjectRoutes(activeCatalog,raw,lang);
-  let faq=[],sections=[];
+  let faq=[],sections=[],supplement=[];
+  const interpreted=extended?.readerQuery(raw,lang)??{query:raw,slugs:[]};
+  const extra=extended?.supplemental(raw,interpreted.query,lang,interpreted.slugs).catch(()=>[])??null;
   function render(){
     if(id!==processId)return;
-    const count=faq.length+sections.length+routes.length;
+    const count=faq.length+sections.length+routes.length+supplement.length;
     if(!count){empty(p.none,p);status.textContent=p.none;return;}
     const fragment=document.createDocumentFragment();
     if(corrected)fragment.append(node('p',p.layout(corrected),'empty'));
     const direct=routes[0]?.score>=78||!faq.length&&!sections.length;
     if(direct&&routes.length)fragment.append(renderProjects(routes,lang));
     if(faq.length)fragment.append(list(p.questions,faq,lang,false));
+    const articles=supplement.filter(entry=>entry.kind==='article');
+    const studies=supplement.filter(entry=>entry.kind!=='article');
+    if(articles.length)fragment.append(renderSupplement(articles,lang,true));
+    if(studies.length)fragment.append(renderSupplement(studies,lang,false));
     if(sections.length)fragment.append(list(p.sources,sections,lang,true));
     if(!direct&&routes.length)fragment.append(renderProjects(routes,lang));
     results.replaceChildren(fragment);
@@ -135,9 +177,11 @@ async function run(id,raw,lang){
   try{
     const index=await getIndex(lang);
     if(id!==processId)return;
-    ({faq,sections}=search(index,raw));
+    ({faq,sections}=search(index,interpreted.query));
+    if(extra)supplement=await extra;
+    if(id!==processId)return;
     routes=findProjectRoutes(activeCatalog,raw,lang);
-    if(!faq.length&&!sections.length&&!routes.length){
+    if(!faq.length&&!sections.length&&!routes.length&&!supplement.length){
       const alternate=otherKeyboardLayout(raw);
       if(alternate&&alternate.lang!==lang){
         const others=findProjectRoutes(activeCatalog,alternate.query,alternate.lang);
@@ -158,7 +202,9 @@ async function run(id,raw,lang){
     render();
   }catch{
     if(id!==processId)return;
-    if(routes.length)render();
+    if(extra)supplement=await extra;
+    if(id!==processId)return;
+    if(routes.length||supplement.length)render();
     else{empty(p.error,p,true);status.textContent=p.error;}
   }finally{waiting=false;clearTimeout(loading);}
   refreshCatalog.then(fresh=>{
@@ -195,8 +241,10 @@ function refresh(immediate=false,showShort=false,writeURL=true){
   const id=++processId;
   clearTimeout(timer);
   const raw=input.value.trim();
-  if(writeURL)saveQuery(raw);
   const lang=queryLanguage(raw,getBaseLanguage()), p=ui[lang];
+  const support=extended?.support(raw,lang);
+  // A personal request for support must not be copied into a shareable URL.
+  if(writeURL||support)saveQuery(support?'':raw);
   useLanguage(lang);
   results.hidden=!raw;
   if(!raw){
@@ -204,6 +252,7 @@ function refresh(immediate=false,showShort=false,writeURL=true){
     results.replaceChildren();
     return;
   }
+  if(support){renderSupport(support);return;}
   const starters=(options.questionStarters??defaultQuestionStarters)(raw,lang);
   if(starters?.length){
     showQuestionStarters(starters,lang);
