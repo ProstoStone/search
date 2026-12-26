@@ -93,7 +93,9 @@ for(const [q,title] of everyday){
     assert.equal(first?.title,title);
     assert.ok(first.note);
     if(title.includes('«я»')||title.includes('“I”')){
-      assert.ok(decodeURIComponent(first.url).includes('2.2.1'));
+      const source = new URL(first.url, 'https://prostostone.github.io/Monophenomenalism/');
+      assert.equal(source.pathname, '/Monophenomenalism/' + (queryLanguage(q) === 'ru' ? 'model-2.html' : 'model_en-2.html'));
+      assert.match(decodeURIComponent(source.hash), /^(?:#consequence-2-2-1$|#:~:text=2\.2\.1(?:\s|$))/u);
     }
   });
 }
