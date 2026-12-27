@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,86);
+    assert.equal(data.faq.length,87);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -228,5 +228,13 @@ for(const q of ['Что такое граница между мной и мир�
     const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
     assert.equal(first?.url,(l==='ru'?'model-2':'model_en-2')+'.html#consequence-2-2-1');
     assert.match(first.note,/внутреннего и внешнего|inner and outer/);
+  });
+}
+
+for(const q of ['Если некому лгать, значит, лжи нет?','Существует ли ложь в модели явления?','If there is no one who lies, does that mean there are no lies?','Does the Model of the Phenomenon deny lying?']){
+  test('falsehood and the absence of a separate subject: '+q,()=>{
+    const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
+    assert.equal(first?.url,(l==='ru'?'model-3':'model_en-3')+'.html#consequence-6-2');
+    assert.match(first.note,/отдельного субъекта|separate subject/);
   });
 }
