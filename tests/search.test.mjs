@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,88);
+    assert.equal(data.faq.length,89);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -244,5 +244,13 @@ for (const q of ['Почему вещь остаётся той же, хотя �
     const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
     assert.equal(first?.url,(l==='ru'?'model-2':'model_en-2')+'.html#consequence-1-1-8');
     assert.match(first.note,/чашк|cup/);
+  });
+}
+
+for (const q of ['Если наблюдение всегда в опыте, как наука может быть объективной?', 'Почему разные люди могут проверить один и тот же результат?', 'If observation is always within experience, how can science be objective?', 'How can different people verify the same result?']) {
+  test('scientific objectivity within experience: '+q,()=>{
+    const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
+    assert.equal(first?.url,(l==='ru'?'model-3':'model_en-3')+'.html#consequence-6-10');
+    assert.match(first.note,/согласованность|consistency/);
   });
 }
