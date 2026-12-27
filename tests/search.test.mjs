@@ -30,8 +30,8 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,78);
-    assert.equal(data.faq.filter(x=>x[3]).length,78);
+    assert.equal(data.faq.length,79);
+    assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
     assert.equal(files.size,9);
@@ -103,3 +103,20 @@ test('stop words alone do not get an uncurated answer',()=>{
   assert.deepEqual(search(actual.ru.index,'кто его'),{faq:[],sections:[]});
   assert.deepEqual(search(actual.en.index,'who are they'),{faq:[],sections:[]});
 });
+
+for(const [q,source] of [
+  ['если истина концепция значит всё правда','model-3.html#consequence-6-1'],
+  ['если нет истины значит все мнения одинаково верны','model-3.html#consequence-6-1'],
+  ['if truth is a concept is everything true','model_en-3.html#consequence-6-1'],
+  ['are all opinions equally true if truth is a concept','model_en-3.html#consequence-6-1'],
+  ['если заблуждаться некому значит никто не ошибается','model-3.html#consequence-6-3'],
+  ['если нет субъекта можно ли ошибаться','model-3.html#consequence-6-3'],
+  ['if there is no one to be mistaken can anyone be wrong','model_en-3.html#consequence-6-3'],
+  ['can you be wrong without a separate subject','model_en-3.html#consequence-6-3'],
+]){
+  test('model truth and error: '+q,()=>{
+    const first=search(actual[queryLanguage(q)].index,q).faq[0];
+    assert.equal(first?.url,source);
+    assert.ok(first.note);
+  });
+}

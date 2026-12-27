@@ -182,14 +182,19 @@
     ],
     [
       "Что такое истина в рамках модели?",
-      "model-3.html#:~:text=6.1%20%D0%98%D1%81%D1%82%D0%B8%D0%BD%D0%B0%20%D0%BD%D0%B5%20%D0%B8%D0%BC%D0%B5%D0%B5%D1%82%20%D0%BA%D1%80%D0%B8%D1%82%D0%B5%D1%80%D0%B8%D1%8F%20%D0%B2%D0%BD%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%86%D0%B8%D0%B9",
+      "model-3.html#consequence-6-1",
       [
         "истина",
         "что такое истина",
         "есть ли критерий истины",
-        "что значит истинность"
+        "что значит истинность",
+        "если истина концепция значит все правда",
+        "если нет истины значит все мнения одинаково верны",
+        "в модели любое мнение верно",
+        "все мнения одинаково верны",
+        "если истина зависит от концепций можно считать правдой что угодно"
       ],
-      "В модели достоверность проверяется через другие концепции. Это не даёт критерия истины вне всех концепций и не делает саму модель окончательной истиной."
+      "Не всякое утверждение одинаково верно. Модель не вводит критерий истины вне всех концепций, но в опыте можно соотносить утверждение с другими концепциями. Сама модель не претендует на окончательную истину."
     ],
     [
       "Что такое сознание?",
@@ -232,6 +237,20 @@
         "что такое несправедливость"
       ],
       "В модели справедливость различается через соответствие поступка и воздаяния или усилия и результата. Это разбор понятия, а не готовое решение о том, кто прав в конкретном споре."
+    ],
+    [
+      "«Заблуждаться некому» значит, что никто не ошибается?",
+      "model-3.html#consequence-6-3",
+      [
+        "если заблуждаться некому значит никто не ошибается",
+        "заблуждаться некому что это значит",
+        "что значит заблуждаться некому",
+        "если нет субъекта можно ли ошибаться",
+        "в модели есть заблуждение",
+        "как можно заблуждаться если нет отдельного субъекта",
+        "в модели можно выйти из заблуждения"
+      ],
+      "Нет. Модель не вводит отдельную сущность, которая заблуждается. Она различает в опыте и заблуждение, и выход из него: их можно различить по отношению к другим концепциям."
     ]
   ],
   "en": [
@@ -402,14 +421,19 @@
     ],
     [
       "What is truth within the model?",
-      "model_en-3.html#:~:text=6.1%20Truth%20has%20no%20criterion%20outside%20concepts",
+      "model_en-3.html#consequence-6-1",
       [
         "truth",
         "what is truth",
         "is there a criterion of truth",
-        "how is truth tested"
+        "how is truth tested",
+        "if truth is a concept is everything true",
+        "are all opinions equally true if truth is a concept",
+        "are all opinions equally true",
+        "does the model say every opinion is true",
+        "if truth depends on concepts can anything count as true"
       ],
-      "In the model, reliability is checked through other concepts. This supplies no criterion of truth outside all concepts and does not make the model ultimate truth."
+      "Not every claim is equally true. The model introduces no criterion of truth outside all concepts, but within experience a claim can be assessed in relation to other concepts. The model does not claim to be ultimate truth."
     ],
     [
       "What is consciousness?",
@@ -452,6 +476,20 @@
         "what does getting what you deserve mean"
       ],
       "The model describes justice through a correspondence between an act and what follows in return, or between effort and outcome. It examines the concept without deciding who is right in a particular dispute."
+    ],
+    [
+      "Does “there is no one who can be mistaken” mean no one makes mistakes?",
+      "model_en-3.html#consequence-6-3",
+      [
+        "if there is no one to be mistaken can anyone be wrong",
+        "does no one make mistakes if there is no subject",
+        "what does there is no one who can be mistaken mean",
+        "does the model deny that people can be mistaken",
+        "can you be wrong without a separate subject",
+        "can you come out of error in the model",
+        "does the model allow for error"
+      ],
+      "No. The model does not introduce a separate entity that is mistaken. It distinguishes both being mistaken and coming out of error within experience, in relation to other concepts."
     ]
   ]
 }
