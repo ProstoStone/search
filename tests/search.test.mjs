@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,82);
+    assert.equal(data.faq.length,83);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -180,5 +180,13 @@ for(const q of ['может ли быть несколько явлений','м
     const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
     assert.match(first?.url??'', l==='ru' ? /^monophenomenalism-3\.html#:~:text=6\.6/ : /^monophenomenalism_en-3\.html#:~:text=6\.6/);
     assert.match(first.note,/альтернативы|alternatives/);
+  });
+}
+
+for(const q of ['может ли быть случайность','случайность это концепция','is there such a thing as chance','is randomness a concept']){
+  test('chance and necessity in the model: '+q,()=>{
+    const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
+    assert.equal(first?.url,(l==='ru'?'model-2':'model_en-2')+'.html#consequence-1-2-5');
+    assert.match(first.note,/необходим|necessit/);
   });
 }
