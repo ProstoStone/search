@@ -1,5 +1,5 @@
 import {mountSearch} from './mount.mjs?v=project-intro';
-import {readerQuery,readerStarters} from './reader-query.mjs?v=materials';
+import {readerQuery,readerStarters} from './reader-query.mjs?v=gradient-contrast';
 
 const pending=new Map();
 async function supplemental(raw,normalized,lang,slugs){

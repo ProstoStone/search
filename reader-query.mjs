@@ -19,6 +19,7 @@ const everyday = {
     ['monophenomenalism-boundaries','почему это не солипсизм','а вдруг существую только я|только я существую|это солипсизм или нет|какая разница между идеализмом и монофеноменализмом|звучит как солипсизм'],
     ['yavlenie-chto-znachit-eto-slovo',null,'явление это вещь|что вообще означает слово явление|явление это видимость|явление это галлюцинация'],
     ['gradient',null,'мазки и картина|градиент в модели|почему картина не сводится к мазкам'],
+    ['gradient','как из градиента получается картина','почему один и тот же цвет выглядит по разному|почему один цвет выглядит по разному|один и тот же цвет на разных фонах|почему фон меняет восприятие цвета|как фон влияет на восприятие цвета|почему одинаковые квадраты выглядят по разному'],
     ['weightlessness',null,'почему существование нужно оправдывать|надо ли доказывать что жизнь оправдана|нужно ли оправдывать существование'],
   ],
   en: [
@@ -38,6 +39,7 @@ const everyday = {
     ['monophenomenalism-boundaries','why is this not solipsism','what if only i exist|is this solipsism or not|this sounds like solipsism|am i the only one who exists'],
     ['yavlenie-chto-znachit-eto-slovo',null,'is a phenomenon a thing|does phenomenon mean appearance|does phenomenon mean hallucination'],
     ['gradient',null,'brushstrokes and a painting|gradient in the model|why is a painting not just brushstrokes'],
+    ['gradient','how a gradient becomes a picture','why does the same color look different|why does the same colour look different|why does the same color look different on different backgrounds|why does the same colour look different on different backgrounds|why does the background change how a color looks|how does the background affect color perception|why do identical squares look different'],
     ['weightlessness',null,'do i have to justify my existence|does existence require justification'],
   ],
 };

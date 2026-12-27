@@ -73,3 +73,19 @@ test('recognized new project text is a neutral publication, not an AI result',()
   assert.equal(entry?.url,'https://prostostone.github.io/new/en/reading.html');
   assert.equal(supplementURL('/search/questions-en.html'),null);
 });
+
+test('color on different backgrounds routes to the illustrated supplement, not an unrelated FAQ',()=>{
+  for(const [lang,q] of [
+    ['ru','Почему один и тот же цвет выглядит по-разному?'],
+    ['ru','Как фон влияет на восприятие цвета?'],
+    ['en','Why does the same color look different?'],
+    ['en','Why does the same colour look different on different backgrounds?'],
+  ]){
+    const interpreted=readerQuery(q,lang);
+    const primary=search(prepare(read(lang)),interpreted.query);
+    assert.equal(primary.faq.length+primary.sections.length,0);
+    const best=lookupSupplement(indexes[lang],q,interpreted.slugs)[0];
+    assert.equal(best.kind,'article');
+    assert.equal(best.url,'https://prostostone.github.io/yavlenie/'+(lang==='en'?'en/':'')+'gradient/');
+  }
+});
