@@ -407,6 +407,16 @@
         "что считается ошибкой в модели явления"
       ],
       "В § 6.4 ошибка не считается свойством явления самого по себе. Она различается, когда одна концепция не согласуется с другой: например, результат не совпадает с целью. Норма позволяет заметить отклонение; без такого соотнесения модель не называет его ошибкой."
+    ],
+    [
+      "Что такое красота в «Модели явления»?",
+      "model-3.html#consequence-5-8",
+      [
+        "почему порядок кажется красивым",
+        "красота это свойство вещи",
+        "что такое красота по модели явления"
+      ],
+      "В § 5.8 красота описана не как отдельное свойство вещи, а как различение: согласованность концепций переживается как порядок. Так модель описывает переживание красоты, а не задаёт универсальный критерий, по которому все должны считать красивым одно и то же."
     ]
   ],
   "en": [
@@ -802,6 +812,16 @@
         "what counts as an error in the model of the phenomenon"
       ],
       "Section 6.4 does not treat error as a property of the phenomenon itself. An error is distinguished when one concept is inconsistent with another, for example when an outcome does not match a goal. A standard makes a deviation identifiable; without that comparison, the model does not call it an error."
+    ],
+    [
+      "What is beauty in the Model of the Phenomenon?",
+      "model_en-3.html#consequence-5-8",
+      [
+        "why does order feel beautiful",
+        "is beauty a property of the object",
+        "what makes something beautiful"
+      ],
+      "Section 5.8 describes beauty not as a separate property of an object but as a distinction: consistency among concepts is experienced as order. This describes the experience of beauty rather than giving a universal rule for what everyone should find beautiful."
     ]
   ]
 }
