@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,92);
+    assert.equal(data.faq.length,93);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -278,3 +278,14 @@ for (const q of ["почему порядок кажется красивым","
     assert.match(first.note,/порядок|order/);
   });
 }
+
+for (const [q,url] of [
+  ['что такое совесть по модели явления','model-3.html#consequence-5-5'],
+  ['откуда берется чувство совести','model-3.html#consequence-5-5'],
+  ['what is conscience in the model of the phenomenon','model_en-3.html#consequence-5-5'],
+  ['what does it mean to act against your conscience','model_en-3.html#consequence-5-5'],
+]) test('conscience: '+q,()=>{
+  const first=search(actual[queryLanguage(q)].index,q).faq[0];
+  assert.equal(first?.url,url);
+  assert.ok(first.note);
+});
