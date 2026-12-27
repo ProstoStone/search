@@ -135,3 +135,16 @@ for(const [q,source] of [
     assert.ok(first.note);
   });
 }
+
+for(const [q,source] of [
+  ['можно ли не соглашаться с монофеноменализмом','working_map-3.html#iii-10'],
+  ['должен ли я принять монофеноменализм чтобы его критиковать','working_map-3.html#iii-10'],
+  ['can i disagree with monophenomenalism','working_map_en-3.html#iii-10'],
+  ['do i have to accept monophenomenalism to criticize it','working_map_en-3.html#iii-10'],
+]){
+  test('disagreement and criticism: '+q,()=>{
+    const first=search(actual[queryLanguage(q)].index,q).faq[0];
+    assert.equal(first?.url,source);
+    assert.ok(first.note);
+  });
+}

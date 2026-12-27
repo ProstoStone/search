@@ -1343,18 +1343,30 @@
       "как возражать монофеноменализму",
       "как критиковать монофеноменализм",
       "честная критика позиции",
-      "критика исходных посылок"
+      "критика исходных посылок",
+      "можно ли не соглашаться с монофеноменализмом",
+      "можно ли критиковать монофеноменализм не принимая его",
+      "должен ли я принять монофеноменализм чтобы его критиковать",
+      "обязательно ли соглашаться с позицией чтобы возразить",
+      "можно ли критиковать позицию извне",
+      "можно ли возражать против самой исходной посылки"
     ],
-    "note": "Проверь, что позиция действительно принимает, где добавлена новая посылка и не подменена ли совместимость следованием. Собственное основание оппонента нужно назвать, а не молча приписывать тексту."
+    "note": "Соглашаться с позицией не обязательно. Можно показать, что вывод не следует из принятых посылок, или возразить против самих посылок. Во втором случае назови своё основание и не приписывай его автору."
   },
   "How can the argument be criticized without replacing its starting premises?": {
     "aliases": [
       "how to criticize monophenomenalism",
       "how to object to the position",
       "fair criticism of the premises",
-      "how to critique its starting point"
+      "how to critique its starting point",
+      "can i disagree with monophenomenalism",
+      "do i have to accept monophenomenalism to criticize it",
+      "can i criticize monophenomenalism without accepting its premises",
+      "can the position be criticized from the outside",
+      "can i object to the starting premise itself",
+      "do i have to agree with the position before criticizing it"
     ],
-    "note": "Check what the position actually adopts, where a new premise enters and whether compatibility is being mistaken for entailment. An opponent’s own ground should be stated, not silently attributed to the text."
+    "note": "You do not have to accept the position. You can show that a conclusion does not follow from its premises, or object to the premises themselves. In the second case, state your own starting point rather than attributing it to the author."
   },
   "Как указывать фактически прочитанную редакцию работы?": {
     "aliases": [
