@@ -282,6 +282,19 @@
         "существуют ли цвета если у явления нет свойств"
       ],
       "Нет. Модель не отрицает, что зелёное переживается. Она не выделяет цвет как отдельное свойство явления вне различений. «Зелёное» здесь называет само переживание, различённое таким образом."
+    ],
+    [
+      "Почему существует нечто, а не ничто?",
+      "model-1.html#:~:text=%D0%9C%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C%20%D0%BD%D0%B5%20%D0%BF%D1%8B%D1%82%D0%B0%D0%B5%D1%82%D1%81%D1%8F%20%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BE%20%D1%82%D0%BE%D0%BC%2C%20%D0%BF%D0%BE%D1%87%D0%B5%D0%BC%D1%83%20%D1%81%D1%83%D1%89%D0%B5%D1%81%D1%82%D0%B2%D1%83%D0%B5%D1%82%20%D0%BD%D0%B5%D1%87%D1%82%D0%BE%2C%20%D0%B0%20%D0%BD%D0%B5%20%D0%BD%D0%B8%D1%87%D1%82%D0%BE.",
+      [
+        "почему есть нечто а не ничто",
+        "почему вообще что то существует",
+        "почему вообще есть явление",
+        "откуда взялось явление",
+        "модель объясняет почему существует явление",
+        "почему существует что то вместо ничего"
+      ],
+      "«Модель явления» прямо оставляет этот вопрос открытым. Она описывает, как единое явление различается и как эти различения образуют опыт, а не объясняет, почему вообще что-либо существует."
     ]
   ],
   "en": [
@@ -552,6 +565,19 @@
         "do colors exist if the phenomenon has no properties"
       ],
       "No. The model does not deny that green is experienced. It does not treat color as a separate property of the phenomenon outside distinctions. Here, “green” names experiencing as distinguished in this way."
+    ],
+    [
+      "Why is there something rather than nothing?",
+      "model_en-1.html#:~:text=The%20model%20does%20not%20attempt%20to%20answer%20why%20something%20exists%20rather%20than%20nothing.",
+      [
+        "why does anything exist at all",
+        "why is there a phenomenon at all",
+        "where did the phenomenon come from",
+        "does the model explain why the phenomenon exists",
+        "why is there anything instead of nothing",
+        "why does something exist rather than nothing"
+      ],
+      "Model of the Phenomenon explicitly leaves this question open. It describes how distinctions within the one phenomenon structure experience; it does not explain why anything exists at all."
     ]
   ]
 }

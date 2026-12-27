@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,81);
+    assert.equal(data.faq.length,82);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -158,6 +158,19 @@ for(const [q,source] of [
   test('color and experienced properties: '+q,()=>{
     const first=search(actual[queryLanguage(q)].index,q).faq[0];
     assert.equal(first?.url,source);
+    assert.ok(first.note);
+  });
+}
+
+for(const [q,source,phrase] of [
+  ['почему есть нечто а не ничто','model-1.html','Модель не пытается ответить'],
+  ['откуда взялось явление','model-1.html','Модель не пытается ответить'],
+  ['why is there something rather than nothing','model_en-1.html','The model does not attempt to answer'],
+  ['where did the phenomenon come from','model_en-1.html','The model does not attempt to answer'],
+]){
+  test('why anything exists: '+q,()=>{
+    const first=search(actual[queryLanguage(q)].index,q).faq[0];
+    assert.ok(decodeURIComponent(first?.url??'').startsWith(source+'#:~:text='+phrase));
     assert.ok(first.note);
   });
 }
