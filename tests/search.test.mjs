@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,83);
+    assert.equal(data.faq.length,84);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -188,5 +188,13 @@ for(const q of ['может ли быть случайность','случай�
     const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
     assert.equal(first?.url,(l==='ru'?'model-2':'model_en-2')+'.html#consequence-1-2-5');
     assert.match(first.note,/необходим|necessit/);
+  });
+}
+
+for(const q of ['модель отрицает прошлое','как говорить о мире до появления людей','does the model deny the past','how does the model talk about the world before humans']){
+  test('the world’s past in the model: '+q,()=>{
+    const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
+    assert.equal(first?.url,(l==='ru'?'model-3':'model_en-3')+'.html#consequence-7-9');
+    assert.match(first.note,/события|events/);
   });
 }
