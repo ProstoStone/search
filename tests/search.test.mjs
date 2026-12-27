@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,87);
+    assert.equal(data.faq.length,88);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -236,5 +236,13 @@ for(const q of ['Если некому лгать, значит, лжи нет?'
     const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
     assert.equal(first?.url,(l==='ru'?'model-3':'model_en-3')+'.html#consequence-6-2');
     assert.match(first.note,/отдельного субъекта|separate subject/);
+  });
+}
+
+for (const q of ['Почему вещь остаётся той же, хотя меняется?', 'Как одна и та же вещь может меняться?', 'Why is a thing still the same if it changes?', 'How can something change and still be the same thing?']) {
+  test('identity and change within experience: '+q,()=>{
+    const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
+    assert.equal(first?.url,(l==='ru'?'model-2':'model_en-2')+'.html#consequence-1-1-8');
+    assert.match(first.note,/чашк|cup/);
   });
 }

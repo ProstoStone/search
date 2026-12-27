@@ -360,6 +360,18 @@
         "значит никто не врет"
       ],
       "Нет. «Модель явления» рассматривает ложь в отношении к правде, как различение в опыте. Фраза «нет того, кто лжёт» означает, что модель не вводит отдельного субъекта как основание этого различения. Это не отрицание лжи и не способ установить, намеренно ли человек ввёл кого-то в заблуждение."
+    ],
+    [
+      "Как вещь может меняться и оставаться той же?",
+      "model-2.html#consequence-1-1-8",
+      [
+        "почему вещь остаётся той же хотя меняется",
+        "как одна и та же вещь может меняться",
+        "как предмет остаётся собой со временем",
+        "если вещь изменилась это всё ещё та же вещь",
+        "что такое тождество и различие в модели явления"
+      ],
+      "В § 1.1.8 «Модели явления» тождество и различие описаны как концепции, структурирующие опыт. Например, мы можем узнать ту же чашку и заметить, что у неё появился скол. «Та же» относится к узнаванию чашки, «изменилась» — к её состоянию. Это пример прочтения модели, а не универсальный критерий тождества вещей."
     ]
   ],
   "en": [
@@ -708,6 +720,18 @@
         "does that mean no one ever lies"
       ],
       "No. The Model of the Phenomenon treats falsehood in relation to truth, as a distinction within experience. “There is no one who lies” means the model does not posit a separate subject as the ground for that distinction. This does not deny falsehood or furnish a test for whether someone intended to mislead."
+    ],
+    [
+      "How can something change and still be the same thing?",
+      "model_en-2.html#consequence-1-1-8",
+      [
+        "why is a thing still the same if it changes",
+        "how can the same object change",
+        "what makes an object the same over time",
+        "if an object changes is it still the same object",
+        "what do identity and difference mean in the model of the phenomenon"
+      ],
+      "In § 1.1.8 of the Model of the Phenomenon, identity and difference are concepts that structure experience. For example, you can recognise the same cup and notice it now has a chip. “The same” is how you identify the cup; “changed” describes its condition. This illustrates the model rather than giving a universal test of what counts as the same object."
     ]
   ]
 }
