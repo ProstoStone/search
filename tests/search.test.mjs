@@ -206,3 +206,11 @@ for(const q of ['если причина концепция значит при�
     assert.match(first.note,/объяснения|explanations/);
   });
 }
+
+for(const q of ['Почему я не переживаю чужую боль?','Почему я не чувствую чужую боль как свою?','Why can I not feel someone else’s pain?','Why don’t I feel another person’s pain as my own?']){
+  test('another person’s pain points to the other minds source: '+q,()=>{
+    const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
+    assert.match(first?.url??'',l==='ru'?/^model-2\.html(?:#consequence-2-2-2|#:~:text=2\.2\.2)/:/^model_en-2\.html(?:#consequence-2-2-2|#:~:text=2\.2\.2)/);
+    assert.match(first.note,/не объясняет|not erase/);
+  });
+}

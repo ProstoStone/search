@@ -807,9 +807,13 @@
       "чувствуют ли другие люди",
       "есть ли у других людей сознание",
       "как узнать есть ли сознание у других",
-      "у других есть такой же внутренний мир"
+      "у других есть такой же внутренний мир",
+      "почему я не переживаю чужую боль",
+      "почему я не чувствую чужую боль как свою",
+      "могу ли я чувствовать чужую боль как свою",
+      "почему своя боль отличается от чужой"
     ],
-    "note": "Модель рассматривает «моё» и «чужое» сознание как различения внутри явления. Это не отрицание других людей и не отдельное доказательство наличия или отсутствия их сознания."
+    "note": "Модель рассматривает «моё» и «чужое» сознание как различения внутри явления. Это не отрицание других людей и не отдельное доказательство наличия или отсутствия их сознания. Единство явления не делает различие между своей и чужой болью несущественным и само по себе не объясняет, почему боль другого дана иначе."
   },
   "How are other minds considered?": {
     "aliases": [
@@ -821,9 +825,13 @@
       "do other people have minds",
       "are other people conscious",
       "how can I know other people are conscious",
-      "do others have an inner life"
+      "do others have an inner life",
+      "why can i not feel someone else’s pain",
+      "why can’t i feel someone else’s pain",
+      "why don’t i feel another person’s pain as my own",
+      "why is my pain different from someone else’s pain"
     ],
-    "note": "The model treats one’s own and another’s consciousness as distinctions within the phenomenon. This is neither a denial of other people nor an independent proof for or against their consciousness."
+    "note": "The model treats one’s own and another’s consciousness as distinctions within the phenomenon. This is neither a denial of other people nor an independent proof for or against their consciousness. The oneness of the phenomenon does not erase the distinction between one’s own pain and another’s, or by itself explain why they are experienced differently."
   },
   "Как модель ставит трудную проблему сознания?": {
     "aliases": [
