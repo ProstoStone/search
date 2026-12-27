@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,93);
+    assert.equal(data.faq.length,94);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -285,6 +285,17 @@ for (const [q,url] of [
   ['what is conscience in the model of the phenomenon','model_en-3.html#consequence-5-5'],
   ['what does it mean to act against your conscience','model_en-3.html#consequence-5-5'],
 ]) test('conscience: '+q,()=>{
+  const first=search(actual[queryLanguage(q)].index,q).faq[0];
+  assert.equal(first?.url,url);
+  assert.ok(first.note);
+});
+
+for (const [q,url] of [
+  ['что такое понимание в модели явления','model-3.html#consequence-6-12'],
+  ['что значит понять объяснение','model-3.html#consequence-6-12'],
+  ['what does it mean to understand something in the model of the phenomenon','model_en-3.html#consequence-6-12'],
+  ['what is understanding in the model of the phenomenon','model_en-3.html#consequence-6-12'],
+]) test('understanding: '+q,()=>{
   const first=search(actual[queryLanguage(q)].index,q).faq[0];
   assert.equal(first?.url,url);
   assert.ok(first.note);
