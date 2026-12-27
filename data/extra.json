@@ -251,6 +251,24 @@
         "в модели можно выйти из заблуждения"
       ],
       "Нет. Модель не вводит отдельную сущность, которая заблуждается. Она различает в опыте и заблуждение, и выход из него: их можно различить по отношению к другим концепциям."
+    ],
+    [
+      "По какой мере мы судим о прогрессе?",
+      "model-3.html#consequence-7-2",
+      [
+        "прогресс",
+        "что такое прогресс",
+        "есть ли объективная мера прогресса",
+        "есть ли объективный прогресс",
+        "а прогресс вообще существует",
+        "прогресс относительно чего",
+        "как понять что стало лучше",
+        "как измерить прогресс",
+        "что считается прогрессом",
+        "технологии всегда означают прогресс",
+        "отличие прогресса от регресса"
+      ],
+      "В модели прогресс означает движение в сторону того, что различено как лучшее. Единого внешнего стандарта нет: сначала важно назвать меру. Например, сокращение времени в дороге — прогресс по скорости, но не обязательно по безопасности."
     ]
   ],
   "en": [
@@ -490,6 +508,24 @@
         "does the model allow for error"
       ],
       "No. The model does not introduce a separate entity that is mistaken. It distinguishes both being mistaken and coming out of error within experience, in relation to other concepts."
+    ],
+    [
+      "By what measure do we judge progress?",
+      "model_en-3.html#consequence-7-2",
+      [
+        "progress",
+        "what is progress",
+        "is there an objective measure of progress",
+        "is progress objective",
+        "is progress real",
+        "progress relative to what",
+        "how do we know things are getting better",
+        "how do we measure progress",
+        "what counts as progress",
+        "does technology always mean progress",
+        "progress versus regress"
+      ],
+      "In the model, progress means movement toward what is distinguished as better. There is no single external standard: it matters what you measure. A shorter journey, for example, is progress in speed but not necessarily in safety."
     ]
   ]
 }

@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,79);
+    assert.equal(data.faq.length,80);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -115,6 +115,21 @@ for(const [q,source] of [
   ['can you be wrong without a separate subject','model_en-3.html#consequence-6-3'],
 ]){
   test('model truth and error: '+q,()=>{
+    const first=search(actual[queryLanguage(q)].index,q).faq[0];
+    assert.equal(first?.url,source);
+    assert.ok(first.note);
+  });
+}
+
+for(const [q,source] of [
+  ['есть ли объективная мера прогресса','model-3.html#consequence-7-2'],
+  ['как понять что стало лучше','model-3.html#consequence-7-2'],
+  ['технологии всегда означают прогресс','model-3.html#consequence-7-2'],
+  ['is there an objective measure of progress','model_en-3.html#consequence-7-2'],
+  ['what counts as progress','model_en-3.html#consequence-7-2'],
+  ['does technology always mean progress','model_en-3.html#consequence-7-2'],
+]){
+  test('model progress: '+q,()=>{
     const first=search(actual[queryLanguage(q)].index,q).faq[0];
     assert.equal(first?.url,source);
     assert.ok(first.note);
