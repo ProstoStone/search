@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,90);
+    assert.equal(data.faq.length,91);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -260,5 +260,13 @@ for (const q of ['Могут ли числа существовать незав
     const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
     assert.equal(first?.url,(l==='ru'?'model-3':'model_en-3')+'.html#consequence-6-9');
     assert.match(first.note,/тождест|identity/);
+  });
+}
+
+for (const q of ["почему несовпадение цели и результата считается ошибкой","что делает ошибку ошибкой","бывает ли ошибка без нормы","what makes a mistake a mistake","why is missing a goal an error","can there be an error without a standard"]) {
+  test('error as a mismatch against a standard: '+q,()=>{
+    const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
+    assert.equal(first?.url,(l==='ru'?'model-3':'model_en-3')+'.html#consequence-6-4');
+    assert.match(first.note,/отклонение|deviation/);
   });
 }

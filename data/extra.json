@@ -396,6 +396,17 @@
         "что значит число в модели явления"
       ],
       "В § 6.9 число описано как различение, через которое можно соотносить концепции по количеству. Счёт опирается на тождество и различие: например, две чашки считаются как две единицы одного вида. Раздел описывает роль числа в опыте, а не доказывает, что числа не могут существовать независимо."
+    ],
+    [
+      "Что считается ошибкой в «Модели явления»?",
+      "model-3.html#consequence-6-4",
+      [
+        "почему несовпадение цели и результата считается ошибкой",
+        "что делает ошибку ошибкой",
+        "бывает ли ошибка без нормы",
+        "что считается ошибкой в модели явления"
+      ],
+      "В § 6.4 ошибка не считается свойством явления самого по себе. Она различается, когда одна концепция не согласуется с другой: например, результат не совпадает с целью. Норма позволяет заметить отклонение; без такого соотнесения модель не называет его ошибкой."
     ]
   ],
   "en": [
@@ -780,6 +791,17 @@
         "what does number mean in the model of the phenomenon"
       ],
       "Section 6.9 describes number as a distinction that allows concepts to be related by quantity. Counting relies on identity and difference: for example, two cups count as two units of the same kind. The section describes the role of number in experience; it does not prove that numbers cannot exist independently."
+    ],
+    [
+      "What counts as an error in the Model of the Phenomenon?",
+      "model_en-3.html#consequence-6-4",
+      [
+        "what makes a mistake a mistake",
+        "why is missing a goal an error",
+        "can there be an error without a standard",
+        "what counts as an error in the model of the phenomenon"
+      ],
+      "Section 6.4 does not treat error as a property of the phenomenon itself. An error is distinguished when one concept is inconsistent with another, for example when an outcome does not match a goal. A standard makes a deviation identifiable; without that comparison, the model does not call it an error."
     ]
   ]
 }
