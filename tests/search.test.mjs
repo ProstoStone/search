@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,80);
+    assert.equal(data.faq.length,81);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -143,6 +143,19 @@ for(const [q,source] of [
   ['do i have to accept monophenomenalism to criticize it','working_map_en-3.html#iii-10'],
 ]){
   test('disagreement and criticism: '+q,()=>{
+    const first=search(actual[queryLanguage(q)].index,q).faq[0];
+    assert.equal(first?.url,source);
+    assert.ok(first.note);
+  });
+}
+
+for(const [q,source] of [
+  ['цвет это свойство явления','model-2.html#consequence-1-1-9'],
+  ['у явления нет свойств значит цвета не существует','model-2.html#consequence-1-1-9'],
+  ['is color a property of the phenomenon','model_en-2.html#consequence-1-1-9'],
+  ['if the phenomenon has no properties does that mean colours do not exist','model_en-2.html#consequence-1-1-9'],
+]){
+  test('color and experienced properties: '+q,()=>{
     const first=search(actual[queryLanguage(q)].index,q).faq[0];
     assert.equal(first?.url,source);
     assert.ok(first.note);

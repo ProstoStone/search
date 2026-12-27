@@ -269,6 +269,19 @@
         "отличие прогресса от регресса"
       ],
       "В модели прогресс означает движение в сторону того, что различено как лучшее. Единого внешнего стандарта нет: сначала важно назвать меру. Например, сокращение времени в дороге — прогресс по скорости, но не обязательно по безопасности."
+    ],
+    [
+      "Если у явления нет свойств, значит, цвета не существуют?",
+      "model-2.html#consequence-1-1-9",
+      [
+        "цвет это свойство явления",
+        "что значит у явления нет свойств",
+        "у явления нет свойств значит цвета не существует",
+        "почему модель не приписывает явлению свойства",
+        "значит зеленого цвета нет",
+        "существуют ли цвета если у явления нет свойств"
+      ],
+      "Нет. Модель не отрицает, что зелёное переживается. Она не выделяет цвет как отдельное свойство явления вне различений. «Зелёное» здесь называет само переживание, различённое таким образом."
     ]
   ],
   "en": [
@@ -526,6 +539,19 @@
         "progress versus regress"
       ],
       "In the model, progress means movement toward what is distinguished as better. There is no single external standard: it matters what you measure. A shorter journey, for example, is progress in speed but not necessarily in safety."
+    ],
+    [
+      "If the phenomenon has no properties, does that mean colors do not exist?",
+      "model_en-2.html#consequence-1-1-9",
+      [
+        "is color a property of the phenomenon",
+        "what does it mean that the phenomenon has no properties",
+        "if the phenomenon has no properties does that mean colours do not exist",
+        "why does the model not attribute properties to the phenomenon",
+        "does that mean green does not exist",
+        "do colors exist if the phenomenon has no properties"
+      ],
+      "No. The model does not deny that green is experienced. It does not treat color as a separate property of the phenomenon outside distinctions. Here, “green” names experiencing as distinguished in this way."
     ]
   ]
 }
