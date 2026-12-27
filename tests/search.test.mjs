@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,89);
+    assert.equal(data.faq.length,90);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -252,5 +252,13 @@ for (const q of ['Если наблюдение всегда в опыте, ка
     const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
     assert.equal(first?.url,(l==='ru'?'model-3':'model_en-3')+'.html#consequence-6-10');
     assert.match(first.note,/согласованность|consistency/);
+  });
+}
+
+for (const q of ['Могут ли числа существовать независимо?', 'Как модель объясняет счёт?', 'Can numbers exist independently?', 'How does the model explain counting?']) {
+  test('number as a distinction: '+q,()=>{
+    const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
+    assert.equal(first?.url,(l==='ru'?'model-3':'model_en-3')+'.html#consequence-6-9');
+    assert.match(first.note,/тождест|identity/);
   });
 }

@@ -384,6 +384,18 @@
         "отрицает ли модель явления объективность науки"
       ],
       "В § 6.10 «Модели явления» научная объективность понимается как согласованность концепций, с которыми работает наука. Повторяемость и сопоставление результатов остаются возможными внутри опыта: для проверки не нужно смотреть на опыт извне. Это не отменяет научную работу и не делает любую теорию одинаково обоснованной."
+    ],
+    [
+      "Что такое число в «Модели явления»?",
+      "model-3.html#consequence-6-9",
+      [
+        "могут ли числа существовать независимо",
+        "что такое число с точки зрения модели явления",
+        "почему число есть различение",
+        "как модель объясняет счёт",
+        "что значит число в модели явления"
+      ],
+      "В § 6.9 число описано как различение, через которое можно соотносить концепции по количеству. Счёт опирается на тождество и различие: например, две чашки считаются как две единицы одного вида. Раздел описывает роль числа в опыте, а не доказывает, что числа не могут существовать независимо."
     ]
   ],
   "en": [
@@ -756,6 +768,18 @@
         "does the model of the phenomenon deny scientific objectivity"
       ],
       "In § 6.10 of the Model of the Phenomenon, scientific objectivity is understood as consistency among the concepts science works with. Repeatability and comparison of results are still possible within experience: testing does not require a standpoint outside it. This does not abolish scientific work or make every theory equally well supported."
+    ],
+    [
+      "What is a number in the Model of the Phenomenon?",
+      "model_en-3.html#consequence-6-9",
+      [
+        "can numbers exist independently",
+        "what is a number according to the model of the phenomenon",
+        "why is number a distinction",
+        "how does the model explain counting",
+        "what does number mean in the model of the phenomenon"
+      ],
+      "Section 6.9 describes number as a distinction that allows concepts to be related by quantity. Counting relies on identity and difference: for example, two cups count as two units of the same kind. The section describes the role of number in experience; it does not prove that numbers cannot exist independently."
     ]
   ]
 }
