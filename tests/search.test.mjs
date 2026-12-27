@@ -222,3 +222,11 @@ for(const q of ['Явление меняется или нет?','Если яв�
     assert.match(first.note,/изменения в опыте|change within experience/);
   });
 }
+
+for(const q of ['Что такое граница между мной и миром?','Где заканчиваюсь я и начинается мир?','What is the boundary between me and the world?','Where do I end and the world begin?']){
+  test('the boundary of the self leads to the model’s account of the I: '+q,()=>{
+    const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
+    assert.equal(first?.url,(l==='ru'?'model-2':'model_en-2')+'.html#consequence-2-2-1');
+    assert.match(first.note,/внутреннего и внешнего|inner and outer/);
+  });
+}
