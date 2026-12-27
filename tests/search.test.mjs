@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,85);
+    assert.equal(data.faq.length,86);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -212,5 +212,13 @@ for(const q of ['Почему я не переживаю чужую боль?','
     const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
     assert.match(first?.url??'',l==='ru'?/^model-2\.html(?:#consequence-2-2-2|#:~:text=2\.2\.2)/:/^model_en-2\.html(?:#consequence-2-2-2|#:~:text=2\.2\.2)/);
     assert.match(first.note,/не объясняет|not erase/);
+  });
+}
+
+for(const q of ['Явление меняется или нет?','Если явление неизменно, откуда изменения?','Does the phenomenon change?','If the phenomenon is unchanging, how can anything change?']){
+  test('change within experience and the phenomenon itself: '+q,()=>{
+    const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
+    assert.match(first?.url??'',l==='ru'?/^working_map-2\.html#:~:text=3\.14\./:/^working_map_en-2\.html#ii-3-14$/);
+    assert.match(first.note,/изменения в опыте|change within experience/);
   });
 }
