@@ -1,5 +1,6 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {bookNames} from '../engine.mjs';
+import {projectIntro} from '../project-intro.mjs';
 import {supplementURL} from '../supplement.mjs';
 
 const origin='https://prostostone.github.io';
@@ -30,6 +31,7 @@ const groups={
 const sources={model:'model',monophenomenalism:'monophenomenalism',working_map:'working_map'};
 const siteStyle='body{margin:0 auto;padding:2rem 1.15rem 4rem;max-width:48rem;color:#171717;background:white;font:16px/1.6 system-ui,sans-serif}h1,h2,h3{line-height:1.28}h2{margin-top:2.5rem}article{padding:.35rem 0 .85rem;border-top:1px solid #e3e3e3}a{color:inherit;text-underline-offset:.2em}p{margin:.65em 0}nav{display:flex;flex-wrap:wrap;gap:1em}';
 for(const lang of ['ru','en']){
+  const intro=projectIntro[lang];
   const t=groups[lang], other=lang==='ru'?'en':'ru', page=langPages[lang];
   const faq=read('data/'+lang+'.json').faq;
   const docs=read('data/supplement-'+lang+'.json').docs;
@@ -57,6 +59,7 @@ for(const lang of ['ru','en']){
     '<link rel="alternate" type="text/plain" href="'+search+'llms.txt"><style>'+siteStyle+'</style></head><body><main>'+
     '<nav>'+link(search,t.browse)+'<a href="'+search+langPages[other]+'" hreflang="'+other+'" lang="'+other+'">'+esc(t.other)+'</a></nav>'+
     '<h1>'+label+'</h1><p>'+esc(t.about)+'</p><p>'+esc(t.compare)+'</p>'+
+    '<section id="about-project"><h2>'+esc(intro.title)+'</h2><p>'+esc(intro.description)+'</p><p>'+link(intro.url,intro.link)+'</p></section>'+
     '<section><h2>'+esc(t.original)+'</h2>'+full+'<p>'+link(primary+'texts.html',t.guide)+'</p></section>'+
     '<section><h2>'+esc(t.faq)+'</h2>\n'+answers+'</section>'+
     reading('article',t.article,t.articleNote,docs)+reading('second-reading',t.second,t.researchNote,docs)+

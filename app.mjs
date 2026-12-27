@@ -1,4 +1,4 @@
-import {mountSearch} from './mount.mjs?v=published-sources';
+import {mountSearch} from './mount.mjs?v=project-intro';
 import {readerQuery,readerStarters} from './reader-query.mjs?v=materials';
 
 const pending=new Map();

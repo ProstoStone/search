@@ -1,5 +1,6 @@
 import { bookNames, prepare, queryLanguage, search, otherKeyboardLayout, hasLayoutEvidence } from './engine.mjs?v=everyday';
 import { bundledCatalog, getCatalog, findProjectRoutes } from './projects.mjs?v=published-sources';
+import {matchProjectIntro} from './project-intro.mjs';
 import { questionStarters as defaultQuestionStarters } from './question-starters.mjs?v=everyday';
 
 const ui = {
@@ -95,7 +96,7 @@ function list(title,entries,lang,source){
   section.append(h,ul);
   return section;
 }
-function renderProjects(routes,lang) {
+function renderProjects(routes,lang,heading=ui[lang].projects) {
   const section=node('section',null,'result-section');
   const ul=node('ul',null,'result-list');
   ul.setAttribute('role','list');
@@ -107,7 +108,7 @@ function renderProjects(routes,lang) {
     if(entry.description)row.append(node('p',entry.description,'excerpt'));
     ul.append(row);
   }
-  section.append(node('h2',ui[lang].projects),ul);
+  section.append(node('h2',heading),ul);
   return section;
 }
 function renderSupplement(entries,lang,group){
@@ -237,6 +238,12 @@ function refresh(immediate=false,showShort=false,writeURL=true){
   if(!raw){
     status.textContent='';
     results.replaceChildren();
+    return;
+  }
+  const intro=matchProjectIntro(raw,lang);
+  if(intro){
+    results.replaceChildren(renderProjects([{...intro,lang}],lang,lang==='ru'?'О проекте':'About the project'));
+    status.textContent=p.count(1);
     return;
   }
   const starters=(options.questionStarters??defaultQuestionStarters)(raw,lang);
