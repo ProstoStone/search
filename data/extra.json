@@ -321,6 +321,19 @@
         "прошлое это концепция"
       ],
       "Модель не предлагает отказаться от истории. Она различает прошлые события и то, как мы узнаём о них сейчас. История структурирует нынешний опыт через понятия времени и изменений; изучение истории уточняет такое описание."
+    ],
+    [
+      "Если причина — концепция, значит, причин нет?",
+      "model-2.html#consequence-1-2-1",
+      [
+        "если причина концепция значит причин нет",
+        "разве причина не создает следствие",
+        "существует ли причинность по модели",
+        "модель явления отрицает причинность",
+        "что значит причина не создает следствие",
+        "причинная связь только концепция"
+      ],
+      "В «Модели явления» причина и следствие различаются в опыте. Фраза «причина не создаёт следствие» означает, что модель не вводит причину как отдельный механизм, который производит следствие. Она не убирает причинные объяснения из описания опыта."
     ]
   ],
   "en": [
@@ -630,6 +643,19 @@
         "what is history in model of the phenomenon"
       ],
       "The model does not ask us to give up on history. It distinguishes events in the past from how we learn of them now. History structures present experience through the concepts of time and change; studying history refines that account."
+    ],
+    [
+      "If causation is a concept, does that mean there are no causes?",
+      "model_en-2.html#consequence-1-2-1",
+      [
+        "if causation is a concept are causes unreal",
+        "does a cause create its effect in the model",
+        "does the model deny cause and effect",
+        "what does it mean that a cause does not create its effect",
+        "is cause and effect just a concept",
+        "according to the model are there causes"
+      ],
+      "In Model of the Phenomenon, cause and effect are distinguished in experience. When the text says a cause does not create its effect, it does not posit a separate mechanism that produces the effect. It does not remove causal explanations from descriptions of experience."
     ]
   ]
 }
