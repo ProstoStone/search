@@ -178,7 +178,7 @@ for(const [q,source,phrase] of [
 for(const q of ['может ли быть несколько явлений','можно ли доказать что явление одно','can several phenomena exist','can you prove the phenomenon is one']){
   test('unity does not rule out alternatives: '+q,()=>{
     const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
-    assert.match(first?.url??'', l==='ru' ? /^monophenomenalism-3\.html#:~:text=6\.6/ : /^monophenomenalism_en-3\.html#:~:text=6\.6/);
+    assert.equal(first?.url, (l==='ru'?'monophenomenalism-3':'monophenomenalism_en-3')+'.html#section-6-6');
     assert.match(first.note,/альтернативы|alternatives/);
   });
 }
