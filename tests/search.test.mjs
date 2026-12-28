@@ -388,3 +388,14 @@ for (const [q,url] of [
   assert.equal(first?.url,url);
   assert.ok(first.note);
 });
+
+for (const q of [
+  'как язык структурирует опыт',
+  'слова создают мир или описывают его',
+  'how does language structure experience',
+  'does language create the world or describe it',
+]) test('language and experience: '+q,()=>{
+  const lang=queryLanguage(q);
+  const first=search(actual[lang].index,q).faq[0];
+  assert.ok(first?.url.startsWith((lang==='en'?'model_en':'model')+'-3.html#:~:text=6.8'));
+});
