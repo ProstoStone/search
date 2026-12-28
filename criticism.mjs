@@ -2,9 +2,9 @@ import {normalizePlain} from './normalize.mjs';
 import {contentKeys} from './supplement.mjs';
 
 export function prepareCriticism(rows){
-  const prepared=rows.map(([id,title,keywords,related,summary=[]])=>({
-    id,title, titleText:normalizePlain(title), relatedText:related.map(normalizePlain),
-    titleKeys:new Set(contentKeys(title)), topicKeys:new Set(contentKeys(keywords)),
+  const prepared=rows.map(([id,title,keywords,related,summary=[],map])=>({
+    id,title,map, titleText:normalizePlain(title), mapText:map?normalizePlain(map[0]):"", relatedText:related.map(normalizePlain),
+    titleKeys:new Set(contentKeys(map ? title+" "+map[0] : title)), topicKeys:new Set(contentKeys(keywords)),
     relatedKeys:new Set(related.flatMap(contentKeys)), summaryKeys:new Set(summary.flatMap(contentKeys))
   }));
   const counts=new Map();
@@ -69,16 +69,20 @@ export function lookupCriticism({prepared,counts,vocabulary},raw,lang){
     }
     const exactCode=code&&Number(row.id)===Number(code[1]);
     const exactTitle=q===row.titleText;
+    const exactMap=q===row.mapText;
     const exactRelated=row.relatedText.includes(q);
-    const opening=q.length>=2&&row.titleText.startsWith(q)&&!exactTitle;
+    const opening=q.length>=2&&(row.titleText.startsWith(q)||row.mapText.startsWith(q))&&!exactTitle;
     const codeOpening=/^cr \d{1,2}$/u.test(q)&&row.id.startsWith(q.slice(3));
-    if(!(exactCode||exactTitle||exactRelated||opening||codeOpening)){
+    if(!(exactCode||exactTitle||exactMap||exactRelated||opening||codeOpening)){
       if(code||!keys.length||!distinctive||!core||
         matched<Math.min(keys.length,Math.max(2,Math.ceil(keys.length*.66))))continue;
     }
-    results.push({kind:'criticism',title:row.title,
-      url:'https://prostostone.github.io/objections/'+(lang==='en'?'en/':'')+'#cr-'+row.id,
-      note:'CR-'+row.id,score:score+(exactCode?3000:exactTitle?2000:exactRelated?1000:opening?100:codeOpening?45:0)});
+    const edition=lang==='en'?'en/':'', site='https://prostostone.github.io/';
+    results.push({kind:'criticism',title:row.map?.[0]||row.title,
+      url:site+'objections/'+edition+(row.map?'#list/cr-':'#cr-')+row.id,
+      mapUrl:row.map?site+'mapobjections/'+edition+'#read-CR-'+row.id:null,
+      answer:row.map?.[1],note:'CR-'+row.id,
+      score:score+(exactCode?4000:exactMap?3000:exactTitle?2000:exactRelated?1000:opening?100:codeOpening?45:0)});
   }
   return results.sort((a,b)=>b.score-a.score).slice(0,3);
 }

@@ -12,11 +12,17 @@ for (const [lang,query] of [
   test('criticism IDs, exact titles and natural questions in '+lang,()=>{
     assert.ok(rows.length>=204);
     assert.ok(rows.filter(row=>row[3].length).length>=190);
-    for(const [id,title] of rows){
-      const path='/objections/'+(lang==='en'?'en/':'')+'#cr-'+id;
+    for(const [id,title,,,,map] of rows){
+      const path='/objections/'+(lang==='en'?'en/':'')+'#list/cr-'+id;
       const code=lookupCriticism(index,'CR-'+id,lang);
       assert.equal(new URL(code[0].url).pathname+new URL(code[0].url).hash,path);
       assert.ok(lookupCriticism(index,title,lang).some(hit=>hit.note==='CR-'+id),id);
+      const [question, answer]=map;
+      const hits=lookupCriticism(index,question,lang);
+      assert.equal(hits[0].note,'CR-'+id,question);
+      assert.equal(hits[0].answer,answer);
+      assert.equal(hits[0].mapUrl,'https://prostostone.github.io/mapobjections/'+(lang==='en'?'en/':'')+'#read-CR-'+id);
+      assert.equal(hits.filter(hit=>hit.note==='CR-'+id).length,1);
     }
     assert.equal(lookupCriticism(index,query,lang)[0].note,'CR-003');
     assert.deepEqual(lookupCriticism(index,'unrelated supermarket discount coupons',lang),[]);
@@ -33,5 +39,15 @@ for(const [lang,prefix,partial,typo,full] of [
     assert.ok(find(prefix).length>1);
     assert.ok(find(partial).length<find(prefix).length);
     for(const q of [partial,typo,full])assert.equal(find(q)[0]?.note,'CR-003',q);
+  });
+}
+
+for(const [lang,prefix,typo] of [
+  ['en','can there be evid','Can there be evdience for something no one observed directly?'],
+  ['ru','возможно ли узнать о том','Возможно ли узнать о том, чего никто не наблдюдал напрямую?'],
+]){
+  test('plain-language map questions match partial and mistyped queries: '+lang,()=>{
+    const index=prepareCriticism(JSON.parse(readFileSync(new URL('../data/criticism-'+lang+'.json',import.meta.url))));
+    for(const query of [prefix,typo])assert.equal(lookupCriticism(index,query,lang)[0]?.note,'CR-003',query);
   });
 }

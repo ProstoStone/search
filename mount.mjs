@@ -119,7 +119,20 @@ function renderSupplement(entries,lang,group){
   const ul=node('ul',null,'result-list');
   ul.setAttribute('role','list');
   for(const entry of entries){
-    const row=node('li'), a=node('a',entry.title);
+    const row=node('li');
+    if(group==='criticism'&&entry.mapUrl){
+      const full=node('a',ru?'Полный разбор':'Full analysis');
+      const map=node('a',ru?'На карте':'On the map');
+      full.href=entry.url;
+      map.href=entry.mapUrl;
+      full.hreflang=map.hreflang=lang;
+      const links=node('p',null,'source');
+      links.append(map,document.createTextNode(' · '),full);
+      row.append(node('strong',entry.title),node('p',entry.answer,'excerpt'),links);
+      ul.append(row);
+      continue;
+    }
+    const a=node('a',entry.title);
     a.href=entry.url;
     a.hreflang=lang;
     row.append(a);

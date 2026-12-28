@@ -1,4 +1,4 @@
-"""Generate searchable question metadata from the two public catalogue pages."""
+"""Index the public catalogue and link its bilingual map cards by CR ID."""
 from html.parser import HTMLParser
 import json
 import re
@@ -66,6 +66,31 @@ def rows(path, lang, html):
         raise ValueError(f'Missing criticism titles: {path}')
     return records
 
+def attach_map(records, lang, source):
+    edition = 'en/' if lang == 'en' else ''
+    _, marker, payload = source.partition('mapCatalogue.items =')
+    if not marker:
+        raise ValueError(f'Missing map cards: {lang}')
+    cards, _ = json.JSONDecoder().raw_decode(payload.lstrip())
+    expected = {row[0] for row in records}
+    map_fields = {}
+    for card in cards:
+        number = card['id']
+        if type(number) is not int or number < 1:
+            raise ValueError(f'Invalid map ID: {lang}')
+        key = f'{number:03d}'
+        url = f'{ORIGIN}/objections/{edition}#list/cr-{key}'
+        if key in map_fields or card['article'] != url:
+            raise ValueError(f'Invalid map-to-catalogue link: {lang} CR-{key}')
+        question, answer = (clean(card[k]) for k in ('q', 'conclusion'))
+        if not question or len(question) > 160 or not answer or len(answer) > 350:
+            raise ValueError(f'Invalid short question or answer: {lang} CR-{key}')
+        map_fields[key] = [question, answer]
+    if set(map_fields) != expected:
+        raise ValueError(f'Map and catalogue IDs differ: {lang}; keep the previous index.')
+    return [row + [map_fields[row[0]]] for row in records]
+
+
 def main():
     editions = {lang: rows(path, lang, body(path)) for lang, path in
                 [('en', '/objections/en/'), ('ru', '/objections/')]}
@@ -78,6 +103,8 @@ def main():
             previous = {row[0] for row in json.loads(dest.read_text(encoding='utf-8'))}
             if previous - ids[lang]:
                 raise ValueError(f'Missing previously published entries in {lang}; review before rebuilding.')
+    editions = {lang: attach_map(editions[lang], lang, body(path)) for lang, path in
+                [('en', '/mapobjections/en/catalog.js'), ('ru', '/mapobjections/catalog.js')]}
     for lang, records in editions.items():
         (ROOT / f'data/criticism-{lang}.json').write_text(
             json.dumps(records, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')

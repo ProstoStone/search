@@ -26,7 +26,7 @@ def same_origin_path(value, pattern):
 
 
 def load(path):
-    if not (ROUTE.fullmatch(path) or MAP.fullmatch(path) or path == "/projects/catalog.json"):
+    if not (ROUTE.fullmatch(path) or MAP.fullmatch(path) or path in {"/projects/catalog.json", "/mapobjections/catalog.js", "/mapobjections/en/catalog.js"}):
         raise ValueError(f"Outside the approved publication paths: {path}")
     return subprocess.check_output([
         "curl", "--silent", "--show-error", "--fail", "--connect-timeout", "6",
