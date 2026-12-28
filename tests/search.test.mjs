@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,95);
+    assert.equal(data.faq.length,96);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -307,6 +307,17 @@ for (const [q,url] of [
   ['what is a theory in the model of the phenomenon','model_en-3.html#consequence-6-11'],
   ['what is a theory made of','model_en-3.html#consequence-6-11'],
 ]) test('theory as a concept: '+q,()=>{
+  const first=search(actual[queryLanguage(q)].index,q).faq[0];
+  assert.equal(first?.url,url);
+  assert.ok(first.note);
+});
+
+for (const [q,url] of [
+  ['откуда берется творчество','model-3.html#consequence-7-10'],
+  ['чем творчество отличается от создания','model-3.html#consequence-7-10'],
+  ['what is creativity in the model of the phenomenon','model_en-3.html#consequence-7-10'],
+  ['how is creativity different from creation','model_en-3.html#consequence-7-10'],
+]) test('creativity: '+q,()=>{
   const first=search(actual[queryLanguage(q)].index,q).faq[0];
   assert.equal(first?.url,url);
   assert.ok(first.note);
