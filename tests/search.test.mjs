@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,97);
+    assert.equal(data.faq.length,98);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -329,6 +329,17 @@ for (const [q,url] of [
   ['what changes when we learn','model_en-3.html#consequence-7-8'],
   ['what is learning in the model of the phenomenon','model_en-3.html#consequence-7-8'],
 ]) test('learning: '+q,()=>{
+  const first=search(actual[queryLanguage(q)].index,q).faq[0];
+  assert.equal(first?.url,url);
+  assert.ok(first.note);
+});
+
+for (const [q,url] of [
+  ['бывает ли во всём этом что-то новое','model-3.html#consequence-7-3'],
+  ['что делает вещь новой','model-3.html#consequence-7-3'],
+  ['does anything genuinely new ever happen','model_en-3.html#consequence-7-3'],
+  ['what makes something new','model_en-3.html#consequence-7-3'],
+]) test('novelty: '+q,()=>{
   const first=search(actual[queryLanguage(q)].index,q).faq[0];
   assert.equal(first?.url,url);
   assert.ok(first.note);
