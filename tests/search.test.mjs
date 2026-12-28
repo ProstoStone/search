@@ -191,7 +191,7 @@ for(const q of ['может ли быть случайность','случай�
   });
 }
 
-for(const q of ['модель отрицает прошлое','как говорить о мире до появления людей','does the model deny the past','how does the model talk about the world before humans']){
+for(const q of ['модель отрицает прошлое','как говорить о мире до появления людей','does the model deny the past','how does the model talk about the world before humans','откуда мы знаем что мир существовал до нас','существовал ли мир до появления человека','how do we know the world existed before us','did the world exist before humans']){
   test('the world’s past in the model: '+q,()=>{
     const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
     assert.equal(first?.url,(l==='ru'?'model-3':'model_en-3')+'.html#consequence-7-9');
