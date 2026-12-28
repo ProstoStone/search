@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,101);
+    assert.equal(data.faq.length,102);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -373,6 +373,17 @@ for (const [q,url] of [
   ['what does it mean that power belongs to no one','model_en-3.html#consequence-7-6'],
   ['what is power in the model of the phenomenon','model_en-3.html#consequence-7-6'],
 ]) test('power: '+q,()=>{
+  const first=search(actual[queryLanguage(q)].index,q).faq[0];
+  assert.equal(first?.url,url);
+  assert.ok(first.note);
+});
+
+for (const [q,url] of [
+  ['можно ли верить тому что я вижу','model-3.html#consequence-6-7'],
+  ['что такое знание в модели явления','model-3.html#consequence-6-7'],
+  ['does seeing something prove it is true','model_en-3.html#consequence-6-7'],
+  ['what is knowledge in the model of the phenomenon','model_en-3.html#consequence-6-7'],
+]) test('knowledge and verification: '+q,()=>{
   const first=search(actual[queryLanguage(q)].index,q).faq[0];
   assert.equal(first?.url,url);
   assert.ok(first.note);
