@@ -251,6 +251,10 @@ function refresh(immediate=false,showShort=false,writeURL=true){
   const starters=(options.questionStarters??defaultQuestionStarters)(raw,lang);
   if(starters?.length){
     showQuestionStarters(starters,lang);
+    extended?.criticism(raw,raw,lang).then(entries=>{
+      if(id===processId&&entries.length)
+        results.append(renderSupplement(entries.slice(0,2),lang,'criticism'));
+    }).catch(()=>{});
     return;
   }
   if ([...raw].length===1 && !/^[яi]$/i.test(raw)){

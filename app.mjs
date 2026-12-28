@@ -1,11 +1,11 @@
-import {mountSearch} from './mount.mjs?v=criticism';
+import {mountSearch} from './mount.mjs?v=criticism-live';
 import {readerQuery,readerStarters} from './reader-query.mjs?v=gradient-contrast';
 
 const pending=new Map(), criticismPending=new Map();
 async function criticism(raw,normalized,lang){
   if(!criticismPending.has(lang)){
     criticismPending.set(lang,Promise.all([
-      import('./criticism.mjs'),
+      import('./criticism.mjs?v=live'),
       fetch(new URL('data/criticism-'+lang+'.json',import.meta.url),{signal:AbortSignal.timeout(4500)})
         .then(response=>{if(!response.ok)throw Error('Criticism index unavailable');return response.json();})
     ]).then(([module,rows])=>[module.lookupCriticism,module.prepareCriticism(rows)])
@@ -31,7 +31,7 @@ async function supplemental(raw,normalized,lang,slugs){
   const results=await Promise.allSettled([published(raw,normalized,lang,slugs),criticism(raw,normalized,lang)]);
   return results.flatMap(result=>result.status==='fulfilled'?result.value:[]);
 }
-const extended={readerQuery,supplemental};
+const extended={readerQuery,supplemental,criticism};
 
 // One entry for the embedded and standalone UI. Keep all search options here.
 export function mountConfiguredSearch(container, options={}){

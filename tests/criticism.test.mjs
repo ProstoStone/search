@@ -22,3 +22,16 @@ for (const [lang,query] of [
     assert.deepEqual(lookupCriticism(index,'unrelated supermarket discount coupons',lang),[]);
   });
 }
+
+for(const [lang,prefix,partial,typo,full] of [
+  ['ru','можно','можно ли обосн','Можно ли обосновать вншний мир?','Можно ли обосновать внешний мир?'],
+  ['en','can','can belief in an exter','Can we justify the extenral world from experience?','Can we justify the external world from experience?']
+]){
+  test('criticism suggestions narrow as the reader types in '+lang,()=>{
+    const index=prepareCriticism(JSON.parse(readFileSync(new URL('../data/criticism-'+lang+'.json',import.meta.url))));
+    const find=q=>lookupCriticism(index,q,lang);
+    assert.ok(find(prefix).length>1);
+    assert.ok(find(partial).length<find(prefix).length);
+    for(const q of [partial,typo,full])assert.equal(find(q)[0]?.note,'CR-003',q);
+  });
+}
