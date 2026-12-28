@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,99);
+    assert.equal(data.faq.length,100);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -351,6 +351,17 @@ for (const [q,url] of [
   ['what does it mean that culture has no bearer','model_en-3.html#consequence-7-4'],
   ['what is culture in the model of the phenomenon','model_en-3.html#consequence-7-4'],
 ]) test('culture: '+q,()=>{
+  const first=search(actual[queryLanguage(q)].index,q).faq[0];
+  assert.equal(first?.url,url);
+  assert.ok(first.note);
+});
+
+for (const [q,url] of [
+  ['общество это просто группа людей','model-3.html#consequence-7-5'],
+  ['что такое общество в модели явления','model-3.html#consequence-7-5'],
+  ['is society just a group of people','model_en-3.html#consequence-7-5'],
+  ['what is society in the model of the phenomenon','model_en-3.html#consequence-7-5'],
+]) test('society: '+q,()=>{
   const first=search(actual[queryLanguage(q)].index,q).faq[0];
   assert.equal(first?.url,url);
   assert.ok(first.note);
