@@ -415,3 +415,14 @@ for(const q of ['свобода это отсутствие зависимост
     assert.match(first.note,/относительно зависимости|in relation to dependence/);
   });
 }
+
+for(const q of [
+  'чем переживание отличается от опыта',
+  'переживание и опыт это одно и то же',
+  'experience vs experiencing',
+  'are experience and experiencing the same',
+]) test('experience and experiencing: '+q,()=>{
+  const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
+  assert.equal(first?.url,(l==='ru'?'working_map':'working_map_en')+'-3.html#iv-2');
+  assert.match(first.note,/пять отдельных частей|five separate parts/);
+});
