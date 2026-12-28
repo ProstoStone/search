@@ -335,7 +335,8 @@
         "существует ли причинность по модели",
         "модель явления отрицает причинность",
         "что значит причина не создает следствие",
-        "причинная связь только концепция"
+        "причинная связь только концепция",
+        "причина объясняет событие или производит его"
       ],
       "В «Модели явления» причина и следствие различаются в опыте. Фраза «причина не создаёт следствие» означает, что модель не вводит причину как отдельный механизм, который производит следствие. Она не убирает причинные объяснения из описания опыта."
     ],
@@ -844,7 +845,8 @@
         "does the model deny cause and effect",
         "what does it mean that a cause does not create its effect",
         "is cause and effect just a concept",
-        "according to the model are there causes"
+        "according to the model are there causes",
+        "does a cause explain an event or produce it"
       ],
       "In Model of the Phenomenon, cause and effect are distinguished in experience. When the text says a cause does not create its effect, it does not posit a separate mechanism that produces the effect. It does not remove causal explanations from descriptions of experience."
     ],

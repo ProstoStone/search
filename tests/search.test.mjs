@@ -199,7 +199,7 @@ for(const q of ['модель отрицает прошлое','как гово�
   });
 }
 
-for(const q of ['если причина концепция значит причин нет','что значит причина не создает следствие','if causation is a concept are causes unreal','does a cause create its effect in the model']){
+for(const q of ['если причина концепция значит причин нет','что значит причина не создает следствие','if causation is a concept are causes unreal','does a cause create its effect in the model','причина объясняет событие или производит его','does a cause explain an event or produce it']){
   test('cause and effect in the model: '+q,()=>{
     const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
     assert.equal(first?.url,(l==='ru'?'model-2':'model_en-2')+'.html#consequence-1-2-1');
