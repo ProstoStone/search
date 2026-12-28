@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,96);
+    assert.equal(data.faq.length,97);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -318,6 +318,17 @@ for (const [q,url] of [
   ['what is creativity in the model of the phenomenon','model_en-3.html#consequence-7-10'],
   ['how is creativity different from creation','model_en-3.html#consequence-7-10'],
 ]) test('creativity: '+q,()=>{
+  const first=search(actual[queryLanguage(q)].index,q).faq[0];
+  assert.equal(first?.url,url);
+  assert.ok(first.note);
+});
+
+for (const [q,url] of [
+  ['что меняется когда мы учимся','model-3.html#consequence-7-8'],
+  ['что такое обучение в модели явления','model-3.html#consequence-7-8'],
+  ['what changes when we learn','model_en-3.html#consequence-7-8'],
+  ['what is learning in the model of the phenomenon','model_en-3.html#consequence-7-8'],
+]) test('learning: '+q,()=>{
   const first=search(actual[queryLanguage(q)].index,q).faq[0];
   assert.equal(first?.url,url);
   assert.ok(first.note);
