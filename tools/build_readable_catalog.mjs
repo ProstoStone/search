@@ -59,7 +59,7 @@ for(const lang of ['ru','en']){
     '<link rel="alternate" type="text/plain" href="'+search+'llms.txt"><style>'+siteStyle+'</style></head><body><main>'+
     '<nav>'+link(search,t.browse)+'<a href="'+search+langPages[other]+'" hreflang="'+other+'" lang="'+other+'">'+esc(t.other)+'</a></nav>'+
     '<h1>'+label+'</h1><p>'+esc(t.about)+'</p><p>'+esc(t.compare)+'</p>'+
-    '<section id="about-project"><h2>'+esc(intro.title)+'</h2><p>'+esc(intro.description)+'</p><p>'+link(intro.url,intro.link)+'</p></section>'+
+    '<section id="about-project"><h2>'+esc(intro.title)+'</h2><p>'+esc(intro.description)+'</p><p>'+link(lang==='en'?origin+'/en/':intro.url,intro.link)+'</p></section>'+
     '<section><h2>'+esc(t.original)+'</h2>'+full+'<p>'+link(primary+'texts.html',t.guide)+'</p></section>'+
     '<section><h2>'+esc(t.faq)+'</h2>\n'+answers+'</section>'+
     reading('article',t.article,t.articleNote,docs)+reading('second-reading',t.second,t.researchNote,docs)+

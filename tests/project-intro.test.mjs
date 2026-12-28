@@ -11,7 +11,7 @@ for (const [lang,entry] of Object.entries(projectIntro)) {
     const catalog=readFileSync(new URL('../questions-'+lang+'.html',import.meta.url),'utf8');
     assert.ok(catalog.includes('id="about-project"'));
     assert.ok(catalog.includes(entry.description));
-    assert.ok(catalog.includes(entry.url));
+    assert.ok(catalog.includes(lang==='en'?'https://prostostone.github.io/en/':entry.url));
   });
 }
 for (const [q,l] of [
