@@ -407,3 +407,11 @@ for(const q of ['как узнать что я не сплю','можно ли �
     assert.match(first.note,/не метод определения|not a test/);
   });
 }
+
+for(const q of ['свобода это отсутствие зависимости','is freedom just the absence of dependence']){
+  test('freedom and dependence: '+q,()=>{
+    const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
+    assert.equal(first?.url,(l==='ru'?'model-2':'model_en-2')+'.html#consequence-4-1');
+    assert.match(first.note,/относительно зависимости|in relation to dependence/);
+  });
+}
