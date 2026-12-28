@@ -29,8 +29,15 @@ function oneEdit(a,b){
   return a.slice(i+1)===b.slice(i+1)||
     (a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
 }
+const russianAliases={'мф':'монофеноменализм','мя':'модель явления','рк':'рабочая карта'};
+function expandWorkNames(raw,lang){
+  if(lang==='ru')return raw.replace(/(?<![\p{L}\p{N}])(?:МФ|МЯ|РК)(?![\p{L}\p{N}])/giu,
+    name=>russianAliases[name.toLowerCase()]);
+  return raw.replace(/\b(?:MPh|mph|MoP|WM)\b/g,
+    name=>name==='MoP'?'Model of the Phenomenon':name==='WM'?'Working Map':'Monophenomenalism');
+}
 export function lookupCriticism({prepared,counts,vocabulary},raw,lang){
-  const q=normalizePlain(raw), code=q.match(/^cr\s*0*(\d+)$/u);
+  const q=normalizePlain(expandWorkNames(raw,lang)), code=q.match(/^cr\s*0*(\d+)$/u);
   if(!q||q.length>350)return [];
   const keys=[...new Set(contentKeys(q))].slice(0,20);
   const last=keys.at(-1), trailing=/[\s?!.,]$/u.test(raw.trimEnd())||/\s$/u.test(raw);

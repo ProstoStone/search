@@ -5,7 +5,7 @@ const pending=new Map(), criticismPending=new Map();
 async function criticism(raw,normalized,lang){
   if(!criticismPending.has(lang)){
     criticismPending.set(lang,Promise.all([
-      import('./criticism.mjs?v=map'),
+      import('./criticism.mjs?v=full-names'),
       fetch(new URL('data/criticism-'+lang+'.json?v=map',import.meta.url),{cache:'no-cache',signal:AbortSignal.timeout(4500)})
         .then(response=>{if(!response.ok)throw Error('Criticism index unavailable');return response.json();})
     ]).then(([module,rows])=>[module.lookupCriticism,module.prepareCriticism(rows)])

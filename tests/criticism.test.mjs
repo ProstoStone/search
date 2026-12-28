@@ -51,3 +51,13 @@ for(const [lang,prefix,typo] of [
     for(const query of [prefix,typo])assert.equal(lookupCriticism(index,query,lang)[0]?.note,'CR-003',query);
   });
 }
+
+test('work abbreviations remain searchable but result text uses full names',()=>{
+  for(const [lang,short,long] of [['en','MPh','Monophenomenalism'],['ru','МФ','монофеноменализм']]){
+    const index=prepareCriticism(JSON.parse(readFileSync(new URL('../data/criticism-'+lang+'.json',import.meta.url))));
+    const hits=lookupCriticism(index,short,lang);
+    assert.ok(hits.length);
+    assert.deepEqual(hits,lookupCriticism(index,long,lang));
+    assert.ok(!hits.some(result=>result.title.includes(short)||result.answer?.includes(short)));
+  }
+});
