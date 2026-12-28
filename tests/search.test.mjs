@@ -399,3 +399,11 @@ for (const q of [
   const first=search(actual[lang].index,q).faq[0];
   assert.ok(first?.url.startsWith((lang==='en'?'model_en':'model')+'-3.html#:~:text=6.8'));
 });
+
+for(const q of ['как узнать что я не сплю','можно ли доказать что я не сплю','how can I tell whether I am awake','can i prove i am awake']){
+  test('dream is an example, not a waking test: '+q,()=>{
+    const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
+    assert.equal(first?.url,l==='ru'?'model-3.html#:~:text=%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%3A%20%D0%A1%D0%BE%D0%BD':'model_en-3.html#:~:text=Test%3A%20Dreaming');
+    assert.match(first.note,/не метод определения|not a test/);
+  });
+}

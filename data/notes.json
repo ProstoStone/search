@@ -1093,7 +1093,9 @@
       "а если я сейчас сплю",
       "как понять не сон ли это",
       "а что если вся жизнь сон",
-      "как понять что я не сплю"
+      "как понять что я не сплю",
+      "как узнать что я не сплю",
+      "можно ли доказать что я не сплю"
     ],
     "note": "Пример проверяет, как модель применима к сну: образы различаются в переживании, а концепции структурируют их в сюжет. Это не метод определения, спит человек или бодрствует."
   },
@@ -1111,7 +1113,9 @@
       "what if I'm dreaming right now",
       "am I dreaming right now",
       "how do I know I'm not dreaming",
-      "what if life is a dream"
+      "what if life is a dream",
+      "how can I tell whether I am awake",
+      "can i prove i am awake"
     ],
     "note": "The example tests how the model applies to dreams: images are distinguished in experiencing and concepts structure them into a story. It is not a test of whether a person is asleep or awake."
   },
