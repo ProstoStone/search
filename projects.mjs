@@ -53,9 +53,31 @@ const inferScore=(raw,a)=>{
   if(a.length>=8&&q.length<=a.length+26&&(' '+q+' ').includes(' '+a+' ')&&!ambiguous.has(a))return 88;
   return 0;
 };
+const criticismFallback={
+  id:'criticism-catalogue',ru:'Каталог критики',en:'Catalog of Criticism',
+  descRu:'Возражения, ответы и источники.',descEn:'Objections, replies and references.',
+  urls:{ru:origin+'/objections/',en:origin+'/objections/en/'}
+};
+const criticismQueries={
+  ru:new Set(['каталог критики','где каталог критики','где найти каталог критики',
+    'где почитать возражения к монофеноменализму','где прочитать возражения к монофеноменализму',
+    'где почитать критику монофеноменализма','какая есть критика монофеноменализма',
+    'какие есть возражения к монофеноменализму']),
+  en:new Set(['catalog of criticism','criticism catalog','where is the criticism catalog',
+    'where is the catalog of criticism','where can i find the criticism catalog',
+    'where can i read objections to monophenomenalism','where can i read criticism of monophenomenalism',
+    'what are the criticisms of monophenomenalism','what are the objections to monophenomenalism'])
+};
 export function findProjectRoutes(catalog,raw,lang){
   const q=clean(raw);
   if(q.length<3)return [];
+  if(criticismQueries[lang]?.has(q)){
+    const record=catalog?.projects?.find(item=>item.id===criticismFallback.id);
+    return [{id:criticismFallback.id,title:record?.[lang]??criticismFallback[lang],
+      url:projectURL(record?.urls?.[lang])??criticismFallback.urls[lang],lang,
+      description:(lang==='ru'?record?.descRu:record?.descEn)||
+        (lang==='ru'?criticismFallback.descRu:criticismFallback.descEn),score:100}];
+  }
   const projects=(catalog?.projects??bundledCatalog.projects).map(record=>{
     if(record.id!=='ordinary-life'||record.urls?.en)return record;
     const edition=bundledCatalog.projects.find(item=>item.id===record.id);

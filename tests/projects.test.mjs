@@ -44,3 +44,26 @@ test('safely accepts a new project from the official catalog',()=>{
 });
 for (const q of ['сон','что такое истина','солипсизм','свобода воли','погода в океане завтра',''])
   test('no project inserted into '+q,()=>assert.deepEqual(findProjectRoutes(bundledCatalog,q,'ru'),[]));
+
+test('direct criticism queries lead to the catalogue in the query language',()=>{
+  const catalog=normalizeProjectCatalog({schema_version:1,projects:[
+    {id:'criticism-catalogue',ru:'Каталог критики',en:'Catalog of Criticism',
+      urls:{ru:'/objections/',en:'/objections/en/'}},
+    {id:'objections-map',ru:'Карта возражений',en:'Map of Objections',urls:{ru:'/mapobjections/'}}
+  ]});
+  for(const [q,lang,path] of [
+    ['Где почитать возражения к монофеноменализму?','ru','/objections/'],
+    ['Какая есть критика монофеноменализма?','ru','/objections/'],
+    ['Where can I read objections to monophenomenalism?','en','/objections/en/'],
+    ['What are the criticisms of monophenomenalism?','en','/objections/en/']
+  ]){
+    for(const source of [catalog,bundledCatalog]){
+      const [hit]=findProjectRoutes(source,q,lang);
+      assert.equal(new URL(hit.url).pathname,path);
+      assert.ok(hit.score>=78);
+    }
+  }
+  assert.equal(findProjectRoutes(catalog,'Map of Objections','en')[0].id,'objections-map');
+  assert.deepEqual(findProjectRoutes(catalog,'What does monophenomenalism not claim?','en'),[]);
+  assert.deepEqual(findProjectRoutes(catalog,'Как классифицируются возражения?','ru'),[]);
+});

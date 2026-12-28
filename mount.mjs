@@ -1,5 +1,5 @@
 import { bookNames, prepare, queryLanguage, search, otherKeyboardLayout, hasLayoutEvidence } from './engine.mjs?v=everyday';
-import { bundledCatalog, getCatalog, findProjectRoutes } from './projects.mjs?v=published-sources';
+import { bundledCatalog, getCatalog, findProjectRoutes } from './projects.mjs?v=criticism';
 import {matchProjectIntro} from './project-intro.mjs';
 import { questionStarters as defaultQuestionStarters } from './question-starters.mjs?v=everyday';
 
@@ -114,7 +114,7 @@ function renderProjects(routes,lang,heading=ui[lang].projects) {
 function renderSupplement(entries,lang,group){
   const article=group==='article';
   const ru=lang==='ru';
-  const heading=group==='material'?(ru?'Другие материалы':'Other publications'):article?(ru?'Дополнительные статьи':'Additional articles'):(ru?'Исследования ИИ':'AI research');
+  const heading=group==='criticism'?(ru?'Каталог критики':'Catalog of Criticism'):group==='material'?(ru?'Другие материалы':'Other publications'):article?(ru?'Дополнительные статьи':'Additional articles'):(ru?'Исследования ИИ':'AI research');
   const section=node('section',null,'result-section');
   const ul=node('ul',null,'result-list');
   ul.setAttribute('role','list');
@@ -123,7 +123,7 @@ function renderSupplement(entries,lang,group){
     a.href=entry.url;
     a.hreflang=lang;
     row.append(a);
-    const origin=group==='material'?(entry.kind==='work'?(ru?'Авторская работа':'Original work'):(ru?'Материал проекта':'Project publication')):article?(ru?'Дополнительная статья · Явление':'Additional article · Phenomenon'):
+    const origin=group==='criticism'?(ru?'Возражение и разбор':'Objection and analysis'):group==='material'?(entry.kind==='work'?(ru?'Авторская работа':'Original work'):(ru?'Материал проекта':'Project publication')):article?(ru?'Дополнительная статья · Явление':'Additional article · Phenomenon'):
       entry.kind==='second-reading'?(ru?'Из исследования ИИ · Второе чтение':'From AI research · Second Reading'):
         (ru?'Из исследования ИИ · Обычное дело':'From AI research · Everyday Things');
     row.append(node('p',origin,'source'));
@@ -149,6 +149,8 @@ async function run(id,raw,lang){
     const direct=routes[0]?.score>=78||!faq.length&&!sections.length;
     if(direct&&routes.length)fragment.append(renderProjects(routes,lang));
     if(faq.length)fragment.append(list(p.questions,faq,lang,false));
+    const objections=supplement.filter(entry=>entry.kind==='criticism');
+    if(objections.length)fragment.append(renderSupplement(objections,lang,'criticism'));
     const articles=supplement.filter(entry=>entry.kind==='article');
     const studies=supplement.filter(entry=>['second-reading','Justresearch'].includes(entry.kind));
     const other=supplement.filter(entry=>['work','material'].includes(entry.kind));

@@ -1,8 +1,21 @@
-import {mountSearch} from './mount.mjs?v=project-intro';
+import {mountSearch} from './mount.mjs?v=criticism';
 import {readerQuery,readerStarters} from './reader-query.mjs?v=gradient-contrast';
 
-const pending=new Map();
-async function supplemental(raw,normalized,lang,slugs){
+const pending=new Map(), criticismPending=new Map();
+async function criticism(raw,normalized,lang){
+  if(!criticismPending.has(lang)){
+    criticismPending.set(lang,Promise.all([
+      import('./criticism.mjs'),
+      fetch(new URL('data/criticism-'+lang+'.json',import.meta.url),{signal:AbortSignal.timeout(4500)})
+        .then(response=>{if(!response.ok)throw Error('Criticism index unavailable');return response.json();})
+    ]).then(([module,rows])=>[module.lookupCriticism,module.prepareCriticism(rows)])
+      .catch(error=>{criticismPending.delete(lang);throw error;}));
+  }
+  const [lookup,index]=await criticismPending.get(lang);
+  const results=lookup(index,raw,lang);
+  return results.length||normalized===raw?results:lookup(index,normalized,lang);
+}
+async function published(raw,normalized,lang,slugs){
   if(!pending.has(lang)){
     pending.set(lang,Promise.all([
       import('./supplement.mjs?v=published-sources'),
@@ -13,6 +26,10 @@ async function supplemental(raw,normalized,lang,slugs){
   const [{lookupSupplement},index]=await pending.get(lang);
   const found=lookupSupplement(index,raw,slugs);
   return found.length||normalized===raw?found:lookupSupplement(index,normalized,slugs);
+}
+async function supplemental(raw,normalized,lang,slugs){
+  const results=await Promise.allSettled([published(raw,normalized,lang,slugs),criticism(raw,normalized,lang)]);
+  return results.flatMap(result=>result.status==='fulfilled'?result.value:[]);
 }
 const extended={readerQuery,supplemental};
 
