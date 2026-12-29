@@ -91,6 +91,23 @@ def attach_map(records, lang, source):
     return [row + [map_fields[row[0]]] for row in records]
 
 
+def merge_queries(editions, queries):
+    if not isinstance(queries, dict) or set(queries) != set(editions):
+        raise ValueError('Curated criticism queries must match the catalogue languages.')
+    for lang, additions in queries.items():
+        by_id = {row[0]: row for row in editions[lang]}
+        if not isinstance(additions, dict) or set(additions) - set(by_id):
+            raise ValueError(f'Unknown curated criticism ID: {lang}')
+        for key, phrases in additions.items():
+            if not isinstance(phrases, list) or any(
+                not isinstance(phrase, str) or not phrase.strip() or phrase != clean(phrase)
+                for phrase in phrases
+            ):
+                raise ValueError(f'Invalid curated criticism query: {lang} CR-{key}')
+            related = by_id[key][3]
+            related[:] = list(dict.fromkeys([*related, *phrases]))
+
+
 def main():
     editions = {lang: rows(path, lang, body(path)) for lang, path in
                 [('en', '/objections/en/'), ('ru', '/objections/')]}
@@ -105,6 +122,8 @@ def main():
                 raise ValueError(f'Missing previously published entries in {lang}; review before rebuilding.')
     editions = {lang: attach_map(editions[lang], lang, body(path)) for lang, path in
                 [('en', '/mapobjections/en/catalog.js'), ('ru', '/mapobjections/catalog.js')]}
+    queries = json.loads((ROOT / 'data/criticism-queries.json').read_text(encoding='utf-8'))
+    merge_queries(editions, queries)
     for lang, records in editions.items():
         (ROOT / f'data/criticism-{lang}.json').write_text(
             json.dumps(records, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
