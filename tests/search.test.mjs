@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,102);
+    assert.equal(data.faq.length,103);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -425,4 +425,13 @@ for(const q of [
   const l=queryLanguage(q); const first=search(actual[l].index,q).faq[0];
   assert.equal(first?.url,(l==='ru'?'working_map':'working_map_en')+'-3.html#iv-2');
   assert.match(first.note,/пять отдельных частей|five separate parts/);
+});
+
+test('properties as concepts reach the right source in both languages',()=>{
+  for(const [lang,queries,fragment] of [
+    ['ru',['Почему свойства считаются концепциями?','Почему свойства являются концепциями?'],'model-2.html#mf-reader-h4-10'],
+    ['en',['Why are properties concepts?','Why are properties considered concepts?'],'model_en-2.html#mf-reader-h4-15'],
+  ]){
+    for(const q of queries) assert.equal(search(actual[lang].index,q).faq[0]?.url,fragment);
+  }
 });
