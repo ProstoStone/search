@@ -5,7 +5,7 @@ import concurrent.futures
 import json
 import re
 import subprocess
-from collections import Counter
+from collections import Counter, defaultdict
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
@@ -118,6 +118,30 @@ class Catalog(HTMLParser):
             self.results[lang].append([clean("".join(pieces)), href])
             self.item = None
 
+# These distinct editorial answers intentionally cite the same paragraph.
+SHARED_FAQ_DESTINATIONS = {
+    "model-2.html#consequence-1-1-9": {
+        "Если у явления нет свойств, значит, цвета не существуют?",
+        "Почему свойства считаются концепциями?",
+    },
+    "model_en-2.html#consequence-1-1-9": {
+        "If the phenomenon has no properties, does that mean colors do not exist?",
+        "Why are properties concepts?",
+    },
+}
+
+
+def validate_faq_destinations(faq):
+    titles_by_url = defaultdict(list)
+    for title, url, *_ in faq:
+        titles_by_url[url].append(title)
+    for url, titles in titles_by_url.items():
+        if len(titles) > 1:
+            allowed = SHARED_FAQ_DESTINATIONS.get(url)
+            if allowed is None or len(titles) != len(allowed) or set(titles) != allowed:
+                raise AssertionError(f"Duplicate FAQ destination: {url}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, help="Local copy of published HTML; default fetches official site")
@@ -178,7 +202,7 @@ def main():
             faq.append([title, href, aliases, note])
         assert all(row[2] and row[3] for row in faq), "Every editorial question needs aliases and a note"
         data = {"sections": sections, "faq": faq}
-        assert len({r[1] for r in faq}) == len(faq), "Duplicate FAQ destinations"
+        validate_faq_destinations(faq)
         (out / f"{lang}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         print(lang, len(sections), "sections,", len(faq), "questions,", sum(bool(row[3]) for row in faq), "notes")
     assert set(notes) == seen_notes, f"Stale question keys: {set(notes) - seen_notes}"
