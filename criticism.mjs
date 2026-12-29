@@ -56,6 +56,17 @@ export function lookupCriticism({prepared,counts,vocabulary},raw,lang){
     }
     return candidates;
   });
+  const words=q.split(' '), meaningfulWords=words.map(word=>contentKeys(word).length>0);
+  const nearRelated=phrase=>{
+    const pw=phrase.split(' ');
+    if(words.length<4||pw.length!==words.length)return false;
+    let edits=0, meaningful=0;
+    for(let i=0;i<words.length;i++){
+      if(words[i]===pw[i]){if(meaningfulWords[i])meaningful++;continue;}
+      if(++edits>1||Math.min(words[i].length,pw[i].length)<4||!oneEdit(words[i],pw[i]))return false;
+    }
+    return edits===1&&meaningful>=(words.length>=5?1:2);
+  };
   const results=[];
   for(const row of prepared){
     let score=0, matched=0, core=0, distinctive=0;
@@ -78,9 +89,10 @@ export function lookupCriticism({prepared,counts,vocabulary},raw,lang){
     const exactTitle=q===row.titleText;
     const exactMap=q===row.mapText;
     const exactRelated=row.relatedText.includes(q);
+    const typoRelated=!exactRelated&&row.relatedText.some(nearRelated);
     const opening=q.length>=2&&(row.titleText.startsWith(q)||row.mapText.startsWith(q))&&!exactTitle;
     const codeOpening=/^cr \d{1,2}$/u.test(q)&&row.id.startsWith(q.slice(3));
-    if(!(exactCode||exactTitle||exactMap||exactRelated||opening||codeOpening)){
+    if(!(exactCode||exactTitle||exactMap||exactRelated||typoRelated||opening||codeOpening)){
       if(code||!keys.length||!distinctive||!core||
         matched<Math.min(keys.length,Math.max(2,Math.ceil(keys.length*.66))))continue;
     }
@@ -89,7 +101,7 @@ export function lookupCriticism({prepared,counts,vocabulary},raw,lang){
       url:site+'objections/'+edition+(row.map?'#list/cr-':'#cr-')+row.id,
       mapUrl:row.map?site+'mapobjections/'+edition+'#read-CR-'+row.id:null,
       answer:row.map?.[1],note:'CR-'+row.id,
-      score:score+(exactCode?4000:exactMap?3000:exactTitle?2000:exactRelated?1000:opening?100:codeOpening?45:0)});
+      score:score+(exactCode?4000:exactMap?3000:exactTitle?2000:exactRelated?1000:typoRelated?300:opening?100:codeOpening?45:0)});
   }
   return results.sort((a,b)=>b.score-a.score).slice(0,3);
 }

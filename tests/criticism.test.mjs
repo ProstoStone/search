@@ -61,3 +61,14 @@ test('work abbreviations remain searchable but result text uses full names',()=>
     assert.ok(!hits.some(result=>result.title.includes(short)||result.answer?.includes(short)));
   }
 });
+
+test('one typo in a known criticism question keeps the intended card first',()=>{
+  const examples={
+    en:[['Does everything have to start somewhere if realty is one?','CR-152']],
+    ru:[['Можно ли хотеть захтеть чего-то?','CR-096'],['Если всё одно, у всего должно быть начло?','CR-152']],
+  };
+  for(const [lang,pairs] of Object.entries(examples)){
+    const index=prepareCriticism(JSON.parse(readFileSync(new URL('../data/criticism-'+lang+'.json',import.meta.url))));
+    for(const [query,id] of pairs)assert.equal(lookupCriticism(index,query,lang)[0]?.note,id,query);
+  }
+});
