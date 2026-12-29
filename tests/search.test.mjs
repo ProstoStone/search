@@ -429,8 +429,8 @@ for(const q of [
 
 test('properties as concepts reach the right source in both languages',()=>{
   for(const [lang,queries,fragment] of [
-    ['ru',['Почему свойства считаются концепциями?','Почему свойства являются концепциями?'],'model-2.html#mf-reader-h4-10'],
-    ['en',['Why are properties concepts?','Why are properties considered concepts?'],'model_en-2.html#mf-reader-h4-15'],
+    ['ru',['Почему свойства считаются концепциями?','Почему свойства являются концепциями?'],'model-2.html#consequence-1-1-9'],
+    ['en',['Why are properties concepts?','Why are properties considered concepts?'],'model_en-2.html#consequence-1-1-9'],
   ]){
     for(const q of queries) assert.equal(search(actual[lang].index,q).faq[0]?.url,fragment);
   }
