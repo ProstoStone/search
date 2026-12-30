@@ -435,3 +435,13 @@ test('properties as concepts reach the right source in both languages',()=>{
     for(const q of queries) assert.equal(search(actual[lang].index,q).faq[0]?.url,fragment);
   }
 });
+
+test('consciousness and refutation queries reach the existing source answers',()=>{
+  for(const [lang,title,queries] of [
+    ['ru','Что такое сознание?',['сознание и явление это одно и то же','сознание это отдельный наблюдатель','сознание это наблюдатель']],
+    ['en','What is consciousness?',['is consciousness the same as the phenomenon','is consciousness a separate observer','is awareness a separate observer']],
+    ['en','How can the position be criticized without experimental falsification?',['can the philosophy be refuted','can monophenomenalism be refuted','can monophenomenalism be falsified','how could i disprove monophenomenalism']]
+  ]){
+    for(const q of queries) assert.equal(search(actual[lang].index,q).faq[0]?.title,title,q);
+  }
+});
