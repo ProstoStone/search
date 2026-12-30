@@ -72,3 +72,20 @@ test('one typo in a known criticism question keeps the intended card first',()=>
     for(const [query,id] of pairs)assert.equal(lookupCriticism(index,query,lang)[0]?.note,id,query);
   }
 });
+
+test('natural questions on self-awareness and shared experiencing find the intended analyses',()=>{
+  const variants={
+    en:[['Can I be wrong about my own consciousness?','077'],['Can I be mistaken when I say I am conscious?','077'],['Can a statement about my own consciousness be false?','077'],['Are all perceptions shared?','078'],['Is every experience shared by everyone?','078'],['Does one phenomenon mean we all experience the same thing?','078'],['can i be wrong about my own consciouness','077'],['are all perceptons shared','078']],
+    ru:[['Можно ли ошибаться насчёт своего сознания?','077'],['Могу ли я ошибаться, когда говорю, что я сознаю?','077'],['Может ли быть ошибочным утверждение о собственном сознании?','077'],['Все ли переживания общие?','078'],['Переживают ли все люди всё вместе?','078'],['Если явление одно, переживаем ли мы все одно и то же?','078'],['можно ли ошибаться насчет своего сознаия','077'],['если явление одно переживаем ли мы','078']]
+  };
+  for(const [lang,pairs] of Object.entries(variants)){
+    const index=prepareCriticism(JSON.parse(readFileSync(new URL('../data/criticism-'+lang+'.json',import.meta.url))));
+    for(const [query,id] of pairs){
+      const hit=lookupCriticism(index,query,lang)[0];
+      const edition=lang==='en'?'en/':'';
+      assert.equal(hit?.note,'CR-'+id,query);
+      assert.equal(hit.url,'https://prostostone.github.io/objections/'+edition+'#list/cr-'+id);
+      assert.equal(hit.mapUrl,'https://prostostone.github.io/mapobjections/'+edition+'#read-CR-'+id);
+    }
+  }
+});
