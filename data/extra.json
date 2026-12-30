@@ -414,7 +414,9 @@
         "почему несовпадение цели и результата считается ошибкой",
         "что делает ошибку ошибкой",
         "бывает ли ошибка без нормы",
-        "что считается ошибкой в модели явления"
+        "что считается ошибкой в модели явления",
+        "реальны ли ошибки",
+        "модель отрицает ошибки"
       ],
       "В § 6.4 ошибка не считается свойством явления самого по себе. Она различается, когда одна концепция не согласуется с другой: например, результат не совпадает с целью. Норма позволяет заметить отклонение; без такого соотнесения модель не называет его ошибкой."
     ],
@@ -939,7 +941,10 @@
         "what makes a mistake a mistake",
         "why is missing a goal an error",
         "can there be an error without a standard",
-        "what counts as an error in the model of the phenomenon"
+        "what counts as an error in the model of the phenomenon",
+        "are mistakes real",
+        "does the model deny mistakes",
+        "can there be absolute mistakes"
       ],
       "Section 6.4 does not treat error as a property of the phenomenon itself. An error is distinguished when one concept is inconsistent with another, for example when an outcome does not match a goal. A standard makes a deviation identifiable; without that comparison, the model does not call it an error."
     ],
