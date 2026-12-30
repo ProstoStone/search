@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,104);
+    assert.equal(data.faq.length,105);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -450,6 +450,15 @@ test('logic questions reach section 6.6 in both languages',()=>{
   for(const [lang,queries,url] of [
     ['en',['what is logic','what is the role of logic','does logic exist outside experience','is logic a property of the phenomenon','what does the model mean by logic','what is logik','what is log'],'model_en-3.html#consequence-6-6'],
     ['ru',['что такое логика','какова роль логики','логика существует вне опыта','логика свойство явления','что значит логика в модели явления','что такое лгоика','что такое логи'],'model-3.html#consequence-6-6']
+  ]){
+    for(const q of queries)assert.equal(search(actual[lang].index,q).faq[0]?.url,url,q);
+  }
+});
+
+test('art questions reach section 5.9 in both languages',()=>{
+  for(const [lang,queries,url] of [
+    ['en',['what is art','what is the role of art','how does art structure experience','what is a work of art in this model','what does art mean in the model of the phenomenon','what is art in','what is art in the'],'model_en-3.html#consequence-5-9'],
+    ['ru',['что такое искусство','какова роль искусства','как искусство структурирует опыт','что такое произведение искусства в этой модели','что означает искусство в модели явления','что такое искуство','что такое искус'],'model-3.html#consequence-5-9']
   ]){
     for(const q of queries)assert.equal(search(actual[lang].index,q).faq[0]?.url,url,q);
   }
