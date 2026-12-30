@@ -89,3 +89,19 @@ test('natural questions on self-awareness and shared experiencing find the inten
     }
   }
 });
+
+test('natural questions on logic and theory tests reach the relevant criticism',()=>{
+  const examples={
+    en:[['Does consistency imply a unique logic?','128'],['Can there be more than one logic?','128'],['Do identity and contradiction determine one logic?','128'],['Can a theory be false if it fits all evidence?','136'],['How can a theory be tested if it explains everything?','136'],['Does agreement with known facts prove a theory?','136'],['does consistency imply a unique logc','128'],['can a theory be false if it fits all evidnce','136']],
+    ru:[['Следует ли единственная логика из согласованности?','128'],['Может ли существовать несколько логик?','128'],['Определяют ли тождество и противоречие единственную логику?','128'],['Можно ли опровергнуть теорию, если она согласуется со всеми данными?','136'],['Как проверить теорию, если она объясняет всё?','136'],['Доказывает ли соответствие известным фактам истинность теории?','136'],['следует ли единственная логика из согласованости','128'],['можно ли опровергнуть теорию если она согласуется со всеми данымми','136']]
+  };
+  for(const [lang,pairs] of Object.entries(examples)){
+    const index=prepareCriticism(JSON.parse(readFileSync(new URL('../data/criticism-'+lang+'.json',import.meta.url))));
+    for(const [query,id] of pairs){
+      const hit=lookupCriticism(index,query,lang)[0], edition=lang==='en'?'en/':'';
+      assert.equal(hit?.note,'CR-'+id,query);
+      assert.equal(hit.url,'https://prostostone.github.io/objections/'+edition+'#list/cr-'+id);
+      assert.equal(hit.mapUrl,'https://prostostone.github.io/mapobjections/'+edition+'#read-CR-'+id);
+    }
+  }
+});
