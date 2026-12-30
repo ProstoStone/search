@@ -791,7 +791,10 @@
       "кому принадлежит опыт",
       "чей это опыт",
       "опыт от первого лица",
-      "есть ли владелец опыта"
+      "есть ли владелец опыта",
+      "приватен ли опыт",
+      "опыт личный",
+      "есть ли привилегированный доступ к опыту"
     ],
     "note": "Модель не вводит отдельного владельца опыта. Различения «моё» и «чужое», первого и третьего лица остаются, но не становятся доказательством самостоятельного субъекта."
   },
@@ -801,7 +804,11 @@
       "who owns experience",
       "whose experience is it",
       "first person experience",
-      "is there an owner of experience"
+      "is there an owner of experience",
+      "is experience private",
+      "is experience personal",
+      "is there privileged access to experience",
+      "does experience belong to me"
     ],
     "note": "The model does not posit a separate owner of experience. Distinctions such as mine and another’s, or first and third person, remain without establishing an independent subject."
   },
