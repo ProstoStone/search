@@ -12,6 +12,27 @@ const write=(name,body)=>writeFileSync(new URL(name,root),body);
 const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
 const link=(url,title)=>'<a href="'+esc(url)+'">'+esc(title)+'</a>';
 const langPages={ru:'questions-ru.html',en:'questions-en.html'};
+const footerCSS='<link rel="stylesheet" href="https://prostostone.github.io/assets/ecosystem-footer.css">';
+const footerNote={
+  ru:{title:'Задай вопрос',note:'Поиск по работам Романа Дудникова.',local:'Ссылки поиска',top:'Наверх ↑',index:'Индекс поиска (TXT)',ecosystem:'Экосистема',projects:'Все проекты',works:'Основные работы',map:'Карта смыслов',question:'Задай вопрос',publications:'Публикации',texts:'Полные тексты',ai:'Для ИИ'},
+  en:{title:'Ask a Question',note:'Search Roman Dudnikov’s works.',local:'Search links',top:'Back to top ↑',index:'Search index (TXT)',ecosystem:'Ecosystem',projects:'All projects',works:'Original works',map:'Semantic Map',question:'Ask a Question',publications:'Publications',texts:'Full texts',ai:'For AI'}
+};
+const external=(url,title)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(title)+'</a>';
+function footer(lang,standalone=false){
+  const f=footerNote[lang], en=lang==='en';
+  const group=(label,items)=>'<nav class="es-footer-group" aria-label="'+esc(label)+'"><span class="es-footer-label">'+esc(label)+'</span><div class="es-footer-links">'+items.join('')+'</div></nav>';
+  const local='<div class="es-footer-local"><div class="es-footer-local-title">'+esc(f.title)+'</div><p class="es-footer-local-note">'+esc(f.note)+'</p><nav class="es-footer-local-links" aria-label="'+esc(f.local)+'"><a href="/search/questions-ru.html" hreflang="ru" lang="ru">Вопросы и источники (RU)</a><a href="/search/questions-en.html" hreflang="en" lang="en">Questions and sources (EN)</a>'+link('/search/llms.txt',f.index)+link('#top',f.top)+'</nav></div>';
+  return '<footer class="ecosystem-footer '+(standalone?'search-footer search-footer-'+lang:'search-catalog-footer')+'" lang="'+lang+'">'+local+'<div class="es-footer-common">'+
+    group(f.ecosystem,[link(en?'/en/':'/',f.projects),link('/Monophenomenalism/index.html',f.works),link(en?'/map/en.html':'/map/',f.map),link('/search/',f.question)])+
+    group(f.publications,[link('/Monophenomenalism/texts.html',f.texts),link('/Monophenomenalism/preprints.html','preprints.ru'),link('/Monophenomenalism/zenodo.html','Zenodo'),link('/Monophenomenalism/philarchive.html','PhilArchive'),external('https://orcid.org/0009-0003-2894-7386','ORCID'),external('https://philpeople.org/profiles/roman-dudnikov','PhilPeople')])+
+    group(f.ai,[link('/ai_guide_ru.txt','AI RU'),link('/ai_guide_en.txt','AI EN'),link('/llms.txt','TXT'),link('/projects/catalog.json','JSON'),link('/workspace/#lang='+lang+'&section=start','Workspace')])+'</div></footer>';
+}
+const start='<!-- Generated ecosystem footer: begin -->', end='<!-- Generated ecosystem footer: end -->';
+const index=readFileSync(new URL('index.html',root),'utf8');
+const from=index.indexOf(start),to=index.indexOf(end);
+if(from<0||to<from)throw Error('Standalone footer markers missing');
+write('index.html',index.slice(0,from)+start+'\n  '+footer('ru',true)+'\n  '+footer('en',true)+'\n  '+index.slice(to));
+
 const groups={
   ru:{title:'Вопросы и источники: работы Романа Дудникова',browse:'Открыть поиск',other:'English',
     about:'Текстовый каталог поиска по философским работам Романа Дудникова. Краткие справки подготовлены для навигации: это не цитаты автора и не замена полным текстам.',
@@ -56,7 +77,7 @@ for(const lang of ['ru','en']){
   write(page,'<!doctype html>\n<html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
     '<title>'+label+'</title><meta name="description" content="'+esc(t.about)+'"><link rel="canonical" href="'+search+page+'">'+
     Object.entries(langPages).map(([l,p])=>'<link rel="alternate" hreflang="'+l+'" href="'+search+p+'">').join('')+
-    '<link rel="alternate" type="text/plain" href="'+search+'llms.txt"><style>'+siteStyle+'</style></head><body><main>'+
+    '<link rel="alternate" type="text/plain" href="'+search+'llms.txt"><style>'+siteStyle+'</style>'+footerCSS+'</head><body id="top"><main>'+
     '<nav>'+link(search,t.browse)+'<a href="'+search+langPages[other]+'" hreflang="'+other+'" lang="'+other+'">'+esc(t.other)+'</a></nav>'+
     '<h1>'+label+'</h1><p>'+esc(t.about)+'</p><p>'+esc(t.compare)+'</p>'+
     '<section id="about-project"><h2>'+esc(intro.title)+'</h2><p>'+esc(intro.description)+'</p><p>'+link(lang==='en'?origin+'/en/':intro.url,intro.link)+'</p></section>'+
@@ -65,7 +86,7 @@ for(const lang of ['ru','en']){
     reading('article',t.article,t.articleNote,docs)+reading('second-reading',t.second,t.researchNote,docs)+
     reading('Justresearch',t.ordinary,t.researchNote,docs)+
     (docs.some(row=>['work','material'].includes(row[0]))?reading('material',t.additional,t.additionalNote,docs.map(row=>row[0]==='work'?['material',...row.slice(1)]:row)):'')+
-    '<p>'+link(origin+'/llms.txt',t.all)+'</p></main></body></html>\n');
+    '<p>'+link(origin+'/llms.txt',t.all)+'</p></main>'+footer(lang)+'</body></html>\n');
 }
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
   ['',...Object.values(langPages)].map(file=>'  <url><loc>'+search+file+'</loc></url>').join('\n')+'\n</urlset>\n');

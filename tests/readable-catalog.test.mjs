@@ -23,3 +23,25 @@ test('text alternatives and directory are discoverable from static search HTML',
   }
   assert.ok(home.includes('href="llms.txt"'));
 });
+
+test('standalone and text catalogs share the crawlable ecosystem footer in each language',()=>{
+  const home=read('index.html');
+  const common=['/Monophenomenalism/index.html','/search/','/Monophenomenalism/texts.html','/Monophenomenalism/preprints.html','/Monophenomenalism/zenodo.html','/Monophenomenalism/philarchive.html','https://orcid.org/0009-0003-2894-7386','https://philpeople.org/profiles/roman-dudnikov','/ai_guide_ru.txt','/ai_guide_en.txt','/llms.txt','/projects/catalog.json'];
+  const getFooter=(html,lang)=>html.match(new RegExp('<footer class="ecosystem-footer [^"]+" lang="'+lang+'">.*?</footer>','s'))?.[0];
+  for(const lang of ['ru','en']){
+    const catalog=read('questions-'+lang+'.html'), standaloneFooter=getFooter(home,lang), catalogFooter=getFooter(catalog,lang);
+    assert.ok(standaloneFooter&&catalogFooter);
+    assert.equal(standaloneFooter.replace('search-footer search-footer-'+lang,'search-catalog-footer'),catalogFooter);
+    for(const path of [...common, lang==='ru'?'/':'/en/',lang==='ru'?'/map/':'/map/en.html','/workspace/#lang='+lang+'&amp;section=start']){
+      assert.equal(standaloneFooter.split('href="'+path+'"').length-1,1,path);
+    }
+    assert.equal((standaloneFooter.match(/class="es-footer-group"/g)??[]).length,3);
+    assert.equal((standaloneFooter.match(/target="_blank" rel="noopener noreferrer"/g)??[]).length,2);
+    assert.ok(standaloneFooter.includes('href="#top"'));
+    assert.ok(home.includes('id="top"')&&catalog.includes('id="top"'));
+    assert.equal((catalog.match(/assets\/ecosystem-footer\.css/g)??[]).length,1);
+  }
+  assert.equal((home.match(/assets\/ecosystem-footer\.css/g)??[]).length,1);
+  assert.match(home,/html\[lang="ru"\] \.search-footer-en, html\[lang="en"\] \.search-footer-ru/);
+  assert.match(home,/<\/main>\s*<!-- Generated ecosystem footer: begin -->/);
+});
