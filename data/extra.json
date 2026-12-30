@@ -67,7 +67,9 @@
         "у событий нет причин",
         "всё беспричинно",
         "существуют ли причины",
-        "отменяет ли позиция причинность"
+        "отменяет ли позиция причинность",
+        "существует ли причинность",
+        "существуют ли причинные связи"
       ],
       "Из исходной позиции не следует, что причинных отношений нет. Она позволяет спросить, является ли причинность независимым основанием или формой описания отношений между событиями."
     ],
@@ -594,7 +596,10 @@
         "cause and effect",
         "do events have causes",
         "does causation exist",
-        "nothing is caused"
+        "nothing is caused",
+        "does causality exist",
+        "is causality real",
+        "are causal relations real"
       ],
       "The starting position does not entail that causal relations do not exist. It allows inquiry into whether causality is an independent ground or a way of describing relations among events."
     ],
