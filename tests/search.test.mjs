@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,105);
+    assert.equal(data.faq.length,106);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -461,5 +461,16 @@ test('art questions reach section 5.9 in both languages',()=>{
     ['ru',['что такое искусство','какова роль искусства','как искусство структурирует опыт','что такое произведение искусства в этой модели','что означает искусство в модели явления','что такое искуство','что такое искус'],'model-3.html#consequence-5-9']
   ]){
     for(const q of queries)assert.equal(search(actual[lang].index,q).faq[0]?.url,url,q);
+  }
+});
+
+test('development questions reach section 7.1 in both languages without replacing progress or learning',()=>{
+  for(const [lang,queries,progress,learning,url] of [
+    ['en',['what is development','what does development mean in the model of the phenomenon','what develops when we develop','why does development develop nothing','is personal development possible','can a person develop','what is self development','what is devel','what is developmnt'],'what is progress','what changes when we learn','model_en-3.html#consequence-7-1'],
+    ['ru',['что такое развитие','что означает развитие в модели явления','что развивается при развитии','почему развитие ничего не развивает','возможно ли личностное развитие','может ли человек развиваться','что такое саморазвитие','что такое разв','что такое развтие'],'что такое прогресс','что меняется когда мы учимся','model-3.html#consequence-7-1']
+  ]){
+    for(const q of queries)assert.equal(search(actual[lang].index,q).faq[0]?.url,url,q);
+    assert.equal(search(actual[lang].index,progress).faq[0]?.url,url.replace('7-1','7-2'));
+    assert.equal(search(actual[lang].index,learning).faq[0]?.url,url.replace('7-1','7-8'));
   }
 });
