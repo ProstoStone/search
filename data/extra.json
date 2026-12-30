@@ -379,7 +379,9 @@
         "как одна и та же вещь может меняться",
         "как предмет остаётся собой со временем",
         "если вещь изменилась это всё ещё та же вещь",
-        "что такое тождество и различие в модели явления"
+        "что такое тождество и различие в модели явления",
+        "как определить что это тот же предмет",
+        "что такое тождество"
       ],
       "В § 1.1.8 «Модели явления» тождество и различие описаны как концепции, структурирующие опыт. Например, мы можем узнать ту же чашку и заметить, что у неё появился скол. «Та же» относится к узнаванию чашки, «изменилась» — к её состоянию. Это пример прочтения модели, а не универсальный критерий тождества вещей."
     ],
@@ -906,7 +908,11 @@
         "how can the same object change",
         "what makes an object the same over time",
         "if an object changes is it still the same object",
-        "what do identity and difference mean in the model of the phenomenon"
+        "what do identity and difference mean in the model of the phenomenon",
+        "how do we know it is the same thing",
+        "what makes something the same",
+        "how do we identify the same object",
+        "what is identity"
       ],
       "In § 1.1.8 of the Model of the Phenomenon, identity and difference are concepts that structure experience. For example, you can recognise the same cup and notice it now has a chip. “The same” is how you identify the cup; “changed” describes its condition. This illustrates the model rather than giving a universal test of what counts as the same object."
     ],
