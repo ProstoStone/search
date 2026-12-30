@@ -12,7 +12,7 @@ const write=(name,body)=>writeFileSync(new URL(name,root),body);
 const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
 const link=(url,title)=>'<a href="'+esc(url)+'">'+esc(title)+'</a>';
 const langPages={ru:'questions-ru.html',en:'questions-en.html'};
-const footerCSS='<link rel="stylesheet" href="https://prostostone.github.io/assets/ecosystem-footer.css">';
+const footerCSS='<link rel="stylesheet" href="https://prostostone.github.io/assets/ecosystem-footer.css?v=2">';
 const footerNote={
   ru:{title:'Задай вопрос',note:'Поиск по работам Романа Дудникова.',local:'Ссылки поиска',top:'Наверх ↑',index:'Индекс поиска (TXT)',ecosystem:'Экосистема',projects:'Все проекты',works:'Основные работы',map:'Карта смыслов',question:'Задай вопрос',publications:'Публикации',texts:'Полные тексты',ai:'Для ИИ'},
   en:{title:'Ask a Question',note:'Search Roman Dudnikov’s works.',local:'Search links',top:'Back to top ↑',index:'Search index (TXT)',ecosystem:'Ecosystem',projects:'All projects',works:'Original works',map:'Semantic Map',question:'Ask a Question',publications:'Publications',texts:'Full texts',ai:'For AI'}
@@ -21,8 +21,9 @@ const external=(url,title)=>'<a href="'+esc(url)+'" target="_blank" rel="noopene
 function footer(lang,standalone=false){
   const f=footerNote[lang], en=lang==='en';
   const group=(label,items)=>'<nav class="es-footer-group" aria-label="'+esc(label)+'"><span class="es-footer-label">'+esc(label)+'</span><div class="es-footer-links">'+items.join('')+'</div></nav>';
-  const local='<div class="es-footer-local"><div class="es-footer-local-title">'+esc(f.title)+'</div><p class="es-footer-local-note">'+esc(f.note)+'</p><nav class="es-footer-local-links" aria-label="'+esc(f.local)+'"><a href="/search/questions-ru.html" hreflang="ru" lang="ru">Вопросы и источники (RU)</a><a href="/search/questions-en.html" hreflang="en" lang="en">Questions and sources (EN)</a>'+link('/search/llms.txt',f.index)+link('#top',f.top)+'</nav></div>';
-  return '<footer class="ecosystem-footer '+(standalone?'search-footer search-footer-'+lang:'search-catalog-footer')+'" lang="'+lang+'">'+local+'<div class="es-footer-common">'+
+  const tools='<div class="ecosystem-footer-tools'+(standalone?' search-footer-tools search-footer-'+lang:'')+'" lang="'+lang+'"><nav class="es-footer-tools-links" aria-label="'+esc(f.local)+'"><a href="/search/questions-ru.html" hreflang="ru" lang="ru">Вопросы и источники (RU)</a><a href="/search/questions-en.html" hreflang="en" lang="en">Questions and sources (EN)</a>'+link('/search/llms.txt',f.index)+'</nav><a class="es-footer-to-top" href="#top">'+esc(f.top)+'</a></div>';
+  const local='<div class="es-footer-local"><div class="es-footer-local-title">'+esc(f.title)+'</div><p class="es-footer-local-note">'+esc(f.note)+'</p></div>';
+  return tools+'<footer class="ecosystem-footer '+(standalone?'search-footer search-footer-'+lang:'search-catalog-footer')+'" lang="'+lang+'">'+local+'<div class="es-footer-common">'+
     group(f.ecosystem,[link(en?'/en/':'/',f.projects),link('/Monophenomenalism/index.html',f.works),link(en?'/map/en.html':'/map/',f.map),link('/search/',f.question)])+
     group(f.publications,[link('/Monophenomenalism/texts.html',f.texts),link('/Monophenomenalism/preprints.html','preprints.ru'),link('/Monophenomenalism/zenodo.html','Zenodo'),link('/Monophenomenalism/philarchive.html','PhilArchive'),external('https://orcid.org/0009-0003-2894-7386','ORCID'),external('https://philpeople.org/profiles/roman-dudnikov','PhilPeople')])+
     group(f.ai,[link('/ai_guide_ru.txt','AI RU'),link('/ai_guide_en.txt','AI EN'),link('/llms.txt','TXT'),link('/projects/catalog.json','JSON'),link('/workspace/#lang='+lang+'&section=start','Workspace')])+'</div></footer>';

@@ -37,11 +37,21 @@ test('standalone and text catalogs share the crawlable ecosystem footer in each 
     }
     assert.equal((standaloneFooter.match(/class="es-footer-group"/g)??[]).length,3);
     assert.equal((standaloneFooter.match(/target="_blank" rel="noopener noreferrer"/g)??[]).length,2);
-    assert.ok(standaloneFooter.includes('href="#top"'));
+    const getTools=html=>html.match(new RegExp('<div class="ecosystem-footer-tools[^"]*" lang="'+lang+'">.*?</div>(?=<footer)','s'))?.[0];
+    const standaloneTools=getTools(home), catalogTools=getTools(catalog);
+    assert.ok(standaloneTools&&catalogTools);
+    assert.equal(standaloneTools.replace(' search-footer-tools search-footer-'+lang,''),catalogTools);
+    for(const path of ['/search/questions-ru.html','/search/questions-en.html','/search/llms.txt']){
+      assert.ok(standaloneTools.includes('href="'+path+'"'));
+      assert.ok(!standaloneFooter.includes('href="'+path+'"'));
+    }
+    assert.match(standaloneTools,/<a class="es-footer-to-top" href="#top">/);
+    assert.ok(!standaloneFooter.includes('href="#top"'));
+    assert.equal((standaloneFooter.match(/<a href=/g)??[]).length,15);
     assert.ok(home.includes('id="top"')&&catalog.includes('id="top"'));
-    assert.equal((catalog.match(/assets\/ecosystem-footer\.css/g)??[]).length,1);
+    assert.equal((catalog.match(/assets\/ecosystem-footer\.css\?v=2/g)??[]).length,1);
   }
-  assert.equal((home.match(/assets\/ecosystem-footer\.css/g)??[]).length,1);
+  assert.equal((home.match(/assets\/ecosystem-footer\.css\?v=2/g)??[]).length,1);
   assert.match(home,/html\[lang="ru"\] \.search-footer-en, html\[lang="en"\] \.search-footer-ru/);
   assert.match(home,/<\/main>\s*<!-- Generated ecosystem footer: begin -->/);
 });
