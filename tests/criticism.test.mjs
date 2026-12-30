@@ -105,3 +105,19 @@ test('natural questions on logic and theory tests reach the relevant criticism',
     }
   }
 });
+
+test('natural questions on learning and pain localization reach the intended analyses',()=>{
+  const examples={
+    en:[['Is every change learning?','149'],['Can any change be called learning?','149'],['How can we tell learning from fatigue?','149'],['is every change learnng','149'],['how can we tell learning from fat','149'],['Is my pain in my brain?','069'],['Is pain in the body or the brain?','069'],['Does the location of pain tell us where neural activity occurs?','069'],['is my pain in my brin','069'],['is pain in the body or the br','069']],
+    ru:[['Является ли любое изменение обучением?','149'],['Можно ли назвать любое изменение обучением?','149'],['Как отличить обучение от усталости?','149'],['является ли любое изменение обученем','149'],['как отличить обучение от устал','149'],['Боль в теле или в мозге?','069'],['Где на самом деле находится боль?','069'],['Совпадает ли место боли с местом нервной активности?','069'],['боль в теле или в мозг','069'],['где на самом деле находитя боль','069']]
+  };
+  for(const [lang,pairs] of Object.entries(examples)){
+    const index=prepareCriticism(JSON.parse(readFileSync(new URL('../data/criticism-'+lang+'.json',import.meta.url))));
+    for(const [query,id] of pairs){
+      const hit=lookupCriticism(index,query,lang)[0],edition=lang==='en'?'en/':'';
+      assert.equal(hit?.note,'CR-'+id,query);
+      assert.equal(hit.url,'https://prostostone.github.io/objections/'+edition+'#list/cr-'+id);
+      assert.equal(hit.mapUrl,'https://prostostone.github.io/mapobjections/'+edition+'#read-CR-'+id);
+    }
+  }
+});
