@@ -1,4 +1,4 @@
-# Roman Dudnikov — questions, works and related projects
+# Roman Dudnikov - questions, works and related projects
 
 > Source navigation for the bilingual philosophy search. The interactive page uses JavaScript; the linked question catalogs work without JavaScript.
 
