@@ -397,7 +397,7 @@ for (const q of [
 ]) test('language and experience: '+q,()=>{
   const lang=queryLanguage(q);
   const first=search(actual[lang].index,q).faq[0];
-  assert.ok(first?.url.startsWith((lang==='en'?'model_en':'model')+'-3.html#:~:text=6.8'));
+  assert.equal(first?.url,(lang==='en'?'model_en':'model')+'-3.html#consequence-6-8');
 });
 
 for(const q of ['как узнать что я не сплю','можно ли доказать что я не сплю','how can I tell whether I am awake','can i prove i am awake']){
