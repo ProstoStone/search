@@ -80,7 +80,7 @@ def classify(path, catalog):
     if repo == "objections" and re.fullmatch(r"(?:en/)?cr-\d{3}\.html", rel):
         return None  # Individual objections already have dedicated criticism results.
     if repo == "Monophenomenalism" and re.fullmatch(
-        r"(?:index|texts|(?:model|monophenomenalism|working_map)(?:_en)?-[123])\.html", rel
+        r"(?:index|texts|(?:model|monophenomenalism|working_map)(?:_en)?(?:-[123])?)\.html", rel
     ):
         return None  # Existing excerpts and editorial questions stay in the primary index.
     untranslated = rel.removeprefix("en/")

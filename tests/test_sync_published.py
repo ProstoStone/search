@@ -49,3 +49,23 @@ class PublicationTest(unittest.TestCase):
         for path in ('/objections/', '/objections/en/', '/objections/catalog.html',
                      '/another/cr-001.html', '/objections/en/cr-example.html'):
             self.assertEqual(classify(path, {}), "material")
+
+    def test_full_readers_do_not_duplicate_primary_index(self):
+        complete = [
+            f"/Monophenomenalism/{book}{language}.html"
+            for book in ("model", "monophenomenalism", "working_map")
+            for language in ("_en", "")
+        ]
+        # Preserve this exclusion even when the central catalog points to full readers.
+        catalog = {"works": [{"urls": {"en": ORIGIN + en, "ru": ORIGIN + ru}}
+                             for en, ru in zip(complete[::2], complete[1::2])]}
+        for path in complete:
+            with self.subTest(path=path):
+                self.assertIsNone(classify(path, {}))
+                self.assertIsNone(classify(path, catalog))
+                for part in (1, 2, 3):
+                    self.assertIsNone(classify(path.replace(".html", f"-{part}.html"), catalog))
+        for path in ("/Monophenomenalism/zenodo.html",
+                     "/Monophenomenalism/working_map_appendix.html",
+                     "/another/model.html"):
+            self.assertEqual(classify(path, {}), "material")
