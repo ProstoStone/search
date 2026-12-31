@@ -46,6 +46,19 @@ const groups={
     additional:'Other published materials',additionalNote:'Published project pages. Check attribution at the source.',all:'Project catalog and machine-readable indexes'},
 };
 const sources={model:'model',monophenomenalism:'monophenomenalism',working_map:'working_map'};
+const seo={
+  ru:{title:'Монофеноменализм: вопросы и источники | Роман Дудников',description:'Вопросы о монофеноменализме и «Модели явления»: краткие справки для навигации и прямые ссылки на исходные тексты работ Романа Дудникова.',topic:'Монофеноменализм',site:'Задай вопрос'},
+  en:{title:'Monophenomenalism: questions and sources | Roman Dudnikov',description:'Questions about monophenomenalism and the Model of the Phenomenon, with brief navigation notes and direct links to Roman Dudnikov’s original texts.',topic:'Monophenomenalism',site:'Ask a Question'}
+};
+function catalogSchema(lang,url,faqTitle){
+  const t=seo[lang];
+  return {'@context':'https://schema.org','@type':'CollectionPage','@id':url+'#page',url,name:faqTitle,description:t.description,inLanguage:lang,
+    about:{'@type':'Thing',name:t.topic},
+    isPartOf:{'@type':'WebSite',name:t.site,url:search},
+    citation:Object.entries(sources).map(([book,stem])=>({'@type':'CreativeWork',name:bookNames[lang][book],url:primary+stem+'_'+lang+'.txt'}))
+  };
+}
+
 const siteStyle='body{margin:0 auto;padding:2rem 1.15rem 4rem;max-width:48rem;color:#171717;background:white;font:16px/1.6 system-ui,sans-serif}h1,h2,h3{line-height:1.28}h2{margin-top:2.5rem}article{padding:.35rem 0 .85rem;border-top:1px solid #e3e3e3}a{color:inherit;text-underline-offset:.2em}p{margin:.65em 0}nav{display:flex;flex-wrap:wrap;gap:1em}';
 for(const lang of ['ru','en']){
   const intro=projectIntro[lang];
@@ -71,7 +84,8 @@ for(const lang of ['ru','en']){
   }))+'</section>';
   const label=esc(t.title);
   write(page,'<!doctype html>\n<html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
-    '<title>'+label+'</title><meta name="description" content="'+esc(t.about)+'"><link rel="canonical" href="'+search+page+'">'+
+    '<title>'+esc(seo[lang].title)+'</title><meta name="description" content="'+esc(seo[lang].description)+'"><link rel="canonical" href="'+search+page+'">'+
+    '<script type="application/ld+json">'+JSON.stringify(catalogSchema(lang,search+page,t.title)).replace(/</g,'\\u003c')+'</script>'+
     Object.entries(langPages).map(([l,p])=>'<link rel="alternate" hreflang="'+l+'" href="'+search+p+'">').join('')+
     '<link rel="alternate" type="text/plain" href="'+search+'llms.txt"><style>'+siteStyle+'</style>'+footerCSS+'</head><body id="top"><main>'+
     '<nav>'+link(search,t.browse)+'<a href="'+search+langPages[other]+'" hreflang="'+other+'" lang="'+other+'">'+esc(t.other)+'</a></nav>'+
