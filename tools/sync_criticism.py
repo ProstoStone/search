@@ -83,7 +83,7 @@ def attach_map(records, lang, source):
         if key in map_fields or card['article'] != url:
             raise ValueError(f'Invalid map-to-catalogue link: {lang} CR-{key}')
         question, answer = (clean(card[k]) for k in ('q', 'conclusion'))
-        if not question or len(question) > 160 or not answer or len(answer) > 350:
+        if not question or len(question) > 160 or not answer or len(answer) > 400:
             raise ValueError(f'Invalid short question or answer: {lang} CR-{key}')
         map_fields[key] = [question, answer]
     if set(map_fields) != expected:
