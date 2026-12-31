@@ -59,6 +59,25 @@ function catalogSchema(lang,url,faqTitle){
   };
 }
 
+// Link only the exact published questions to their existing thematic reading guides.
+const topicGuides={
+  ru:{
+    'Где читать пять тезисов «Модели явления»?':'five-theses',
+    'Как модель ставит трудную проблему сознания?':'consciousness-and-other-minds',
+    'Что такое истина в рамках модели?':'truth-and-knowledge'
+  },
+  en:{
+    'Where are the five theses of the Model of the Phenomenon?':'five-theses',
+    'How does the model approach the hard problem of consciousness?':'consciousness-and-other-minds',
+    'What is truth within the model?':'truth-and-knowledge'
+  }
+};
+function topicGuide(lang,title){
+  if(!Object.hasOwn(topicGuides[lang],title))return '';
+  const slug=topicGuides[lang][title];
+  const url=origin+'/map/text/'+(lang==='en'?'en/':'')+'topics/'+slug+'/';
+  return '<p class="topic-guide">'+link(url,lang==='ru'?'Тематический маршрут':'Topic reading guide')+'</p>';
+}
 const siteStyle='body{margin:0 auto;padding:2rem 1.15rem 4rem;max-width:48rem;color:#171717;background:white;font:16px/1.6 system-ui,sans-serif}h1,h2,h3{line-height:1.28}h2{margin-top:2.5rem}article{padding:.35rem 0 .85rem;border-top:1px solid #e3e3e3}a{color:inherit;text-underline-offset:.2em}p{margin:.65em 0}nav{display:flex;flex-wrap:wrap;gap:1em}';
 for(const lang of ['ru','en']){
   const intro=projectIntro[lang];
@@ -75,7 +94,7 @@ for(const lang of ['ru','en']){
     return '<article id="q'+String(i+1).padStart(2,'0')+'"><h3>'+esc(title)+'</h3>'+
       '<p><strong>'+esc(t.note)+':</strong> '+esc(note)+'</p>'+
       '<p><strong>'+esc(t.ref)+':</strong> '+link(primary+path,bookNames[lang][book])+'</p>'+
-      (examples.length?'<p>'+esc(t.phrasing)+': '+esc(examples.join(' · '))+'</p>':'')+'</article>\n';
+      (examples.length?'<p>'+esc(t.phrasing)+': '+esc(examples.join(' · '))+'</p>':'')+topicGuide(lang,title)+'</article>\n';
   }).join('');
   const reading=(kind,title,note,rows)=>'<section><h2>'+esc(title)+'</h2><p>'+esc(note)+'</p>'+list(rows.filter(x=>x[0]===kind).map(([,label,path])=>{
     const url=supplementURL(path);

@@ -68,3 +68,20 @@ test('text catalogs retain the crawlable ecosystem footer in each language',()=>
     assert.equal((catalog.match(/assets\/ecosystem-footer\.css\?v=2/g)??[]).length,1);
   }
 });
+
+test('three exact FAQ questions link to their matching language topic guides',()=>{
+  const routes={10:'five-theses',37:'consciousness-and-other-minds',74:'truth-and-knowledge'};
+  for(const lang of ['ru','en']){
+    const html=read('questions-'+lang+'.html');
+    const faq=JSON.parse(read('data/'+lang+'.json')).faq;
+    const articleMatches=[...html.matchAll(/<article id="q(\d+)">(.*?)<\/article>/gs)];
+    assert.equal((html.match(/class="topic-guide"/g)??[]).length,3);
+    for(const [id,slug] of Object.entries(routes)){
+      const article=articleMatches.find(m=>Number(m[1])===Number(id));
+      assert.ok(article);
+      assert.ok(article[2].includes('<h3>'+faq[Number(id)-1][0]+'</h3>'));
+      const target='https://prostostone.github.io/map/text/'+(lang==='en'?'en/':'')+'topics/'+slug+'/';
+      assert.equal(article[2].split('href="'+target+'"').length-1,1);
+    }
+  }
+});
