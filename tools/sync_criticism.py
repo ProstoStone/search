@@ -54,14 +54,92 @@ class Entries(HTMLParser):
             self.current = None
             self.capture = None
 
-def rows(path, lang, html):
+class CatalogueEnvelope(HTMLParser):
+    """Read only the notebook's explicit corpus contract, not arbitrary links."""
+
+    def __init__(self):
+        super().__init__()
+        self.roots = []
+        self.shell_markers = []
+        self.source_markers = []
+        self.toc_ids = []
+        self.robots = []
+        self.canonicals = []
+        self.body_seen = False
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == 'html':
+            self.roots.append((values.get('lang'), values.get('data-cover')))
+        elif tag == 'body':
+            self.body_seen = True
+        for key, value in attrs:
+            if key == 'data-corpus-source':
+                self.shell_markers.append((tag, values.get('id'), value))
+            elif key == 'data-catalogue-source':
+                self.source_markers.append((tag, value))
+            elif key == 'id' and re.fullmatch(r'cr-\d{3,}', value or ''):
+                self.toc_ids.append((tag, value))
+        if tag == 'meta' and (values.get('name') or '').lower() == 'robots':
+            tokens = set(re.split(r'[,\s]+', (values.get('content') or '').lower()))
+            self.robots.append((self.body_seen, tokens))
+        if tag == 'link' and values.get('rel') == 'canonical':
+            self.canonicals.append(values.get('href', ''))
+
+
+NOTEBOOKS = {'ru': '/objections/', 'en': '/objections/en/'}
+
+
+def envelope(html):
+    metadata = CatalogueEnvelope()
+    metadata.feed(html)
+    return metadata
+
+
+def entries(html):
+    parser = Entries()
+    parser.feed(html)
+    return list(parser.entries.values())
+
+
+def rows(path, lang, html, fetch=body):
     read = Read()
     read.feed(html)
     if read.noindex or read.canonical != ORIGIN + path or read.lang != lang:
         raise ValueError(f'Unexpected publication metadata: {path}')
-    parser = Entries()
-    parser.feed(html)
-    records = list(parser.entries.values())
+    metadata = envelope(html)
+    records = entries(html)
+    if metadata.shell_markers:
+        # The compact notebook declares a single fixed, same-language corpus.
+        # Never pass the marker value itself to a network fetch.
+        if (path != NOTEBOOKS.get(lang) or
+                metadata.roots != [(lang, 'yes')] or metadata.source_markers or
+                metadata.shell_markers != [('div', 'corpus', 'corpus.html')] or
+                metadata.canonicals != [ORIGIN + path] or records):
+            raise ValueError(f'Invalid criticism notebook corpus marker: {path}')
+        toc = [key[3:] for tag, key in metadata.toc_ids if tag == 'li']
+        if not toc or len(toc) != len(metadata.toc_ids) or len(set(toc)) != len(toc):
+            raise ValueError(f'Invalid criticism notebook contents: {path}')
+        source_path = NOTEBOOKS[lang] + 'corpus.html'
+        source = fetch(source_path)
+        source_metadata = envelope(source)
+        source_read = Read()
+        source_read.feed(source)
+        if (source_metadata.roots != [(lang, 'yes')] or
+                source_metadata.source_markers != [('html', '1')] or
+                source_metadata.shell_markers or
+                source_metadata.canonicals not in ([], [ORIGIN + path]) or
+                source_read.lang != lang or not source_read.noindex or
+                len(source_metadata.robots) != 1):
+            raise ValueError(f'Invalid criticism corpus metadata: {source_path}')
+        after_body, robots = source_metadata.robots[0]
+        if after_body or not {'noindex', 'follow'} <= robots or robots & {'index', 'nofollow'}:
+            raise ValueError(f'Criticism corpus must declare noindex,follow: {source_path}')
+        records = entries(source)
+        if {row[0] for row in records} != set(toc):
+            raise ValueError(f'Criticism notebook and corpus IDs differ: {path}')
+    elif metadata.source_markers:
+        raise ValueError(f'Unexpected corpus passed as notebook: {path}')
     if not records or any(not title for _, title, _, _, _ in records):
         raise ValueError(f'Missing criticism titles: {path}')
     return records

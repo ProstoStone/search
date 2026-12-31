@@ -77,6 +77,8 @@ def classify(path, catalog):
     repo, rel = path.lstrip("/").split("/", 1)
     if repo == "map":
         return None  # The interactive map already has its own Project result.
+    if repo == "objections" and re.fullmatch(r"(?:en/)?cr-\d{3}\.html", rel):
+        return None  # Individual objections already have dedicated criticism results.
     if repo == "Monophenomenalism" and re.fullmatch(
         r"(?:index|texts|(?:model|monophenomenalism|working_map)(?:_en)?-[123])\.html", rel
     ):

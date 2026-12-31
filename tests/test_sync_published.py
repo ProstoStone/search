@@ -41,3 +41,11 @@ class PublicationTest(unittest.TestCase):
         self.assertEqual(classify("/Justresearch/en/50.html", {}), "Justresearch")
         self.assertIsNone(classify("/Justresearch/en/bookmarks.html", {}))
         self.assertIsNone(classify("/Monophenomenalism/model-1.html", {}))
+
+
+    def test_canonical_criticism_articles_do_not_duplicate_dedicated_results(self):
+        for path in ('/objections/cr-001.html', '/objections/en/cr-204.html'):
+            self.assertIsNone(classify(path, {}))
+        for path in ('/objections/', '/objections/en/', '/objections/catalog.html',
+                     '/another/cr-001.html', '/objections/en/cr-example.html'):
+            self.assertEqual(classify(path, {}), "material")
