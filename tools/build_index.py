@@ -16,7 +16,7 @@ BLOCKS = {"p", "li", "tr", "blockquote", "dd", "dt", "pre", "figcaption"}
 HEADINGS = {f"h{n}" for n in range(1, 7)}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 SKIP = {"head", "script", "style", "nav", "footer", "button", "svg", "noscript", "audio"}
-UI_CLASSES = {"reading-toolbar", "pagination", "back", "full-text-link", "site-music", "site-music-widget", "sr-only"}
+UI_CLASSES = {"reading-toolbar", "pagination", "back", "full-text-link", "site-music", "site-music-widget", "sr-only", "ecosystem-footer-tools"}
 
 def clean(s):
     return " ".join(s.split())
