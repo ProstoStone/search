@@ -30,7 +30,7 @@ class CuratedCriticismQueriesTest(unittest.TestCase):
 class MapConclusionLengthTest(unittest.TestCase):
     def test_accepts_revised_conclusions_without_truncating(self):
         rows = [['193', 'Title', '', [], []]]
-        for length in (386, 400, 401):
+        for length in (386, 400, 500, 501):
             with self.subTest(length=length):
                 answer = 'a' * length
                 source = 'mapCatalogue.items = ' + json.dumps([{
@@ -39,7 +39,7 @@ class MapConclusionLengthTest(unittest.TestCase):
                     'conclusion': answer,
                     'article': 'https://prostostone.github.io/objections/en/#list/cr-193',
                 }]) + ';'
-                if length <= 400:
+                if length <= 500:
                     self.assertEqual(attach_map(rows, 'en', source)[0][-1],
                                      ['Question?', answer])
                 else:
