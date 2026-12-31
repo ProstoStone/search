@@ -28,6 +28,19 @@ test('all projects uses root and all four catalog destinations',()=>{
   assert.equal(results[0].url,'https://prostostone.github.io/#ru');
   assert.equal(results.length,5);
 });
+for (const [query,lang] of [
+  ['Исследовательская экосистема','ru'],
+  ['Все проекты исследовательской экосистемы','ru'],
+  ['Research ecosystem','en'],
+  ['All Projects in the Research Ecosystem','en'],
+  ['All projects of the research ecosystem','en'],
+]){
+  test('research ecosystem navigation: '+query,()=>{
+    const expected=findProjectRoutes(bundledCatalog,lang==='ru'?'все проекты':'all projects',lang);
+    assert.equal(expected[0].url,'https://prostostone.github.io/#'+lang);
+    assert.deepEqual(findProjectRoutes(bundledCatalog,query,lang),expected);
+  });
+}
 test('the published English edition works even with an older portfolio catalog',()=>{
   const catalog={projects:[{id:'ordinary-life',ru:'Обычное дело',urls:{ru:'/Justresearch/'}}]};
   assert.equal(findProjectRoutes(catalog,'Everyday Things','en')[0].url,'https://prostostone.github.io/Justresearch/en/');
