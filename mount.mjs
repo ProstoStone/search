@@ -11,6 +11,34 @@ const ui = {
     excerpt:'Source excerpt', note:'Brief note', loading:'Loading the texts…', none:'No results. Try a different word or a shorter query.',
     short:'Type another letter.', error:'Search could not load. Try again or open the full texts.', catalog:'Full texts', layout:q=>'Showing results for “'+q+'”', count:n=>`Results found: ${n}.`},
 };
+// Keep free-form questions local to the current browser history entry.
+// Legacy ?q= links still open their question, but the parameter is removed immediately.
+const QUERY_STATE_KEY = 'mfSearchQuery';
+export function saveLocalQuery(history, location, raw) {
+  const query = String(raw ?? '').slice(0,240);
+  const url = new URL(location.href);
+  const old = history.state;
+  const next = old && typeof old === 'object' && !Array.isArray(old) ? {...old} : {};
+  const hadLegacy = url.searchParams.has('q');
+  const previous = typeof next[QUERY_STATE_KEY] === 'string' ? next[QUERY_STATE_KEY] : '';
+  url.searchParams.delete('q');
+  if(query) next[QUERY_STATE_KEY] = query;
+  else delete next[QUERY_STATE_KEY];
+  if(hadLegacy || query !== previous) {
+    try { history.replaceState(Object.keys(next).length ? next : null, '', url); } catch (_) { return false; }
+  }
+  return true;
+}
+export function restoreLocalQuery(history, location) {
+  const params = new URL(location.href).searchParams;
+  if(params.has('q')) {
+    const query = (params.get('q') || '').slice(0,240);
+    saveLocalQuery(history, location, query);
+    return query;
+  }
+  const query = history.state?.[QUERY_STATE_KEY];
+  return typeof query === 'string' ? query.slice(0,240) : '';
+}
 export function mountSearch(container,options={}){
   const input=container.querySelector('#query');
   const form=container.querySelector('#search-form');
@@ -24,13 +52,10 @@ export function mountSearch(container,options={}){
   let processId=0,timer,composing=false,activeCatalog=bundledCatalog;
   const extended=options.extended;
   function saveQuery(raw){
-    const url=new URL(location.href);
-    if(raw)url.searchParams.set('q',raw);
-    else url.searchParams.delete('q');
-    if(url.href!==location.href)history.replaceState(history.state,'',url);
+    saveLocalQuery(history,location,raw);
   }
   function restoreQuery(){
-    input.value=(new URLSearchParams(location.search).get('q')||'').slice(0,240);
+    input.value=restoreLocalQuery(history,location);
     refresh(true,false,false);
     if(input.value.trim())options.onRestore?.();
   }
@@ -302,6 +327,10 @@ results.addEventListener('keydown',event=>{
 });
   useLanguage(getBaseLanguage());
   restoreQuery();
+  if(!new URL(location.href).searchParams.has('q')){
+    document.documentElement.dataset.mfSearchPrivacy='history-v1';
+    document.dispatchEvent(new Event('mf-search-privacy-ready'));
+  }
   addEventListener('popstate',restoreQuery);
   return {input,results,refreshLanguage:()=>refresh(true,false,false),restoreQuery,clear:()=>{input.value='';refresh(true);}};
 }

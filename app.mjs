@@ -1,4 +1,4 @@
-import {mountSearch} from './mount.mjs?v=criticism-map';
+import {mountSearch} from './mount.mjs?v=private-query-v1';
 import {readerQuery,readerStarters} from './reader-query.mjs?v=gradient-contrast';
 
 const pending=new Map(), criticismPending=new Map();
