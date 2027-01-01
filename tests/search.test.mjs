@@ -30,7 +30,7 @@ for (const [q,kind,title] of trials) test(q,()=>{
 });
 test('index coverage and safe source targets',()=>{
   for(const [lang,{data}] of Object.entries(actual)){
-    assert.equal(data.faq.length,106);
+    assert.equal(data.faq.length,107);
     assert.equal(data.faq.filter(x=>x[3]).length,data.faq.length);
     assert.ok(data.sections.length>=240);
     const files=new Set(data.sections.map(x=>x[2].split('#')[0]));
@@ -473,4 +473,26 @@ test('development questions reach section 7.1 in both languages without replacin
     assert.equal(search(actual[lang].index,progress).faq[0]?.url,url.replace('7-1','7-2'));
     assert.equal(search(actual[lang].index,learning).faq[0]?.url,url.replace('7-1','7-8'));
   }
+});
+
+
+test('time definition: exact, short and misspelled questions reach section 1.4.1',()=>{
+  const cases={
+    en:['what is time','time','what is tiem','what is tme','what is the nature of time','does time actually exist','does time exist','is time a concept','time as a concept','where does time come from'],
+    ru:['что такое время','время','что такое врмея','что такое врем','что такое вемя','время существует на самом деле','время существует','время это концепция','время как концепция','откуда берётся время']
+  };
+  for(const [lang,queries] of Object.entries(cases)){
+    const target=lang==='en'?'model_en-2.html#consequence-1-4-1':'model-2.html#consequence-1-4-1';
+    for(const q of queries)assert.equal(search(actual[lang].index,q).faq[0]?.url,target,q);
+  }
+  for(const q of ['what is time and space in the model','time and space in the model','how do time and space structure the experience of movement']){
+    assert.equal(search(actual.en.index,q).faq[0]?.url,'model_en-2.html#consequence-1-4',q);
+  }
+  for(const q of ['что такое время и пространство','как время и пространство структурируют опыт движения']){
+    assert.equal(search(actual.ru.index,q).faq[0]?.url,'model-2.html#consequence-1-4',q);
+  }
+  for(const q of ['время не существует','значит ли отказ от времени как основания что явление вневременно']){
+    assert.equal(search(actual.ru.index,q).faq[0]?.url,'working_map-1.html#i-4',q);
+  }
+  assert.equal(search(actual.en.index,'does refusing to make time a ground mean the phenomenon is timeless').faq[0]?.url,'working_map_en-1.html#i-4');
 });
