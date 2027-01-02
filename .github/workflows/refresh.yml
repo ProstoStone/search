@@ -1,0 +1,33 @@
+name: Refresh published search
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '38 */6 * * *'
+  push:
+    branches: [main]
+    paths: ['tools/**', 'tests/**', '.github/workflows/refresh.yml', 'data/notes.json', 'data/extra.json', 'data/source-sitemaps.json', 'data/criticism-queries.json']
+permissions:
+  contents: write
+  pages: write
+concurrency: search-refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bash tools/refresh-search.sh
+      - run: python3 tools/check_refresh.py
+      - name: Publish only validated generated files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/{ru,en,criticism-ru,criticism-en,supplement-ru,supplement-en}.json questions-{ru,en}.html sitemap.xml
+          git diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh validated search indexes and question catalogs'
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

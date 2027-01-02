@@ -115,6 +115,19 @@ def row(path, kind, html):
         main = article or main
     elif article:
         main = article
+    if path in ("/objections/", "/objections/en/") and 'data-corpus-source=' in html:
+        # Keep the canonical notebook as the only result. Its body is now loaded separately.
+        from sync_criticism import rows as validate, NOTEBOOKS
+        if NOTEBOOKS.get(language) != path:
+            raise ValueError(path)
+        source = body(path + "corpus.html")
+        validate(path, language, html, fetch=lambda _: source)
+        corpus = Read()
+        corpus.feed(source)
+        text = clean("".join(corpus.article or corpus.main))
+        if not text:
+            raise ValueError("Empty criticism corpus: " + path)
+        main += " " + text
     if not title or not main:
         return None
     desc = clean(read.desc)
